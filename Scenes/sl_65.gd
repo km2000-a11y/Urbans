@@ -20,7 +20,7 @@ func _ready():
 	transmission = "Rear wheel drive"
 
 	# Tuned W202 handling
-	audio_character_type = 8
+
 	has_supercharger=true
 	# 5-speed manual
 	gear_count = 5

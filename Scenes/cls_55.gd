@@ -42,7 +42,6 @@ func _ready():
 
 	lateral_friction = 1.28
 
-	audio_character_type = 2
 
 	has_supercharger = false
 

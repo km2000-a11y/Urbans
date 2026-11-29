@@ -21,7 +21,7 @@ func _ready():
 
 	# Agile GT handling
 	handling_type = "executive_sedan"
-	audio_character_type = 3
+
 
 	# 5-speed automatic
 	gear_count = 5

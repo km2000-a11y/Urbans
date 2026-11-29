@@ -21,7 +21,6 @@ func _ready():
 	turn_speed = 2.55
 	brake_strength = 12.5
 	lateral_friction = 1.15
-	audio_character_type=10
 
 	# 6-speed automatic/manual
 	gear_count = 6

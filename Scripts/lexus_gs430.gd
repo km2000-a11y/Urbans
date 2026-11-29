@@ -22,7 +22,6 @@ func _ready():
 
 	# Smooth luxury-sedan handling
 	handling_type = "executive_sedan"
-	audio_character_type=6
 
 	# ZF 6-speed automatic
 	gear_count = 6

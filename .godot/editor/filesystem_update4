@@ -1,12 +1,8 @@
-res://Scenes/crown_vic.tscn
-res://Scripts/car_select.gd
-res://Scripts/chevrolet_corvette_c5_1998.gd
-res://Scenes/ford_mondeo.gd
-res://Scenes/volvo_v70r.gd
+res://default_bus_layout.tres
+res://Scenes/volvo_s60r.tscn
+res://Scripts/base_car.gd
+res://main.gd
 res://Scenes/main_menu.tscn
-res://cars.gd
-res://club_cups.gd
-res://Scenes/crown_vic.gd
 res://Scenes/cls55.tscn
 res://Scenes/jaguar_s_type.tscn
 res://Scenes/car_select.tscn
@@ -15,7 +11,6 @@ res://Scenes/infiniti_g35.tscn
 res://Scenes/e320.tscn
 res://Scenes/language_menu.tscn
 res://Scenes/ford_mondeo.tscn
-res://Scenes/volvo_s60r.tscn
 res://Scenes/corvette_z06.tscn
 res://Scenes/cadillac_cts.tscn
 res://Scenes/saab_95.tscn
@@ -44,3 +39,4 @@ res://Scenes/nissan_350z.tscn
 res://Scenes/bmw_135.tscn
 res://Scenes/hummer_h2.tscn
 res://Scenes/pontiac_gto.tscn
+res://Scenes/crown_vic.tscn

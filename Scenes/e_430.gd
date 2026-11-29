@@ -51,7 +51,7 @@ func _ready():
 	shift_down_rpm = 2200
 
 	# ENGINE AUDIO — AMG V8
-	audio_character_type = 7
+
 	audio_base_pitch = 0.92
 	audio_pitch_range = 0.75
 	audio_volume_offset = 0.5

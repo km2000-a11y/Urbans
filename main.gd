@@ -882,39 +882,38 @@ func setup_multiplayer_sync(car_node: Node3D):
 	config.add_property(":sync_velocity")
 	sync.replication_config = config
 	car_node.add_child(sync)
-func _apply_bodykit_to_car(car: Node):
-	if car == null:
+func _apply_bodykit_to_car(car: Node) -> void:
+	if car == null or not is_instance_valid(car):
 		return
 
-	Cars.apply_bodykit(
-		car,
-		Cars.selected_car_name
-	)
+	var model_root := car.get_node_or_null("ModelRoot")
+	if model_root == null:
+		return
 
-	var saved_kit := 0
+	if not model_root.has_node("BodyKit1") and not model_root.has_node("BodyKit2"):
+		return
 
-	if Cars.unlocked_cars.has(Cars.selected_car_name):
-		saved_kit = Cars.unlocked_cars[
-			Cars.selected_car_name
-		].get("body_kit", 0)
+	var kit1 := model_root.get_node_or_null("BodyKit1") as Node3D
+	var kit2 := model_root.get_node_or_null("BodyKit2") as Node3D
 
-	var kit1 := car.get_node_or_null(
-		"ModelRoot/BodyKit1"
-	)
+	if kit1 != null:
+		kit1.visible = false
+	if kit2 != null:
+		kit2.visible = false
 
-	var kit2 := car.get_node_or_null(
-		"ModelRoot/BodyKit2"
-	)
+	var car_name: String = Cars.selected_car_name
+	if car_name == "":
+		return
 
-	if kit1:
-		kit1.visible = saved_kit == 1
+	var active_kit: int = 0
+	if Cars.unlocked_cars.has(car_name):
+		var entry = Cars.unlocked_cars[car_name]
+		if entry is Dictionary:
+			active_kit = int(entry.get("body_kit", 0))
+		elif entry != null and "body_kit" in entry:
+			active_kit = int(entry.body_kit)
 
-	if kit2:
-		kit2.visible = saved_kit == 2
-
-	print(
-		"Applied body kit ",
-		saved_kit,
-		" to ",
-		Cars.selected_car_name
-	)
+	if active_kit == 1 and kit1 != null:
+		kit1.visible = true
+	elif active_kit == 2 and kit2 != null:
+		kit2.visible = true
