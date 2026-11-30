@@ -128,7 +128,7 @@ albedo_color = Color(0.294118, 0.32549, 0.12549, 1)
 size = Vector3(2, 1.5, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4gapy"]
-size = Vector3(12, 10, 1)
+size = Vector3(12, 10, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o7kax"]
 size = Vector3(12, 10, 1)

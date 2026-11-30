@@ -135,7 +135,7 @@ size = Vector3(12, 10, 1)
 size = Vector3(1, 10, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r6gb3"]
-size = Vector3(12, 10, 1)
+size = Vector3(12, 10, 5)
 
 [sub_resource type="Environment" id="Environment_a6a85"]
 background_mode = 1
@@ -7737,6 +7737,7 @@ shape = SubResource("BoxShape3D_r6gb3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.29362)
 
 [node name="WP1" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.60073)
 
 [node name="WP2" type="Node3D" parent="Waypoints"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -141.996)

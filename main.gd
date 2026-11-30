@@ -917,3 +917,8 @@ func _apply_bodykit_to_car(car: Node) -> void:
 		kit1.visible = true
 	elif active_kit == 2 and kit2 != null:
 		kit2.visible = true
+func show_results(player_won: bool):
+
+	if leaderboard:
+		leaderboard.visible = true
+		leaderboard.show_results(player_won)

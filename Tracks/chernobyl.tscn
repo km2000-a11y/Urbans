@@ -282,7 +282,7 @@ size = Vector3(1, 5, 1)
 size = Vector3(13, 5, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tnsgo"]
-size = Vector3(12, 5, 1)
+size = Vector3(12, 5, 5)
 
 [sub_resource type="Environment" id="Environment_kpt7h"]
 background_mode = 1

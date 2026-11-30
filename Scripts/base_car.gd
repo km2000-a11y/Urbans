@@ -702,14 +702,38 @@ func _physics_process(delta: float) -> void:
 	if is_ai:
 		update_position_label()
 	if race_finished:
-		velocity = velocity.move_toward(
-			Vector3.ZERO,
-			brake_strength * 2.0 * delta
+
+	# Disable throttle but allow natural rolling
+		throttle_input = 0.0
+		brake_input = 0.0
+
+		var flat := Vector3(
+			velocity.x,
+			0.0,
+			velocity.z
 		)
+
+		var speed_kmh := flat.length() * 3.6
+
+		var finish_drag := 0.15
+
+		if speed_kmh < 120.0:
+			finish_drag = 0.35
+
+		if speed_kmh < 60.0:
+			finish_drag = 0.75
+
+		flat = flat.move_toward(
+			Vector3.ZERO,
+			finish_drag * delta * speed_kmh
+		)
+
+		velocity.x = flat.x
+		velocity.z = flat.z
 
 		move_and_slide()
 
-		if velocity.length() < 0.5:
+		if flat.length() < 1.0:
 			velocity = Vector3.ZERO
 
 		return
@@ -1697,11 +1721,18 @@ func _update_ai_inputs(delta: float) -> void:
 	var angle := forward.signed_angle_to(dir, Vector3.UP)
 	
 	# --- AGGRESSIVE OVERTAKE & DODGE OVERRIDE ---
-	if traffic_dodge != 0.0:
-		# Steer sharply away from the obstacle, but FORCE forward throttle
-		ai_steer = clamp(traffic_dodge * 2.5, -1.0, 1.0) 
-		ai_throttle = 1.0       # Keep full forward throttle
-		ai_brake = 0.0          # Absolutely no braking or reversing
+	if abs(traffic_dodge) > 0.25:
+
+		ai_steer = clamp(
+			(angle * 1.8) + (traffic_dodge * 0.5),
+			-1.0,
+			1.0
+		)
+
+		ai_throttle = 1.0
+		ai_brake = 0.0
+
+
 	else:
 		ai_steer = clamp(angle * 2.0, -1.0, 1.0)
 		ai_throttle = 1.0
@@ -1837,109 +1868,93 @@ func distance_travelled_in_current_lap() -> float:
 	return clamp(dist, 0.0, lap_dist)
 
 func _check_traffic(delta: float) -> float:
-	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
-	var forward := -transform.basis.z
+
+	var forward: Vector3 = -transform.basis.z
 	forward.y = 0.0
 	forward = forward.normalized()
-	var right := transform.basis.x.normalized()
-	
-	# Raise the origin slightly above the car body to prevent false self-hits
-	var origin := global_position + Vector3.UP * 0.8
-	
-	# 1. Cast a wider, longer check ahead (look 25 meters out)
-	var front_query := PhysicsRayQueryParameters3D.create(origin, origin + forward * 25.0)
-	front_query.exclude = [get_rid()]
-	var hit := space.intersect_ray(front_query)
-	
-	if not hit.is_empty():
-		var collider = hit.get("collider")
-		
-		# Check if we are looking at another car (Traffic or AI)
-		if collider and (collider is CharacterBody3D) and collider != self:
-			
-			# Check left and right clearance to see which escape route is open
-			var left_origin = origin - right * 1.5
-			var right_origin = origin + right * 1.5
-			
-			var left_query := PhysicsRayQueryParameters3D.create(left_origin, left_origin + forward * 15.0)
-			left_query.exclude = [get_rid()]
-			var left_hit := space.intersect_ray(left_query)
-			
-			var right_query := PhysicsRayQueryParameters3D.create(right_origin, right_origin + forward * 15.0)
-			right_query.exclude = [get_rid()]
-			var right_hit := space.intersect_ray(right_query)
-			
-			var left_clear = left_hit.is_empty()
-			var right_clear = right_hit.is_empty()
-			
-			# Steer toward whichever side is actually clear!
-			if left_clear and not right_clear:
-				return -1.0 # Steer Left safely
-			elif right_clear and not left_clear:
-				return 1.0  # Steer Right safely
-			elif left_clear and right_clear:
-				# Both open? Check where the car is relative to us and go opposite
-				var to_other = collider.global_position - global_position
-				var side_dot = right.dot(to_other.normalized())
-				return -1.0 if side_dot >= 0.0 else 1.0
-			else:
-				# Both sides blocked, default to a safe side instead of freezing/reversing
-				return 1.0
-				
-	return 0.0 # Path completely clear, no dodge needed
-	if not hit.is_empty():
-		var collider = hit["collider"]
 
-		if collider is StaticBody3D:
-			var normal : Vector3 = hit["normal"]
+	var right: Vector3 = transform.basis.x.normalized()
 
-			# Ignore roads, hills and ramps
-			if normal.y > 0.25:
-				return 0.0
+	var best_avoid: float = 0.0
 
-			var left_query := PhysicsRayQueryParameters3D.create(
-				origin,
-				origin - right * 4.0 + forward * 8.0
-			)
-			left_query.exclude = [get_rid()]
+	# Traffic cars
+	for body: Node in get_tree().get_nodes_in_group("traffic"):
 
-			var right_query := PhysicsRayQueryParameters3D.create(
-				origin,
-				origin + right * 4.0 + forward * 8.0
-			)
-			right_query.exclude = [get_rid()]
+		if not is_instance_valid(body):
+			continue
 
-			var left_hit := space.intersect_ray(left_query)
-			var right_hit := space.intersect_ray(right_query)
+		var offset: Vector3 = body.global_position - global_position
+		offset.y = 0.0
 
-			var left_clear := true
-			var right_clear := true
+		var distance: float = offset.length()
 
-			if not left_hit.is_empty():
-				var left_normal : Vector3 = left_hit["normal"]
+		if distance > 30.0:
+			continue
 
-				if left_normal.y < 0.25:
-					left_clear = false
+		var direction: Vector3 = offset.normalized()
 
-			if not right_hit.is_empty():
-				var right_normal : Vector3 = right_hit["normal"]
+		var ahead: float = forward.dot(direction)
 
-				if right_normal.y < 0.25:
-					right_clear = false
+		if ahead < 0.45:
+			continue
 
-			if left_clear and not right_clear:
-				return -1.0
+		var side: float = right.dot(direction)
 
-			if right_clear and not left_clear:
-				return 1.0
+		var strength: float = 1.0 - (distance / 30.0)
 
-			if left_clear and right_clear:
-				if randf() < 0.5:
-					return -1.0
-				else:
-					return 1.0
+		if side > 0.0:
+			best_avoid -= strength
+		else:
+			best_avoid += strength
 
-			return 0.0
+	# AI + player cars
+	for body: Node in get_tree().get_nodes_in_group("cars"):
+
+		if body == self:
+			continue
+
+		if not (body is CarController):
+			continue
+
+		var other_car: CarController = body
+
+		var offset: Vector3 = (
+			other_car.global_position
+			- global_position
+		)
+
+		offset.y = 0.0
+
+		var distance: float = offset.length()
+
+		if distance > 20.0:
+			continue
+
+		var direction: Vector3 = offset.normalized()
+
+		var ahead: float = forward.dot(direction)
+
+		if ahead < 0.45:
+			continue
+
+		var side: float = right.dot(direction)
+
+		var strength: float = (
+			1.0
+			- (distance / 20.0)
+		)
+
+		if side > 0.0:
+			best_avoid -= strength
+		else:
+			best_avoid += strength
+
+	return clamp(
+	best_avoid,
+	-0.35,
+	0.35
+)
+
 func update_position_label() -> void:
 	if not is_ai:
 		return
