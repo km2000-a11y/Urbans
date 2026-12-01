@@ -20,7 +20,7 @@ var torque_character_values := {
 	# 4x4 SUV
 	"Colossus Titan Max": TorqueCharacter.TORQUEY,
 	"Colossus Behemoth": TorqueCharacter.TORQUEY,
-	"Schroder Colosso": TorqueCharacter.NORMAL,
+	"Strandberg Colosso": TorqueCharacter.NORMAL,
 	"Mir Cars Nightwolf": TorqueCharacter.NORMAL,
 
 	# Muscle
@@ -110,7 +110,7 @@ var stability_values := {
 	"Linetti Terror": 3.80,
 
 	"Kuro Vault": 5.00,
-	"Schroder Colosso": 5.00,
+	"Strandberg Colosso": 5.00,
 
 	"Mir Cars Nightwolf": 6.00,
 
@@ -119,7 +119,7 @@ var stability_values := {
 }
 var oversteer_values := {
 
-	"Schroder Colosso": 0.00,
+	"Strandberg Colosso": 0.00,
 	"Mir Cars Nightwolf": 0.00,
 	"Colossus Behemoth": 0.00,
 	"Colossus Titan Max": 0.00,
@@ -273,7 +273,7 @@ var engine_type_values = {
 
 	"Colossus Titan Max": EngineType.V8_MUSCLE,
 	"Colossus Behemoth": EngineType.V8_MUSCLE,
-	"Schroder Colosso": EngineType.V6_NA,
+	"Strandberg Colosso": EngineType.V8_EXOTIC,
 	"Mir Cars Nightwolf": EngineType.V8_LUXURY,
 
 	# Muscle
@@ -401,7 +401,7 @@ var layout_values := {
 
 	"Colossus Titan Max": Layout.FA_L,
 	"Colossus Behemoth": Layout.FA_L,
-	"Schroder Colosso": Layout.FA_L,
+	"Strandberg Colosso": Layout.FA_T,
 	"Mir Cars Nightwolf": Layout.FA_L,
 
 	# Muscle
