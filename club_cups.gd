@@ -44,15 +44,12 @@ var cash_rewards := {
 "supercars": 125000,
 "track_cars": 150000
 }
-
 var class_lists: Dictionary = {
-
-	# MAIN CLASSES
 
 	"suv": [
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Schroder Colosso",
+		"Strandberg Colosso",
 		"Mir Cars Nightwolf"
 	],
 
@@ -77,7 +74,7 @@ var class_lists: Dictionary = {
 
 	"sedans": [
 		"Mir Cars Goblin",
-		"Strandberg Turbo",
+		"Berkshire Madman",
 		"Kuro Vault",
 		"Schroder Prince",
 		"Zenith Touring"
@@ -85,7 +82,6 @@ var class_lists: Dictionary = {
 
 	"urban": [
 		"Kronstadt Atrocity",
-		"Brutus Stingray",
 		"Kestrel Seabird",
 		"Kestrel Speedster",
 		"Brutus Mammoth",
@@ -96,6 +92,7 @@ var class_lists: Dictionary = {
 		"Bartoli Cruiser",
 		"Brutus Dragster",
 		"Berkshire V12-S",
+		"Brutus Stingray",
 		"Strandberg Predator"
 	],
 
@@ -123,14 +120,11 @@ var class_lists: Dictionary = {
 		"Brutus Sheriff"
 	],
 
-	# CHAMPIONSHIP CLASSES
-
 	"v6_engines":[
 		"Schroder Atrix Q32",
 		"Schroder Suppressor",
 		"Berkshire Mocha",
 		"Kronstadt Atrocity",
-		"Schroder Colosso",
 		"Zenith Touring",
 		"Zenith Horizon"
 	],
@@ -141,7 +135,7 @@ var class_lists: Dictionary = {
 	],
 
 	"businessman_racers":[
-		"Strandberg Turbo",
+		"Berkshire Madman",
 		"Kuro Vault",
 		"Kronstadt Regent",
 		"Strandberg Predator",
@@ -151,7 +145,8 @@ var class_lists: Dictionary = {
 		"Zenith Touring",
 		"Berkshire Mocha",
 		"Schroder Suppressor",
-		"Brutus Mammoth"
+		"Brutus Mammoth",
+		"Strandberg Colosso"
 	],
 
 	"japanese_cup":[
@@ -176,12 +171,11 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Schroder Prince",
 		"Mir Cars Nightwolf",
-		"Schroder Colosso"
+		"Strandberg Colosso"
 	],
 
 	"urban_performance_cars":[
 		"Kronstadt Atrocity",
-		"Brutus Stingray",
 		"Kestrel Seabird",
 		"Kestrel Speedster",
 		"Brutus Mammoth",
@@ -204,14 +198,17 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Brutus Stingray",
 		"Brutus Mammoth",
-		"Brutus Venom"
+		"Brutus Venom",
+		"Strandberg Colosso",
+		"Berkshire Madman"
 	],
 
 	"berkshire_cup":[
 		"Berkshire Blunt",
 		"Berkshire Mocha",
 		"Berkshire V12-S",
-		"Berkshire Tempest"
+		"Berkshire Tempest",
+		"Berkshire Madman"
 	],
 
 	"drop_top_challenge":[
@@ -226,7 +223,7 @@ var class_lists: Dictionary = {
 		"Colossus Titan Max",
 		"Colossus Behemoth",
 		"Mir Cars Nightwolf",
-		"Schroder Colosso",
+		"Strandberg Colosso",
 
 		"Straeda Volant",
 		"Schroder Atrix Q32",
@@ -239,7 +236,7 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 
 		"Mir Cars Goblin",
-		"Strandberg Turbo",
+		"Berkshire Madman",
 		"Kuro Vault",
 		"Schroder Prince",
 		"Zenith Touring",
@@ -257,13 +254,12 @@ var class_lists: Dictionary = {
 
 	"low_displacement_challenge":[
 		"Straeda Volant",
-		"Strandberg Turbo",
 		"Kestrel Seabird"
 	],
 
 	"swedish_cup":[
-		"Strandberg Turbo",
-		"Strandberg Predator"
+		"Strandberg Predator",
+		"Strandberg Colosso"
 	],
 
 	"gentleman_racers":[
@@ -297,6 +293,7 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
+		"Berkshire Madman",
 		"Kestrel Battleaxe",
 		"Kestrel Guillotine"
 	],
@@ -311,7 +308,6 @@ var class_lists: Dictionary = {
 
 	"german_cup":[
 		"Schroder Atrix Q32",
-		"Schroder Colosso",
 		"Schroder Suppressor",
 		"Eisenach Monarch",
 		"Eisenach Bengal",
@@ -344,6 +340,7 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
+		"Berkshire Madman",
 
 		"Bartoli Cruiser",
 		"Bartoli Track Cruiser",
@@ -360,7 +357,6 @@ var class_lists: Dictionary = {
 		"Mir Cars Nightwolf",
 
 		"Schroder Atrix Q32",
-		"Schroder Colosso",
 		"Schroder Suppressor",
 		"Eisenach Monarch",
 		"Eisenach Bengal",
@@ -377,9 +373,7 @@ var class_lists: Dictionary = {
 
 	"stingray_competition":[
 		"Brutus Stingray"
-	],
-
-	
+	]
 }
 var cup_rewards: Dictionary = {
 	"colossus": "Eisenach Bengal",

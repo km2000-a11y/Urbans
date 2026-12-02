@@ -21,7 +21,7 @@ var car_prices := {
 	# 4x4 SUV
 	"Colossus Behemoth": 0,
 	"Mir Cars Nightwolf": 25000,
-	"Schroder Colosso": 35000,
+	"Strandberg Colosso": 55000,
 	"Colossus Titan Max": 50000,
 
 	# Muscle
@@ -42,7 +42,7 @@ var car_prices := {
 
 	# Executive
 	"Mir Cars Goblin": 60000,
-	"Strandberg Turbo": 75000,
+	"Berkshire Madman": 75000,
 	"Kuro Vault": 85000,
 	"Schroder Prince": 95000,
 	"Zenith Touring": 105000,
@@ -82,7 +82,7 @@ var car_sell_prices := {
 	# 4x4 SUV
 	"Colossus Behemoth": 0,
 	"Mir Cars Nightwolf": 18750,
-	"Schroder Colosso": 26250,
+	"Strandberg Colosso": 26250,
 	"Colossus Titan Max": 37500,
 
 	# Muscle
@@ -104,7 +104,7 @@ var car_sell_prices := {
 
 	# Executive
 	"Mir Cars Goblin": 45000,
-	"Strandberg Turbo": 56250,
+	"Berkshire Madman": 56250,
 	"Kuro Vault": 63750,
 	"Schroder Prince": 71250,
 	"Zenith Touring": 78750,
@@ -184,13 +184,13 @@ var car_colors = {
 	Color8(0,0,0)
 ],
 
-"Schroder Colosso":[
-	Color8(180,180,180),
-	Color8(255,255,255),
-	Color8(60,60,60),
-	Color8(0,70,120),
-	Color8(0,60,20),
-	Color8(120,0,0)
+"Strandberg Colosso": [
+	Color8(180, 180, 180), # Default silver
+	Color8(255, 255, 255), # White
+	Color8(60, 60, 60),    # Dark grey
+	Color8(0, 70, 120),    # Deep blue
+	Color8(0, 60, 20),     # Dark green
+	Color8(120, 0, 0)      # Burgundy red
 ],
 
 "Mir Cars Nightwolf":[
@@ -365,13 +365,17 @@ var car_colors = {
 
 # EXECUTIVE
 
-"Strandberg Turbo":[
-	Color8(133,82,141),    # Aubergine (default)
-	Color8(255,220,70),    # Cream Yellow
-	Color8(255,255,255),   # White
-	Color8(183,0,0),       # Deep Red
-	Color8(28,74,135),     # Dark Blue
-	Color8(180,180,180)    # Silver
+"Berkshire Madman":[
+	Color8(123,3,35),      # British Racing Burgundy (default)
+	Color8(20,20,20),      # Jet Black
+	Color8(245,245,240),   # Old English White
+	Color8(185,185,175),   # Silver Frost
+	Color8(25,35,80),      # Royal Navy Blue
+	Color8(0,66,37),       # British Racing Green
+	Color8(145,145,125),   # Champagne Beige
+	Color8(90,70,50),      # Walnut Brown
+	Color8(80,20,20),      # Claret Red
+	Color8(60,60,70)       # Gunmetal Grey
 ],
 "Mir Cars Goblin":[
 	Color8(20,20,20),     # Black
@@ -704,7 +708,7 @@ var car_colors = {
 var suv_list = [
 	"Colossus Titan Max",
 	"Colossus Behemoth",
-	"Schroder Colosso",
+	"Strandberg Colosso",
 	"Mir Cars Nightwolf",
 ]
 
@@ -729,7 +733,7 @@ var urban_list = [
 ]
 var sedans_list = [
 	"Mir Cars Goblin",
-	"Strandberg Turbo",
+	"Berkshire Madman",
 	"Kuro Vault",
 	"Schroder Prince",
 	"Zenith Touring",
@@ -790,12 +794,18 @@ var suv = {
 		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 488 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
-	"Schroder Colosso":[
-		"", "Country: Germany", "HP: 237", "WEIGHT: 2340 KG",
-		"0-100 KM/H: 8.5s", "TOP SPEED: 211 KM/H",
-		"ENGINE: V6 3.6L", "ASPIRATION: NA", "TORQUE: 370 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
+	"Strandberg Colosso":[
+	"",
+	"Country: Sweden",
+	"HP: 311",
+	"WEIGHT: 2175 KG",
+	"0-100 KM/H: 7.3s",
+	"TOP SPEED: 215 KM/H",
+	"ENGINE: V8 4.4L",
+	"ASPIRATION: NA",
+	"TORQUE: 440 NM",
+	"TRANSMISSION: FOUR-WHEEL DRIVE"
+],
 	"Mir Cars Nightwolf":[
 		"", "Country: UAE", "HP: 220", "WEIGHT: 2668 KG",
 		"0-100 KM/H: 12.0s", "TOP SPEED: 195 KM/H",
@@ -890,12 +900,18 @@ var sedans = {
 		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 360 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-	"Strandberg Turbo":[
-		"", "Country: Sweden", "HP: 300", "WEIGHT: 1667 KG",
-		"0-100 KM/H: 5.8s", "TOP SPEED: 250 KM/H",
-		"ENGINE: L5 2.3L", "ASPIRATION: Turbo", "TORQUE: 320 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
+	"Berkshire Madman":[
+	"",
+	"Country: UK",
+	"HP: 260",
+	"WEIGHT: 1680 KG",
+	"0-100 KM/H: 6.3s",
+	"TOP SPEED: 250 KM/H",
+	"ENGINE: V8 4.6L",
+	"ASPIRATION: NA",
+	"TORQUE: 410 NM",
+	"TRANSMISSION: REAR-WHEEL DRIVE"
+],
 	"Kuro Vault":[
 		"", "Country: Japan", "HP: 290", "WEIGHT: 1760 KG",
 		"0-100 KM/H: 6.1s", "TOP SPEED: 256 KM/H",
@@ -1159,7 +1175,7 @@ var car_scene_paths = {
 	"Berkshire Blunt":"res://Scenes/jaguar_xkr.tscn",
 	"Brutus Viper":"res://Scenes/gt500.tscn",
 	"Mir Cars Hutch":"res://Scenes/chevelle_ss.tscn",
-	"Schroder Colosso":"res://Scenes/audi_q7.tscn",
+	"Strandberg Colosso":"res://Scenes/audi_q7.tscn",
 	"Eisenach Black Panda":"res://Scenes/bmw_330d.tscn",
 	"Eisenach Bengal":"res://Scenes/bmw_135.tscn",
 	"Schroder Prince":"res://Scenes/passat.tscn",
@@ -1183,7 +1199,7 @@ var car_scene_paths = {
 	"Berkshire Tempest":"res://Scenes/vanquish.tscn",
 	"Brutus Dragster":"res://Scenes/pontiac_gto.tscn",
 	"Mir Cars Regent":"res://Scenes/gs300.tscn",
-	"Strandberg Turbo":"res://Scenes/volvo_s60r.tscn",
+	"Berkshire Madman":"res://Scenes/mg_zt_260.tscn",
 	"Kuro Serenity":"res://Scenes/lexus_sc.tscn",
 	"Eisenach Goblin":"res://Scenes/bmw_1m.tscn",
 	"Mir Cars Goblin":"res://Scenes/ford_mondeo.tscn",
@@ -2291,6 +2307,12 @@ func car_has_bodykits() -> bool:
 		"Zenith Horizon",
 		"Berkshire Blunt",
 		"Kronstadt Atrocity",
+		"Eisenach Bengal",
+		"Berkshire Madman",
+		"Schroder Regent",
+		"Schroder Atrix Q32",
+		"Strandberg Predator",
+		"Brutus Dragster",
+		"Brutus Mammoth",
 		"Straeda Volant",
-		"Strandberg Turbo",
 	]

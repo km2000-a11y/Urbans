@@ -41,7 +41,7 @@ var torque_character_values := {
 
 	# Executive
 	"Mir Cars Goblin": TorqueCharacter.NORMAL,
-	"Strandberg Turbo": TorqueCharacter.TORQUEY,
+	"Berkshire Madman": TorqueCharacter.TORQUEY,
 	"Kuro Vault": TorqueCharacter.NORMAL,
 	"Schroder Prince": TorqueCharacter.NORMAL,
 	"Zenith Touring": TorqueCharacter.NORMAL,
@@ -95,7 +95,7 @@ var stability_values := {
 	"Zenith Horizon": 0.85,
 
 	"Eisenach Bengal": 1.00,
-	"Strandberg Turbo": 1.00,
+	"Berkshire Madman": 1.00,
 	"Mir Cars Goblin": 1.00,
 
 	"Berkshire Blunt": 1.40,
@@ -138,7 +138,7 @@ var oversteer_values := {
 
 	"Berkshire Blunt": 0.40,
 
-	"Strandberg Turbo": 0.80,
+	"Berkshire Madman": 4.80,
 
 	"Eisenach Bengal": 1.00,
 	"Bartoli Cruiser": 1.00,
@@ -298,7 +298,7 @@ var engine_type_values = {
 	# Executive
 
 	"Mir Cars Goblin": EngineType.V8_LUXURY,
-	"Strandberg Turbo": EngineType.I5_TURBO,
+	"Berkshire Madman": EngineType.V8_MUSCLE,
 	"Kuro Vault": EngineType.V8_LUXURY,
 	"Schroder Prince": EngineType.V8_EXOTIC,
 	"Zenith Touring": EngineType.V6_NA,
@@ -426,7 +426,7 @@ var layout_values := {
 	# Executive
 
 	"Mir Cars Goblin": Layout.FF_L,
-	"Strandberg Turbo": Layout.FF_T,
+	"Berkshire Madman": Layout.FR,
 	"Kuro Vault": Layout.FF_L,
 	"Schroder Prince": Layout.FA_L,
 	"Zenith Touring": Layout.FF_L,
@@ -1515,19 +1515,23 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 			TorqueCharacter.DIESEL:
 
-				if speed_kmh < 70.0:
-					accel_kmh_per_sec *= 0.75
-				elif speed_kmh < 100.0:
-					accel_kmh_per_sec *= 1.00
-				elif speed_kmh < 180.0:
-					accel_kmh_per_sec *= 1.30
-				elif speed_kmh < 220.0:
-					accel_kmh_per_sec *= 1.00
-				else:
-					accel_kmh_per_sec *= 0.85
+				if speed_kmh < 60.0:
+					accel_kmh_per_sec *= 1.35
 
-				shift_delay = 0.30
-				shift_up_rpm = int(max_rpm * 0.70)	
+				elif speed_kmh < 120.0:
+					accel_kmh_per_sec *= 1.20
+
+				elif speed_kmh < 180.0:
+					accel_kmh_per_sec *= 0.95
+
+				elif speed_kmh < 220.0:
+					accel_kmh_per_sec *= 0.75
+
+				else:
+					accel_kmh_per_sec *= 0.60
+
+				shift_delay = 0.40
+				shift_up_rpm = int(max_rpm * 0.65)	
 		# Engine personality modifies WHERE power happens
 		accel_kmh_per_sec *= engine_multiplier
 		forward_speed = current_speed
@@ -2210,14 +2214,20 @@ func _find_and_add_car_exceptions(node: Node) -> void:
 func set_body_kit(kit: int) -> void:
 	body_kit = kit
 
-	$ModelRoot/BodyKit1.visible = false
-	$ModelRoot/BodyKit2.visible = false
+	var kit1 := get_node_or_null("ModelRoot/BodyKit1")
+	var kit2 := get_node_or_null("ModelRoot/BodyKit2")
 
-	if kit == 1:
-		$ModelRoot/BodyKit1.visible = true
+	if kit1:
+		kit1.visible = false
 
-	elif kit == 2:
-		$ModelRoot/BodyKit2.visible = true
+	if kit2:
+		kit2.visible = false
+
+	if kit == 1 and kit1:
+		kit1.visible = true
+
+	elif kit == 2 and kit2:
+		kit2.visible = true
 func apply_material_recursive(node: Node) -> void:
 
 	for child in node.get_children():

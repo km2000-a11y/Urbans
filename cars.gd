@@ -21,12 +21,10 @@ var money_save_path := "user://money.save"
 
 var class_lists: Dictionary = {
 
-	# MAIN CLASSES
-
 	"suv": [
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Schroder Colosso",
+		"Strandberg Colosso",
 		"Mir Cars Nightwolf"
 	],
 
@@ -51,7 +49,7 @@ var class_lists: Dictionary = {
 
 	"sedans": [
 		"Mir Cars Goblin",
-		"Strandberg Turbo",
+		"Berkshire Madman",
 		"Kuro Vault",
 		"Schroder Prince",
 		"Zenith Touring"
@@ -97,14 +95,11 @@ var class_lists: Dictionary = {
 		"Brutus Sheriff"
 	],
 
-	# CHAMPIONSHIP CLASSES
-
 	"v6_engines":[
 		"Schroder Atrix Q32",
 		"Schroder Suppressor",
 		"Berkshire Mocha",
 		"Kronstadt Atrocity",
-		"Schroder Colosso",
 		"Zenith Touring",
 		"Zenith Horizon"
 	],
@@ -115,7 +110,7 @@ var class_lists: Dictionary = {
 	],
 
 	"businessman_racers":[
-		"Strandberg Turbo",
+		"Berkshire Madman",
 		"Kuro Vault",
 		"Kronstadt Regent",
 		"Strandberg Predator",
@@ -125,7 +120,8 @@ var class_lists: Dictionary = {
 		"Zenith Touring",
 		"Berkshire Mocha",
 		"Schroder Suppressor",
-		"Brutus Mammoth"
+		"Brutus Mammoth",
+		"Strandberg Colosso"
 	],
 
 	"japanese_cup":[
@@ -150,7 +146,7 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Schroder Prince",
 		"Mir Cars Nightwolf",
-		"Schroder Colosso"
+		"Strandberg Colosso"
 	],
 
 	"urban_performance_cars":[
@@ -177,14 +173,17 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Brutus Stingray",
 		"Brutus Mammoth",
-		"Brutus Venom"
+		"Brutus Venom",
+		"Strandberg Colosso",
+		"Berkshire Madman"
 	],
 
 	"berkshire_cup":[
 		"Berkshire Blunt",
 		"Berkshire Mocha",
 		"Berkshire V12-S",
-		"Berkshire Tempest"
+		"Berkshire Tempest",
+		"Berkshire Madman"
 	],
 
 	"drop_top_challenge":[
@@ -199,7 +198,7 @@ var class_lists: Dictionary = {
 		"Colossus Titan Max",
 		"Colossus Behemoth",
 		"Mir Cars Nightwolf",
-		"Schroder Colosso",
+		"Strandberg Colosso",
 
 		"Straeda Volant",
 		"Schroder Atrix Q32",
@@ -212,7 +211,7 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 
 		"Mir Cars Goblin",
-		"Strandberg Turbo",
+		"Berkshire Madman",
 		"Kuro Vault",
 		"Schroder Prince",
 		"Zenith Touring",
@@ -230,13 +229,12 @@ var class_lists: Dictionary = {
 
 	"low_displacement_challenge":[
 		"Straeda Volant",
-		"Strandberg Turbo",
 		"Kestrel Seabird"
 	],
 
 	"swedish_cup":[
-		"Strandberg Turbo",
-		"Strandberg Predator"
+		"Strandberg Predator",
+		"Strandberg Colosso"
 	],
 
 	"gentleman_racers":[
@@ -270,6 +268,7 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
+		"Berkshire Madman",
 		"Kestrel Battleaxe",
 		"Kestrel Guillotine"
 	],
@@ -284,7 +283,6 @@ var class_lists: Dictionary = {
 
 	"german_cup":[
 		"Schroder Atrix Q32",
-		"Schroder Colosso",
 		"Schroder Suppressor",
 		"Eisenach Monarch",
 		"Eisenach Bengal",
@@ -317,6 +315,7 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
+		"Berkshire Madman",
 
 		"Bartoli Cruiser",
 		"Bartoli Track Cruiser",
@@ -333,7 +332,6 @@ var class_lists: Dictionary = {
 		"Mir Cars Nightwolf",
 
 		"Schroder Atrix Q32",
-		"Schroder Colosso",
 		"Schroder Suppressor",
 		"Eisenach Monarch",
 		"Eisenach Bengal",
@@ -350,9 +348,7 @@ var class_lists: Dictionary = {
 
 	"stingray_competition":[
 		"Brutus Stingray"
-	],
-
-	
+	]
 }
 var car_scene_paths = {
 	"Colossus Titan Max":"res://Scenes/hummer_h1.tscn",
@@ -380,7 +376,7 @@ var car_scene_paths = {
 	"Berkshire Blunt":"res://Scenes/jaguar_xkr.tscn",
 	"Brutus Viper":"res://Scenes/gt500.tscn",
 	"Mir Cars Hutch":"res://Scenes/chevelle_ss.tscn",
-	"Schroder Colosso":"res://Scenes/audi_q7.tscn",
+	"Strandberg Colosso":"res://Scenes/audi_q7.tscn",
 	"Eisenach Black Panda":"res://Scenes/bmw_330d.tscn",
 	"Eisenach Bengal":"res://Scenes/bmw_135.tscn",
 	"Schroder Prince":"res://Scenes/passat.tscn",
@@ -403,7 +399,7 @@ var car_scene_paths = {
 	"Berkshire Tempest":"res://Scenes/vanquish.tscn",
 	"Brutus Dragster":"res://Scenes/pontiac_gto.tscn",
 	"Mir Cars Regent":"res://Scenes/gs300.tscn",
-	"Strandberg Turbo":"res://Scenes/volvo_s60r.tscn",
+	"Berkshire Madman":"res://Scenes/mg_zt_260.tscn",
 	"Kuro Serenity":"res://Scenes/lexus_sc.tscn",
 	"Eisenach Goblin":"res://Scenes/bmw_1m.tscn",
 	"Mir Cars Goblin":"res://Scenes/ford_mondeo.tscn",
@@ -474,13 +470,13 @@ var car_colors = {
 	Color8(0,0,0)
 ],
 
-"Schroder Colosso":[
-	Color8(180,180,180),
-	Color8(255,255,255),
-	Color8(60,60,60),
-	Color8(0,70,120),
-	Color8(0,60,20),
-	Color8(120,0,0)
+"Strandberg Colosso": [
+	Color8(180, 180, 180), # Default silver
+	Color8(255, 255, 255), # White
+	Color8(60, 60, 60),    # Dark grey
+	Color8(0, 70, 120),    # Deep blue
+	Color8(0, 60, 20),     # Dark green
+	Color8(120, 0, 0)      # Burgundy red
 ],
 
 "Mir Cars Nightwolf":[
@@ -655,13 +651,17 @@ var car_colors = {
 
 # EXECUTIVE
 
-"Strandberg Turbo":[
-	Color8(133,82,141),    # Aubergine (default)
-	Color8(255,220,70),    # Cream Yellow
-	Color8(255,255,255),   # White
-	Color8(183,0,0),       # Deep Red
-	Color8(28,74,135),     # Dark Blue
-	Color8(180,180,180)    # Silver
+"Berkshire Madman":[
+	Color8(123,3,35),      # British Racing Burgundy (default)
+	Color8(20,20,20),      # Jet Black
+	Color8(245,245,240),   # Old English White
+	Color8(185,185,175),   # Silver Frost
+	Color8(25,35,80),      # Royal Navy Blue
+	Color8(0,66,37),       # British Racing Green
+	Color8(145,145,125),   # Champagne Beige
+	Color8(90,70,50),      # Walnut Brown
+	Color8(80,20,20),      # Claret Red
+	Color8(60,60,70)       # Gunmetal Grey
 ],
 "Mir Cars Goblin":[
 	Color8(20,20,20),     # Black
