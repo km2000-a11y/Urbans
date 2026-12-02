@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://dyogt6lb5eqx"]
+[gd_scene load_steps=43 format=3 uid="uid://dyogt6lb5eqx"]
 
 [ext_resource type="Script" uid="uid://c3pyr47qwkgbe" path="res://Scripts/audi_a8_42_2004.gd" id="1_ojkus"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_gf76w"]
@@ -98,6 +98,35 @@ size = Vector3(0.7, 0.3, 0.25)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nq5fq"]
 albedo_color = Color(0, 0, 0.196078, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ojkus"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gf76w"]
+size = Vector3(0.6, 0.05, 0.1)
+
+[sub_resource type="TextMesh" id="TextMesh_eptqn"]
+text = "NORDMANN"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f6137"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0xqwp"]
+size = Vector3(0.7, 0.25, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c75ow"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_83is5"]
+size = Vector3(0.9, 0.1, 0.1)
+
+[sub_resource type="TextMesh" id="TextMesh_k3j48"]
+text = "SCHRODER MOTORSPORT"
+font_size = 10
+
+[sub_resource type="TextMesh" id="TextMesh_0fcjf"]
+text = "15"
+font_size = 32
 
 [node name="PASSAT" type="CharacterBody3D"]
 axis_lock_angular_x = true
@@ -292,3 +321,62 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.3, -3.52452e-08, 0.644392, -0.
 material_override = SubResource("StandardMaterial3D_nq5fq")
 mesh = SubResource("BoxMesh_wi1i1")
 skeleton = NodePath("../..")
+
+[node name="BodyKit1" type="Node3D" parent="ModelRoot"]
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0313079, 0.11611, 1.11022)
+material_override = SubResource("StandardMaterial3D_ojkus")
+mesh = SubResource("BoxMesh_gf76w")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0313079, 0.548759, -0.48271)
+material_override = SubResource("StandardMaterial3D_ojkus")
+mesh = SubResource("BoxMesh_gf76w")
+
+[node name="BodyKit2" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.137014, 0.094759, -0.0464182)
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+transform = Transform3D(-1.31134e-08, 0, -0.3, 0, 0.3, 0, 0.3, 0, -1.31134e-08, -0.525719, 0.412312, 0.0772792)
+mesh = SubResource("TextMesh_eptqn")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+transform = Transform3D(-1.31134e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.31134e-08, 0.319708, 0.410241, 0.0430198)
+mesh = SubResource("TextMesh_eptqn")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+transform = Transform3D(0.999972, 0.0125926, -0.00143826, -0.00740401, 1.69994, 0.00527912, 0.00098488, -0.00597077, 1.49999, -0.103256, 0.371736, 0.0893651)
+material_override = SubResource("StandardMaterial3D_f6137")
+mesh = SubResource("BoxMesh_0xqwp")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.121492, 0.45937, -0.404926)
+material_override = SubResource("StandardMaterial3D_c75ow")
+mesh = SubResource("BoxMesh_83is5")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.121493, 0.0134169, 1.17444)
+material_override = SubResource("StandardMaterial3D_c75ow")
+mesh = SubResource("BoxMesh_83is5")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.288203, 0.267176, 0.315792)
+mesh = SubResource("TextMesh_k3j48")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.507918, 0.267176, 0.315792)
+mesh = SubResource("TextMesh_k3j48")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -0.0909475, 0.656086, 0.146562)
+mesh = SubResource("TextMesh_0fcjf")
+skeleton = NodePath("../../Body/MeshInstance3D10")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -0.0909476, 0.392426, 0.889257)
+mesh = SubResource("TextMesh_0fcjf")
+skeleton = NodePath("../../Body/MeshInstance3D10")

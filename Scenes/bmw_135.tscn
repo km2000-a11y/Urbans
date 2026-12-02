@@ -282,11 +282,6 @@ transform = Transform3D(0.3, 0, 0, 0, 2, 0, 0, 0, 2, 0.0313079, 0.463502, 0.8150
 material_override = SubResource("StandardMaterial3D_ajxe3")
 mesh = SubResource("BoxMesh_sowlc")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1, 0.524363, 0.463502, 0.336647)
-material_override = SubResource("StandardMaterial3D_ajxe3")
-mesh = SubResource("BoxMesh_sowlc")
-
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
 transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1, -0.47049, 0.463502, 0.336646)
 material_override = SubResource("StandardMaterial3D_ajxe3")
