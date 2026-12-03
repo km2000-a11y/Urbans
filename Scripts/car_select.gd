@@ -6,6 +6,7 @@ extends CanvasLayer
 # -------------------------
 var stability_factor := 1.0
 var body_kit := 0
+var preview_load_id := 0
 
 
 var car_class := ""
@@ -48,7 +49,7 @@ var car_prices := {
 	"Zenith Touring": 105000,
 
 	# Urban Performance
-	"Brutus Stingray": 230000,
+	"Zenith Stingray": 230000,
 	"Brutus Mammoth":90000,
 	"Kestrel Seabird": 125000,
 	"Kestrel Speedster": 135000,
@@ -82,7 +83,7 @@ var car_sell_prices := {
 	# 4x4 SUV
 	"Colossus Behemoth": 0,
 	"Mir Cars Nightwolf": 18750,
-	"Strandberg Colosso": 26250,
+	"Strandberg Colosso": 41250,
 	"Colossus Titan Max": 37500,
 
 	# Muscle
@@ -99,7 +100,6 @@ var car_sell_prices := {
 	"Kronstadt Regent": 41250,
 	"Schroder Suppressor": 52500,
 	"Berkshire Mocha": 60000,
-	"Brutus Mammoth":67000,
 	"Eisenach Monarch": 67500,
 
 	# Executive
@@ -110,7 +110,7 @@ var car_sell_prices := {
 	"Zenith Touring": 78750,
 
 	# Urban Performance
-	"Brutus Stingray": 86250,
+	"Brutus Mammoth": 67500,
 	"Kestrel Seabird": 93750,
 	"Kestrel Speedster": 101250,
 	"Kronstadt Atrocity": 108750,
@@ -121,6 +121,7 @@ var car_sell_prices := {
 	"Bartoli Cruiser": 131250,
 	"Brutus Dragster": 142500,
 	"Berkshire V12-S": 165000,
+	"Zenith Stingray": 172500,
 
 	# Sport Racing
 	"Brutus Venom": 176250,
@@ -139,7 +140,6 @@ var car_sell_prices := {
 	"Bartoli Track Cruiser": 450000,
 	"Mir Cars Athletic C70": 525000,
 }
-
 
 
 # 3D Preview
@@ -322,12 +322,13 @@ var car_colors = {
 	Color8(90,90,90)
 ],
 
-"Brutus Stingray":[
-	Color8(214,192,161),
-	Color8(255,0,0),
-	Color8(180,180,180),
-	Color8(0,0,0)
+"Zenith Stingray":[
+	Color8(255,255,255),   # Pearl White (default)
+	Color8(15,15,15),      # Obsidian Black
+	Color8(95,95,105),     # Gunmetal Grey
+	Color8(125,0,0)        # Deep Burgundy
 ],
+
 
 "Berkshire Blunt":[
 	Color8(0,66,37),
@@ -755,7 +756,7 @@ var sport_list = [
 	"Bartoli Cruiser",
 	"Brutus Dragster",
 	"Berkshire V12-S",
-	"Brutus Stingray",
+	"Zenith Stingray",
 ]
 
 var sport_racing_list = [
@@ -981,12 +982,12 @@ var sport = {
 		"ENGINE: V8 4.2L", "ASPIRATION: NA", "TORQUE: 450 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-	"Brutus Stingray":[
-		"", "Country: USA", "HP: 443", "WEIGHT: 1645 KG",
-		"0-100 KM/H: 4.6s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 4.4L", "ASPIRATION: NA", "TORQUE: 420 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
+	"Zenith Stingray":[
+	"", "Country: Japan", "HP: 420", "WEIGHT: 1880 KG",
+	"0-100 KM/H: 4.7s", "TOP SPEED: 284 KM/H",
+	"ENGINE: V8 5.6L", "ASPIRATION: NA", "TORQUE: 565 NM",
+	"TRANSMISSION: REAR-WHEEL DRIVE"
+],
 	"Berkshire V12-S":[
 		"", "Country: UK", "HP: 420", "WEIGHT: 1740 KG",
 		"0-100 KM/H: 5.0s", "TOP SPEED: 295 KM/H",
@@ -1169,7 +1170,7 @@ var car_scene_paths = {
 
 	"Kestrel Seabird":"res://Scenes/lotus_exige_s.tscn",
 	"Eisenach Roadstar":"res://Scenes/bmw_z8.tscn",
-	"Brutus Stingray":"res://Scenes/cadillac_cts.tscn",
+	"Zenith Stingray":"res://Scenes/infiniti_m56.tscn",
 	"Kuro Zephyr V6":"res://Scenes/lexus_is350.tscn",
 	"Kestrel Speedster":"res://Scenes/morgan_aero_8.tscn",
 	"Berkshire Blunt":"res://Scenes/jaguar_xkr.tscn",
@@ -1420,38 +1421,63 @@ func update_car_ui(stats: Array, name: String):
 # -------------------------
 func load_preview_car(path: String):
 
+	preview_load_id += 1
+	var my_id := preview_load_id
+
 	if preview_car:
 		preview_car.queue_free()
+		preview_car = null
 
-	var car_scene = load(path)
+	var car_scene: PackedScene = load(path)
 
 	if car_scene == null:
 		return
 
 	await get_tree().process_frame
-	await get_tree().process_frame
+
+	if my_id != preview_load_id:
+		return
 
 	var car = car_scene.instantiate()
-	car.car_name = car_name
+
+	if car == null:
+		return
 
 	preview_holder.add_child(car)
 
+	if my_id != preview_load_id:
+		car.queue_free()
+		return
+
 	preview_car = car
 
+	car.car_name = car_name
+
+	if car.has_method("apply_stats"):
+		car.apply_stats()
+
+	var model_root: Node3D
+
+	if car.has_node("ModelRoot"):
+		model_root = car.get_node("ModelRoot")
+	else:
+		model_root = car
+
+	model_root.scale = Vector3.ONE * 1.5
+	model_root.position = Vector3.ZERO
 	# -------------------------
-	# BODY KIT SUPPORT
-	# -------------------------
+# BODY KIT SUPPORT
+# -------------------------
 
 	var supports_kits := car_has_bodykits()
 
 	var show_bodykit_buttons := supports_kits \
-	and Cars.garage_mode \
-	and not Cars.dealership_mode
+		and Cars.garage_mode \
+		and not Cars.dealership_mode
+
 	$Control/BodyKit1Button.visible = show_bodykit_buttons
 	$Control/BodyKit2Button.visible = show_bodykit_buttons
 	$StockBtn.visible = show_bodykit_buttons
-	$StockBtn.visible = show_bodykit_buttons
-
 
 	if not supports_kits:
 		body_kit = 0
@@ -1459,22 +1485,16 @@ func load_preview_car(path: String):
 
 		var saved_kit := 0
 
-		if GameMode.game_mode == "Club Cups":
-			if Cars.unlocked_cars.has(car_name):
-				saved_kit = Cars.unlocked_cars[car_name].get(
-					"body_kit",
-					0
-				)
+		if Cars.unlocked_cars.has(car_name):
+			saved_kit = Cars.unlocked_cars[car_name].get(
+				"body_kit",
+				0
+			)
 
 		body_kit = saved_kit
 
-		var kit1 = preview_car.get_node_or_null(
-			"ModelRoot/BodyKit1"
-		)
-
-		var kit2 = preview_car.get_node_or_null(
-			"ModelRoot/BodyKit2"
-		)
+		var kit1 = car.get_node_or_null("ModelRoot/BodyKit1")
+		var kit2 = car.get_node_or_null("ModelRoot/BodyKit2")
 
 		if kit1:
 			kit1.visible = (saved_kit == 1)
@@ -1488,34 +1508,6 @@ func load_preview_car(path: String):
 			$Control/ColorSelector.hide()
 		else:
 			$Control/ColorSelector.show()
-
-	# -------------------------
-	# NORMAL PREVIEW SETUP
-	# -------------------------
-
-	car.apply_stats()
-
-	var model_root: Node3D
-
-	if car.has_node("ModelRoot"):
-		model_root = car.get_node("ModelRoot")
-	else:
-		model_root = car
-
-	model_root.scale = Vector3.ONE * 1.5
-	model_root.position = Vector3.ZERO
-
-	await get_tree().process_frame
-
-	var cc = find_car_controller(car)
-
-	if cc != null:
-		_update_live_stats(cc)
-
-	update_car_ui(
-		get_base_stats_for(car_name),
-		car_name
-	)
 
 func _process(delta):
 	if Cars.dealership_mode:
@@ -2250,8 +2242,8 @@ func _on_body_kit_1_button_pressed() -> void:
 
 	$Control/ColorSelector.show()
 
-	if GameMode.game_mode == "Club Cups":
-		Cars.unlocked_cars[car_name]["body_kit"] = 1
+	if Cars.unlocked_cars.has(car_name) and Cars.garage_mode:
+		Cars.unlocked_cars[car_name]["body_kit"] = body_kit
 		Cars.save_unlocked_cars()
 func _on_body_kit_2_button_pressed() -> void:
 	if not car_has_bodykits():
@@ -2309,7 +2301,10 @@ func car_has_bodykits() -> bool:
 		"Kronstadt Atrocity",
 		"Eisenach Bengal",
 		"Berkshire Madman",
-		"Schroder Regent",
+		"Schroder Prince",
+		"Brutus Viper",
+		"Mir Cars Hutch",
+		"Kestrel Speedster",
 		"Schroder Atrix Q32",
 		"Strandberg Predator",
 		"Brutus Dragster",

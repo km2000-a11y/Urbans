@@ -92,7 +92,7 @@ var class_lists: Dictionary = {
 		"Bartoli Cruiser",
 		"Brutus Dragster",
 		"Berkshire V12-S",
-		"Brutus Stingray",
+		"Zenith Stingray",
 		"Strandberg Predator"
 	],
 
@@ -131,7 +131,8 @@ var class_lists: Dictionary = {
 
 	"zenith_competition":[
 		"Zenith Horizon",
-		"Zenith Touring"
+		"Zenith Touring",
+		"Zenith Stingray"
 	],
 
 	"businessman_racers":[
@@ -143,6 +144,7 @@ var class_lists: Dictionary = {
 		"Mir Cars Goblin",
 		"Eisenach Monarch",
 		"Zenith Touring",
+		"Zenith Stingray",
 		"Berkshire Mocha",
 		"Schroder Suppressor",
 		"Brutus Mammoth",
@@ -153,7 +155,8 @@ var class_lists: Dictionary = {
 		"Zenith Horizon",
 		"Mir Cars Nightwolf",
 		"Zenith Touring",
-		"Kuro Vault"
+		"Kuro Vault",
+		"Zenith Stingray"
 	],
 
 	"diesel_masters":[
@@ -196,7 +199,7 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Bartoli Cruiser",
 		"Brutus Dragster",
-		"Brutus Stingray",
+		"Zenith Stingray",
 		"Brutus Mammoth",
 		"Brutus Venom",
 		"Strandberg Colosso",
@@ -215,7 +218,6 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Kestrel Speedster",
-		"Brutus Stingray",
 		"Kronstadt Atrocity"
 	],
 
@@ -242,7 +244,6 @@ var class_lists: Dictionary = {
 		"Zenith Touring",
 
 		"Kronstadt Atrocity",
-		"Brutus Stingray",
 		"Kestrel Seabird",
 		"Kestrel Speedster",
 		"Brutus Mammoth",
@@ -266,7 +267,7 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
-		"Brutus Stingray",
+		"Zenith Stingray",
 		"Strandberg Predator",
 		"Bartoli Cruiser",
 		"Berkshire Mocha",
@@ -280,7 +281,6 @@ var class_lists: Dictionary = {
 		"Colossus Titan Max",
 		"Colossus Behemoth",
 		"Mir Cars Goblin",
-		"Brutus Stingray",
 		"Brutus Mammoth",
 		"Brutus Venom",
 		"Brutus Thunderbolt"
@@ -303,7 +303,8 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
-		"Berkshire Tempest"
+		"Berkshire Tempest",
+		"Zenith Stingray"
 	],
 
 	"german_cup":[
@@ -355,6 +356,7 @@ var class_lists: Dictionary = {
 		"Zenith Touring",
 		"Kuro Vault",
 		"Mir Cars Nightwolf",
+		"Zenith Stingray",
 
 		"Schroder Atrix Q32",
 		"Schroder Suppressor",
@@ -372,7 +374,7 @@ var class_lists: Dictionary = {
 	],
 
 	"stingray_competition":[
-		"Brutus Stingray"
+		"Zenith Stingray"
 	]
 }
 var cup_rewards: Dictionary = {
@@ -411,7 +413,7 @@ var cup_rewards: Dictionary = {
 
 	"under_400_hp": "Berkshire V12-S",
 
-	"german_cup": "Brutus Stingray",
+	"german_cup": "Zenith Stingray",
 
 	"swedish_cup": "Berkshire Mocha",
 

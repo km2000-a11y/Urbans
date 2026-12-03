@@ -265,7 +265,13 @@ func _setup_duel():
 	DuelManager.main_scene = self
 
 	player_car = DuelManager.player_car
-	_apply_bodykit_to_car(player_car)
+	var model_root := player_car.get_node_or_null("ModelRoot")
+
+	if model_root and (
+		model_root.has_node("BodyKit1")
+		or model_root.has_node("BodyKit2")
+	):
+		_apply_bodykit_to_car(player_car)
 	_force_player_camera()
 
 	var cars = DuelManager.get_all_race_cars()
@@ -308,7 +314,12 @@ func _setup_normal_race():
 	NormalRaceManager.spawn_race(self)
 
 	player_car = NormalRaceManager.player_car
-	_apply_bodykit_to_car(player_car)
+	if player_car and (
+		player_car.find_child("BodyKit1", true, false)
+		or player_car.find_child("BodyKit2", true, false)
+	):
+		_apply_bodykit_to_car(player_car)
+
 	_force_player_camera()
 
 	var cars = NormalRaceManager.get_all_race_cars()
@@ -356,7 +367,12 @@ func _setup_elimination():
 	EliminationManager.spawn_race(self)
 
 	player_car = EliminationManager.player_car
-	_apply_bodykit_to_car(player_car)
+	
+	if player_car and (
+		player_car.find_child("BodyKit1", true, false)
+		or player_car.find_child("BodyKit2", true, false)
+	):
+		_apply_bodykit_to_car(player_car)
 	_force_player_camera()
 
 	var cars = EliminationManager.get_all_race_cars()
@@ -397,7 +413,11 @@ func _setup_cop_chase():
 	CopChaseManager.spawn_chase(self)
 
 	player_car = CopChaseManager.player_car
-	_apply_bodykit_to_car(player_car)
+	if player_car and (
+		player_car.find_child("BodyKit1", true, false)
+		or player_car.find_child("BodyKit2", true, false)
+	):
+		_apply_bodykit_to_car(player_car)
 	_force_player_camera()
 
 	var cars = CopChaseManager.get_all_race_cars()
