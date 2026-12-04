@@ -115,7 +115,7 @@ script = ExtResource("2_57b4m")
 target = NodePath("..")
 
 [node name="ModelRoot" type="Node3D" parent="."]
-transform = Transform3D(-1.1, 0, -2.03844e-07, 0, 0.9, 0, 1.66095e-07, 0, -1.35, 3.91593e-08, -0.315375, 0.420534)
+transform = Transform3D(-1.1, 0, -2.03844e-07, 0, 0.75, 0, 1.66095e-07, 0, -1.35, 3.91593e-08, -0.315375, 0.34525)
 
 [node name="WheelHolder" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.203167, -0.15023, 0.711363)

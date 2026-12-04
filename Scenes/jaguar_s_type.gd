@@ -10,10 +10,10 @@ var zero_to_hundred_display := 6.00
 func _ready():
 	# GAMEPLAY STATS — Refined British executive sedan
 	mass = 1752.0
-	horsepower = 238
+	horsepower = 204
 	max_rpm = 5000.0
-	zero_to_hundred = 7.1
-	top_speed_kmh = 246
+	zero_to_hundred = 7.5
+	top_speed_kmh = 243
 	turn_speed = 2.40
 	brake_strength = 11.2
 	lateral_friction = 1.05

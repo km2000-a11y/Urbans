@@ -1,8 +1,4 @@
 res://Scenes/s60r.tscn
-res://Scripts/base_car.gd
-res://cars.gd
-res://Scripts/car_select.gd
-res://Scenes/cls_55.gd
 res://Scenes/main_menu.tscn
 res://Scenes/jaguar_s_type.tscn
 res://Scenes/car_select.tscn
@@ -44,3 +40,4 @@ res://Tracks/bogota_airport.tscn
 res://Scenes/audi_tt.tscn
 res://Scenes/gt500.tscn
 res://Scenes/chevelle_ss.tscn
+res://Scenes/jaguar_s_type.gd
