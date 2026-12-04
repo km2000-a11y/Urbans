@@ -1,6 +1,9 @@
-res://Scenes/infiniti_m56.tscn
+res://Scenes/s60r.tscn
+res://Scripts/base_car.gd
+res://cars.gd
+res://Scripts/car_select.gd
+res://Scenes/cls_55.gd
 res://Scenes/main_menu.tscn
-res://Scenes/cls55.tscn
 res://Scenes/jaguar_s_type.tscn
 res://Scenes/car_select.tscn
 res://Scenes/lexus_ls430.tscn
@@ -10,7 +13,7 @@ res://Scenes/language_menu.tscn
 res://Scenes/ford_mondeo.tscn
 res://Scenes/mg_zt_260.tscn
 res://Scenes/corvette_z06.tscn
-res://Scenes/saab_95.tscn
+res://Scenes/infiniti_m56.tscn
 res://Scenes/championships.tscn
 res://Scenes/audi_q7.tscn
 res://Scenes/passat.tscn
@@ -37,11 +40,7 @@ res://Scenes/bmw_135.tscn
 res://Scenes/hummer_h2.tscn
 res://Scenes/pontiac_gto.tscn
 res://Scenes/crown_vic.tscn
-res://Scenes/sl500.tscn
 res://Tracks/bogota_airport.tscn
 res://Scenes/audi_tt.tscn
-res://Scenes/chevelle_ss.tscn
-res://Scripts/car_select.gd
-res://main.gd
 res://Scenes/gt500.tscn
-res://localization.gd
+res://Scenes/chevelle_ss.tscn

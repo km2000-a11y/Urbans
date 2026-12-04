@@ -387,7 +387,7 @@ var car_scene_paths = {
 	"Brutus Thunderbolt":"res://Scenes/ford_cobra.tscn",
 	"Eisenach Monarch":"res://Scenes/bmw_745.tscn",
 	"Straeda Volant":"res://Scenes/cooper_s.tscn",
-	"Strandberg Predator":"res://Scenes/cls55.tscn",
+	"Strandberg Predator":"res://Scenes/s60r.tscn",
 	"Bartoli Cruiser":"res://Scenes/4200_gt.tscn",
 	"Kronstadt Atrocity":"res://Scenes/sl_65.tscn",
 

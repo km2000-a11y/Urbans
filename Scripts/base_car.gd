@@ -316,7 +316,7 @@ var engine_type_values = {
 	"Bartoli Cruiser": EngineType.V8_EXOTIC,
 	"Brutus Dragster": EngineType.V8_MUSCLE,
 	"Berkshire V12-S": EngineType.V12_GT,
-	"Strandberg Predator": EngineType.V8_EXOTIC,
+	"Strandberg Predator": EngineType.I5_TURBO,
 
 	# Sport Racing
 
@@ -1558,7 +1558,18 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 			accel_ms *= 0.15
 
 		# Apply acceleration directly
-		velocity += forward * accel_ms * 1.30 * delta
+		const REVERSE_LIMIT := 48.0 # 30 mph ≈ 48 km/h
+
+		if reversing:
+
+			var reverse_velocity := velocity.dot(forward)
+
+			if reverse_velocity > -REVERSE_LIMIT / 3.6:
+				velocity -= forward * accel_ms * delta
+
+		else:
+
+			velocity += forward * accel_ms * 1.30 * delta
 
 		if nitro_active:
 			forward_speed += 4.0 * delta

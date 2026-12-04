@@ -6,8 +6,6 @@ extends CanvasLayer
 # -------------------------
 var stability_factor := 1.0
 var body_kit := 0
-var preview_load_id := 0
-
 
 var car_class := ""
 var car_name := ""
@@ -1001,10 +999,10 @@ var sport = {
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 	"Strandberg Predator":[
-		"", "Country: Germany", "HP: 342", "WEIGHT: 1720 KG",
+		"", "Country: Sweden", "HP: 342", "WEIGHT: 1720 KG",
 		"0-100 KM/H: 5.5s", "TOP SPEED: 256 KM/H",
-		"ENGINE: V8 4.4L", "ASPIRATION: NA",
-		"TORQUE: 450 NM",
+		"ENGINE: L5 2.5L", "ASPIRATION: Turbo",
+		"TORQUE: 350 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	]
 }
@@ -1091,53 +1089,119 @@ var track_cars = {
 # -------------------------
 
 func _ready():
-	if Cars.garage_mode:
-		$Select.visible=false
-	$Control/BodyKit1Button.visible = Cars.garage_mode
-	$Control/BodyKit2Button.visible = Cars.garage_mode
-	$StockBtn.visible = Cars.garage_mode
-	
 
-	Localization.language_changed.connect(_on_language_changed)
+	Localization.language_changed.connect(
+		_on_language_changed
+	)
+
 	RoadChallengeSave.load_progress()
-	
-	$UpgradeMenu.visible = false
-	MusicManager.play_menu_music()
-	if GameMode.game_mode=="Club Cups":
-		$Control/UpgradesButton.show()
 
-		var owned_cars = Cars.unlocked_cars.size()
-		$Control/GarageInfo.text = Localization.translate("you_have_cars") % owned_cars
+	MusicManager.play_menu_music()
+
+	unlocked_cars = Cars.unlocked_cars
+
+	# -------------------------
+	# DEFAULT UI
+	# -------------------------
+
+	$UpgradeMenu.hide()
+	$MoneyLabel.hide()
+	$Control/GarageInfo.hide()
+	$Control/UpgradesButton.hide()
+
+	$Control/BodyKit1Button.visible = false
+	$Control/BodyKit2Button.visible = false
+	$StockBtn.visible = false
+
+	# -------------------------
+	# GARAGE MODE
+	# -------------------------
+
+	if Cars.garage_mode:
+
+		$Select.hide()
+
+		var owned_cars := Cars.unlocked_cars.size()
+
+		$Control/GarageInfo.text = \
+			Localization.translate(
+				"you_have_cars"
+			) % owned_cars
+
 		$Control/GarageInfo.show()
 
+		if GameMode.game_mode == "Club Cups":
+			$Control/UpgradesButton.show()
+
+	# -------------------------
+	# DEALERSHIP MODE
+	# -------------------------
+
 	elif Cars.dealership_mode:
+
 		_apply_dealership_ui()
-		$Control/GarageInfo.hide()
+
+	# -------------------------
+	# NORMAL CAR SELECT
+	# -------------------------
 
 	else:
-		$Select.show()
-		$Control/UpgradesButton.hide()
-		$Control/GarageInfo.hide()
-	unlocked_cars = Cars.unlocked_cars
-	_update_class_locks()
-	$Control/UpgradesButton.visible = Cars.garage_mode
 
-	# Disable class buttons in Club Cups if empty
-	if GameMode.game_mode == "Club Cups":
-		$Control/ClassList/SUV.disabled = not _class_has_eligible(suv_list)
-		$Control/ClassList/CompactCars.disabled = not _class_has_eligible(compact_list)
-		$Control/ClassList/MuscleCars.disabled = not _class_has_eligible(muscle_list)
-		$Control/ClassList/UrbanRacers.disabled = not _class_has_eligible(urban_list)
-		$Control/ClassList/Sedans.disabled = not _class_has_eligible(sedans_list)
-		$Control/ClassList/SportsRoadsters.disabled = not _class_has_eligible(sports_roadster_list)
-		$Control/ClassList/TorqueMonsters.disabled = not _class_has_eligible(torque_monsters_list)
-		$Control/ClassList/SportCoupe.disabled = not _class_has_eligible(sport_list)
-		$Control/ClassList/SportRacing.disabled = not _class_has_eligible(sport_racing_list)
-		$Control/ClassList/Supercars.disabled = not _class_has_eligible(supercars_list)
-		$Control/ClassList/TrackCars.disabled = not _class_has_eligible(track_cars_list)
+		$Select.show()
+
 	if upgrade_mode:
 		$Select.hide()
-		
+
+	_update_class_locks()
+
+	# -------------------------
+	# CLUB CUPS LOCKS
+	# -------------------------
+
+	if GameMode.game_mode == "Club Cups":
+
+		$Control/ClassList/SUV.disabled = \
+			not _class_has_eligible(suv_list)
+
+		$Control/ClassList/CompactCars.disabled = \
+			not _class_has_eligible(compact_list)
+
+		$Control/ClassList/MuscleCars.disabled = \
+			not _class_has_eligible(muscle_list)
+
+		$Control/ClassList/UrbanRacers.disabled = \
+			not _class_has_eligible(urban_list)
+
+		$Control/ClassList/Sedans.disabled = \
+			not _class_has_eligible(sedans_list)
+
+		$Control/ClassList/SportsRoadsters.disabled = \
+			not _class_has_eligible(sports_roadster_list)
+
+		$Control/ClassList/TorqueMonsters.disabled = \
+			not _class_has_eligible(
+				torque_monsters_list
+			)
+
+		$Control/ClassList/SportCoupe.disabled = \
+			not _class_has_eligible(sport_list)
+
+		$Control/ClassList/SportRacing.disabled = \
+			not _class_has_eligible(
+				sport_racing_list
+			)
+
+		$Control/ClassList/Supercars.disabled = \
+			not _class_has_eligible(
+				supercars_list
+			)
+
+		$Control/ClassList/TrackCars.disabled = \
+			not _class_has_eligible(
+				track_cars_list
+			)
+
+	
 func _apply_dealership_ui():
 	$MoneyLabel.show()
 	$Control/CarStats/PriceLabel.show()
@@ -1185,7 +1249,7 @@ var car_scene_paths = {
 	"Brutus Thunderbolt":"res://Scenes/ford_cobra.tscn",
 	"Eisenach Monarch":"res://Scenes/bmw_745.tscn",
 	"Straeda Volant":"res://Scenes/cooper_s.tscn",
-	"Strandberg Predator":"res://Scenes/cls55.tscn",
+	"Strandberg Predator":"res://Scenes/s60r.tscn",
 	"Bartoli Cruiser":"res://Scenes/4200_gt.tscn",
 	"Kronstadt Atrocity":"res://Scenes/sl_65.tscn",
 
@@ -1421,9 +1485,6 @@ func update_car_ui(stats: Array, name: String):
 # -------------------------
 func load_preview_car(path: String):
 
-	preview_load_id += 1
-	var my_id := preview_load_id
-
 	if preview_car:
 		preview_car.queue_free()
 		preview_car = null
@@ -1433,21 +1494,12 @@ func load_preview_car(path: String):
 	if car_scene == null:
 		return
 
-	await get_tree().process_frame
-
-	if my_id != preview_load_id:
-		return
-
 	var car = car_scene.instantiate()
 
 	if car == null:
 		return
 
 	preview_holder.add_child(car)
-
-	if my_id != preview_load_id:
-		car.queue_free()
-		return
 
 	preview_car = car
 
@@ -1465,9 +1517,10 @@ func load_preview_car(path: String):
 
 	model_root.scale = Vector3.ONE * 1.5
 	model_root.position = Vector3.ZERO
+
 	# -------------------------
-# BODY KIT SUPPORT
-# -------------------------
+	# BODY KIT SUPPORT
+	# -------------------------
 
 	var supports_kits := car_has_bodykits()
 
@@ -1508,7 +1561,10 @@ func load_preview_car(path: String):
 			$Control/ColorSelector.hide()
 		else:
 			$Control/ColorSelector.show()
+	var cc = find_car_controller(car)
 
+	if cc != null:
+		_update_live_stats(cc)
 func _process(delta):
 	if Cars.dealership_mode:
 		if not $MoneyLabel.visible:

@@ -17,17 +17,17 @@ func _ready():
 
 	# GAMEPLAY STATS — Volvo S80 V8 AWD
 
-	mass = 1850.0
+	mass = 1710.0
 
-	horsepower = 315
+	horsepower = 300
 
 	max_rpm = 6500.0
 
 	idle_rpm = 650.0
 
-	zero_to_hundred = 5.7
+	zero_to_hundred = 5.5
 
-	top_speed_kmh = 266
+	top_speed_kmh = 264
 
 	transmission = "Four wheel drive"
 
