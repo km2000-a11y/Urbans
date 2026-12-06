@@ -13,7 +13,7 @@ func _ready():
 	horsepower = 325
 	max_rpm = 6200.0
 	zero_to_hundred = 5.2
-	top_speed_kmh = 246
+	top_speed_kmh = 250
 	turn_speed = 3.25
 	brake_strength = 11.8
 	lateral_friction = 1.03

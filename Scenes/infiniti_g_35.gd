@@ -3,38 +3,43 @@ extends CarController
 # COSMETIC INFO (UI only)
 var def_car_name := "Zenith Touring"
 var country := "Japan"
-var engine := "V6 3.5L"
-var weight_kg := 1605
-var zero_to_hundred_display := 5.60
+var engine := "V6 3.7L"
+var weight_kg := 1780
+var zero_to_hundred_display := 5.6
 
 func _ready():
-	# GAMEPLAY STATS — Japanese sport executive coupe
-	mass = 1605.0
-	horsepower = 280
-	max_rpm = 6600.0
-	zero_to_hundred = 5.6
+
+	# GAMEPLAY STATS — Japanese luxury performance convertible
+	mass = 1780.0
+	horsepower = 328
+	max_rpm = 7500.0
+	zero_to_hundred = 5.8
 	top_speed_kmh = 257
-	turn_speed = 2.55
-	brake_strength = 10.8
-	lateral_friction = 1.04
+
+	turn_speed = 2.60
+	brake_strength = 11.0
+	lateral_friction = 1.08
+
 	transmission = "Rear wheel drive"
 
-	# Agile GT handling
+	# Fastest Executive-class car
 	handling_type = "executive_sedan"
 
-
-	# 5-speed automatic
-	gear_count = 5
+	# 7-speed automatic
+	gear_count = 7
 	gear_ratios = [
-		3.54,  # 1st
-		2.26,  # 2nd
-		1.47,  # 3rd
-		1.00,  # 4th
-		0.83   # 5th
+		4.92, # 1st
+		3.19, # 2nd
+		2.04, # 3rd
+		1.41, # 4th
+		1.00, # 5th
+		0.86, # 6th
+		0.77  # 7th
 	]
 
-	shift_up_rpm = 6400
-	shift_down_rpm = 2500
+	shift_up_rpm = 7400
+	shift_down_rpm = 2800
 
 	apply_stats()
+
 	print("Child READY loaded:", def_car_name)

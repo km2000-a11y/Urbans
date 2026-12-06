@@ -15,7 +15,7 @@ func _ready():
 	max_rpm = 6200.0
 
 	zero_to_hundred = 5.8
-	top_speed_kmh = 247
+	top_speed_kmh = 246
 
 	turn_speed = 2.35
 	brake_strength = 12.5

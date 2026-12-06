@@ -193,7 +193,8 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Kestrel Speedster",
-		"Kronstadt Atrocity"
+		"Kronstadt Atrocity",
+		"Zenith Touring"
 	],
 
 	"under_400_hp":[
@@ -240,6 +241,7 @@ var class_lists: Dictionary = {
 
 	"gentleman_racers":[
 		"Kestrel Speedster",
+		"Zenith Touring",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
 		"Zenith Stingray",

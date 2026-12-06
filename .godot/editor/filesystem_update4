@@ -1,9 +1,11 @@
-res://Scenes/s60r.tscn
+res://Scenes/infiniti_g35.tscn
+res://cars.gd
+res://Scenes/infiniti_g_35.gd
 res://Scenes/main_menu.tscn
+res://Scenes/s60r.tscn
 res://Scenes/jaguar_s_type.tscn
 res://Scenes/car_select.tscn
 res://Scenes/lexus_ls430.tscn
-res://Scenes/infiniti_g35.tscn
 res://Scenes/e320.tscn
 res://Scenes/language_menu.tscn
 res://Scenes/ford_mondeo.tscn
@@ -40,4 +42,6 @@ res://Tracks/bogota_airport.tscn
 res://Scenes/audi_tt.tscn
 res://Scenes/gt500.tscn
 res://Scenes/chevelle_ss.tscn
-res://Scenes/jaguar_s_type.gd
+res://Scenes/slk.tscn
+res://Scripts/base_car.gd
+res://Scenes/sl_65.gd

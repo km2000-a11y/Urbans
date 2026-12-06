@@ -2,6 +2,7 @@ class_name CarController
 extends CharacterBody3D
 var wall_recovery_timer := 0.0
 var engine_type: EngineType = EngineType.V8_LUXURY
+var wall_hit := false
 enum TorqueCharacter {
 	HIGH_REV,
 	SPORTS,
@@ -902,8 +903,10 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	)
 	# --- CAR ORIENTATION ---
 	if not drifting:
-	
+
 		var steering_factor := wheelbase_agility
+		if nitro_active:
+			steering_factor *= 0.75
 
 		steering_factor *= lerp(
 			1.0,
@@ -914,31 +917,28 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 				1.0
 			)
 		)
+
 		if car_name == "Kestrel Battleaxe":
-
 			if speed_kmh > 180.0:
-
 				rotation.y += randf_range(
 					-0.0015,
 					0.0015
 				)
 
 		elif car_name == "Kestrel Guillotine":
-
 			if speed_kmh > 200.0:
-
 				rotation.y += randf_range(
 					-0.0010,
 					0.0010
 				)
+
 		if car_name == "Kestrel Speedster":
+			if abs(steering) > 0.6:
+				lateral_friction *= 0.75
 
-				if abs(steering) > 0.6:
-
-					lateral_friction *= 0.75
 		if car_name == "Kestrel Seabird":
-
 			steering_factor *= 1.4
+
 		rotate_y(
 			steering
 			* turn_speed
@@ -947,13 +947,65 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		)
 
 		lateral_friction = 1.2
-	
+
 	else:
-		var drift_steer := steering * (turn_speed * 0.35)
-		rotation.y += drift_steer * delta
-		var slip_strength := 2.0 * drift_factor
-		var grip :float= clamp(lateral_friction * 0.8, 0.0, 1.0)
-		velocity = velocity.rotated(Vector3.UP, throttle_steer * grip * delta)
+
+		# Arcade drift mode
+		var drift_power :float= clamp(
+			oversteer_factor / 10.0,
+			0.25,
+			3.0
+		)
+
+		# Car rotates aggressively
+		rotation.y += (
+			steering
+			* turn_speed
+			* drift_power
+			* 1.4
+			* delta
+		)
+
+		# Preserve sideways momentum
+		var drift_sideways := velocity.dot(right)
+
+		drift_sideways = lerp(
+			drift_sideways,
+			drift_sideways * 1.15,
+			delta * 3.0
+		)
+
+		var drift_forward := velocity.dot(forward)
+
+		velocity = (
+			forward * drift_forward
+			+ right * drift_sideways
+		)
+
+		# Keep speed during drift
+		if accel > 0.3:
+			velocity += (
+				forward
+				* acceleration_calc
+				* 0.65
+				* delta
+			)
+
+		# Allow dramatic slip angles
+		lateral_friction = lerp(
+			1.2,
+			0.35,
+			drift_factor
+		)
+
+		# Push rear outward
+		velocity = velocity.rotated(
+			Vector3.UP,
+			steering
+			* drift_power
+			* 0.015
+			* delta
+	)
 		lateral_friction = lerp(1.2, 0.12, drift_factor)
 
 	car_model.rotation_degrees.z = lerp(
@@ -968,13 +1020,23 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	right = transform.basis.x.normalized()
 	var forward_speed := velocity.dot(forward)
 	if is_on_floor():
-		sideways_speed = lerp(
-			sideways_speed,
-			0.0,
-			delta * lateral_friction * 8.0
-		)
 
-		velocity =forward * forward_speed +right * sideways_speed
+		if drifting:
+
+			sideways_speed *= 0.995
+
+		else:
+
+			sideways_speed = lerp(
+				sideways_speed,
+				0.0,
+				delta * lateral_friction * 8.0
+			)
+
+		velocity = (
+			forward * forward_speed
+			+ right * sideways_speed
+		)
 	var wall_block := false
 	var wall_scrape := false
 
@@ -1383,14 +1445,20 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 		if wall_scrape:
 			velocity *= 0.95
-		if wall_block:
-			wall_recovery_timer = 1.0
+		if wall_block or wall_scrape:
 
-		if wall_scrape:
-			wall_recovery_timer = max(
-				wall_recovery_timer,
-				0.5
-			)
+				var recovery_time := 0.75
+
+				if wall_block:
+					recovery_time = 1.50
+
+				if speed_kmh > 120.0:
+					recovery_time += 0.50
+
+				wall_recovery_timer = max(
+					wall_recovery_timer,
+					recovery_time
+				)
 
 		if nitro_active:
 
