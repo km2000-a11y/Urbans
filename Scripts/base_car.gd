@@ -906,7 +906,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 		var steering_factor := wheelbase_agility
 		if nitro_active:
-			steering_factor *= 0.75
+			steering_factor *= 0.65
 
 		steering_factor *= lerp(
 			1.0,

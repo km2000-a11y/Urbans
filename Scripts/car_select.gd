@@ -41,7 +41,7 @@ var car_prices := {
 
 	# Executive
 	"Mir Cars Goblin": 60000,
-	"Berkshire Madman": 75000,
+	"Brutus Miami": 75000,
 	"Kuro Vault": 85000,
 	"Schroder Prince": 95000,
 	"Zenith Touring": 105000,
@@ -102,7 +102,7 @@ var car_sell_prices := {
 
 	# Executive
 	"Mir Cars Goblin": 45000,
-	"Berkshire Madman": 56250,
+	"Brutus Miami": 56250,
 	"Kuro Vault": 63750,
 	"Schroder Prince": 71250,
 	"Zenith Touring": 78750,
@@ -364,17 +364,17 @@ var car_colors = {
 
 # EXECUTIVE
 
-"Berkshire Madman":[
-	Color8(123,3,35),      # British Racing Burgundy (default)
+"Brutus Miami":[
+	Color8(245,245,240),   # White Diamond (default)
 	Color8(20,20,20),      # Jet Black
-	Color8(245,245,240),   # Old English White
 	Color8(185,185,175),   # Silver Frost
-	Color8(25,35,80),      # Royal Navy Blue
-	Color8(0,66,37),       # British Racing Green
+	Color8(60,60,70),      # Gunmetal Grey
 	Color8(145,145,125),   # Champagne Beige
-	Color8(90,70,50),      # Walnut Brown
-	Color8(80,20,20),      # Claret Red
-	Color8(60,60,70)       # Gunmetal Grey
+	Color8(90,70,50),      # Cashmere Brown
+	Color8(25,35,80),      # Midnight Blue
+	Color8(123,3,35),      # Crimson Pearl
+	Color8(150,150,170),   # Platinum Mist
+	Color8(0,66,37)        # Emerald Green
 ],
 "Mir Cars Goblin":[
 	Color8(20,20,20),     # Black
@@ -732,7 +732,7 @@ var urban_list = [
 ]
 var sedans_list = [
 	"Mir Cars Goblin",
-	"Berkshire Madman",
+	"Brutus Miami",
 	"Kuro Vault",
 	"Schroder Prince",
 	"Zenith Touring",
@@ -899,17 +899,17 @@ var sedans = {
 		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 360 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-	"Berkshire Madman":[
+	"Brutus Miami":[
 	"",
-	"Country: UK",
-	"HP: 260",
-	"WEIGHT: 1680 KG",
-	"0-100 KM/H: 6.3s",
+	"Country: USA",
+	"HP: 300",
+	"WEIGHT: 1810 KG",
+	"0-100 KM/H: 6.2s",
 	"TOP SPEED: 250 KM/H",
 	"ENGINE: V8 4.6L",
 	"ASPIRATION: NA",
-	"TORQUE: 410 NM",
-	"TRANSMISSION: REAR-WHEEL DRIVE"
+	"TORQUE: 400 NM",
+	"TRANSMISSION: FRONT-WHEEL DRIVE"
 ],
 	"Kuro Vault":[
 		"", "Country: Japan", "HP: 290", "WEIGHT: 1760 KG",
@@ -928,11 +928,17 @@ var sedans = {
 var urban_racers = {
 	
 	"Kronstadt Atrocity":[
-		"", "Country: Germany", "HP: 612", "WEIGHT: 2080 KG",
-		"0-100 KM/H: 4.3s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V6 3.2L", "ASPIRATION: Supercharged", "TORQUE: 480 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
+	"",
+	"Country: Germany",
+	"HP: 476",
+	"WEIGHT: 1835 KG",
+	"0-100 KM/H: 5.0s",
+	"TOP SPEED: 245 KM/H",
+	"ENGINE: V8 5.4L",
+	"ASPIRATION: Supercharged",
+	"TORQUE: 700 NM",
+	"TRANSMISSION: REAR-WHEEL DRIVE"
+],
 	"Berkshire Blunt":[
 		"", "Country: UK", "HP: 400", "WEIGHT: 1785 KG",
 		"0-100 KM/H: 6.1s", "TOP SPEED: 263 KM/H",
@@ -1264,7 +1270,7 @@ var car_scene_paths = {
 	"Berkshire Tempest":"res://Scenes/vanquish.tscn",
 	"Brutus Dragster":"res://Scenes/pontiac_gto.tscn",
 	"Mir Cars Regent":"res://Scenes/gs300.tscn",
-	"Berkshire Madman":"res://Scenes/mg_zt_260.tscn",
+	"Brutus Miami":"res://Scenes/mg_zt_260.tscn",
 	"Kuro Serenity":"res://Scenes/lexus_sc.tscn",
 	"Eisenach Goblin":"res://Scenes/bmw_1m.tscn",
 	"Mir Cars Goblin":"res://Scenes/ford_mondeo.tscn",
@@ -2356,7 +2362,6 @@ func car_has_bodykits() -> bool:
 		"Berkshire Blunt",
 		"Kronstadt Atrocity",
 		"Eisenach Bengal",
-		"Berkshire Madman",
 		"Schroder Prince",
 		"Brutus Viper",
 		"Mir Cars Hutch",
