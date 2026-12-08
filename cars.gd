@@ -50,7 +50,7 @@ var class_lists:Dictionary={
 	"Mir Cars Goblin",
 	"Brutus Miami",
 	"Kuro Vault",
-	"Schroder Prince",
+	"Zenith Diplomat",
 	"Zenith Touring"
 ],
 
@@ -105,15 +105,17 @@ var class_lists:Dictionary={
 "zenith_competition":[
 	"Zenith Horizon",
 	"Zenith Touring",
+	"Zenith Diplomat",
 	"Zenith Stingray"
 ],
+
 
 "businessman_racers":[
 	"Brutus Miami",
 	"Kuro Vault",
 	"Kronstadt Regent",
 	"Strandberg Predator",
-	"Schroder Prince",
+	"Zenith Diplomat",
 	"Mir Cars Goblin",
 	"Eisenach Monarch",
 	"Zenith Touring",
@@ -169,6 +171,7 @@ var class_lists:Dictionary={
 	"Kuro Vault",
 	"Mir Cars Goblin",
 	"Eisenach Monarch",
+	"Zenith Diplomat",
 	"Strandberg Predator",
 	"Bartoli Cruiser",
 	"Brutus Dragster",
@@ -214,7 +217,7 @@ var class_lists:Dictionary={
 	"Mir Cars Goblin",
 	"Brutus Miami",
 	"Kuro Vault",
-	"Schroder Prince",
+	"Zenith Diplomat",
 	"Zenith Touring",
 
 	"Kronstadt Atrocity",
@@ -328,6 +331,7 @@ var class_lists:Dictionary={
 "japan_vs_germany":[
 	"Zenith Horizon",
 	"Zenith Touring",
+	"Zenith Diplomat",
 	"Kuro Vault",
 	"Mir Cars Nightwolf",
 	"Zenith Stingray",
@@ -394,7 +398,7 @@ var car_scene_paths = {
 	"Berkshire Falcon":"res://Scenes/xk8.tscn",
 	"Kuro Vault":"res://Scenes/lexus_ls430.tscn",
 	"Kronstadt Crest":"res://Scenes/slk.tscn",
-	"Zenith Prince":"res://Scenes/q45.tscn",
+	"Zenith Diplomat":"res://Scenes/q45.tscn",
 	"Strandberg Pilot":"res://Scenes/saab_95.tscn",
 	"Berkshire V12-S":"res://Scenes/aston_db9.tscn",
 	"Berkshire Tempest":"res://Scenes/vanquish.tscn",
@@ -690,7 +694,7 @@ var car_colors = {
 	Color8(20,40,60)
 ],
 
-"Zenith Prince":[
+"Zenith Diplomat":[
 	Color8(0,0,0),        # Black (default)
 	Color8(255,255,255),  # White
 	Color8(128,128,128),  # Silver

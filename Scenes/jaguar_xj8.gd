@@ -9,29 +9,29 @@ var zero_to_hundred_display := 5.8
 
 func _ready():
 	# GAMEPLAY STATS
-	mass = 1850.0
-	horsepower = 340
+	mass = 1775.0
+	horsepower = 266
 	max_rpm = 6500.0
 	idle_rpm = 650.0
 
-	zero_to_hundred = 5.8
-	top_speed_kmh = 253
+	zero_to_hundred = 6.8
+	top_speed_kmh = 259
 
 	transmission = "Rear wheel drive"
 
 	# Luxury performance sedan
-	turn_speed = 2.55
+	turn_speed = 2.35
 	brake_strength = 12.0
 	lateral_friction = 1.10
 
 	# 5-speed automatic
-	gear_count = 5
+	gear_count = 4
+
 	gear_ratios = [
-		3.83, # 1st
-		2.36, # 2nd
-		1.53, # 3rd
-		1.00, # 4th
-		0.83  # 5th
+		2.78, # 1st
+		1.54, # 2nd
+		1.00, # 3rd
+		0.69  # 4th
 	]
 
 	shift_up_rpm = 6200

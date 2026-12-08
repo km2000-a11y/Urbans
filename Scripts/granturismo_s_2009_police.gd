@@ -25,11 +25,11 @@ var emp_cooldown_timer := 0.0
 func _ready():
 
 	# Gameplay stats
-	mass = 1995.0
-	horsepower = 365
+	mass = 1810.0
+	horsepower = 400
 	max_rpm = 6500.0
-	zero_to_hundred = 5.1
-	top_speed_kmh = 270
+	zero_to_hundred = 5.4
+	top_speed_kmh = 273
 
 	turn_speed = 2.65
 	brake_strength = 14.0

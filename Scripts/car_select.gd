@@ -401,7 +401,7 @@ var car_colors = {
 	Color8(20,40,60)
 ],
 
-"Zenith Prince":[
+"Zenith Diplomat":[
 	Color8(0,0,0),        # Black (default)
 	Color8(255,255,255),  # White
 	Color8(128,128,128),  # Silver
@@ -733,8 +733,9 @@ var urban_list = [
 var sedans_list = [
 	"Mir Cars Goblin",
 	"Brutus Miami",
-	"Kuro Vault",
 	"Schroder Prince",
+	"Zenith Diplomat",
+	"Kuro Vault",
 	"Zenith Touring",
 	
 ]
@@ -923,6 +924,12 @@ var sedans = {
 			"ENGINE: W8 4.0L", "ASPIRATION: NA", "TORQUE: 370 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
+	"Zenith Diplomat":[
+	"", "Country: Japan", "HP: 278", "WEIGHT: 1840 KG",
+	"0-100 KM/H: 6.7s", "TOP SPEED: 259 KM/H",
+	"ENGINE: V8 4.1L", "ASPIRATION: NA", "TORQUE: 400 NM",
+	"TRANSMISSION: REAR-WHEEL DRIVE"
+],
 }
 
 var urban_racers = {
@@ -1263,7 +1270,7 @@ var car_scene_paths = {
 	"Berkshire Falcon":"res://Scenes/xk8.tscn",
 	"Kuro Vault":"res://Scenes/lexus_ls430.tscn",
 	"Kronstadt Crest":"res://Scenes/slk.tscn",
-	"Zenith Prince":"res://Scenes/q45.tscn",
+	"Zenith Diplomat":"res://Scenes/q45.tscn",
 	"Strandberg Pilot":"res://Scenes/saab_95.tscn",
 	"Brutus Mammoth":"res://Scenes/crown_vic.tscn",
 	"Berkshire V12-S":"res://Scenes/aston_db9.tscn",

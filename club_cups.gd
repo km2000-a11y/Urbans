@@ -75,7 +75,7 @@ var class_lists:Dictionary={
 	"Mir Cars Goblin",
 	"Brutus Miami",
 	"Kuro Vault",
-	"Schroder Prince",
+	"Zenith Diplomat",
 	"Zenith Touring"
 ],
 
@@ -130,15 +130,17 @@ var class_lists:Dictionary={
 "zenith_competition":[
 	"Zenith Horizon",
 	"Zenith Touring",
+	"Zenith Diplomat",
 	"Zenith Stingray"
 ],
+
 
 "businessman_racers":[
 	"Brutus Miami",
 	"Kuro Vault",
 	"Kronstadt Regent",
 	"Strandberg Predator",
-	"Schroder Prince",
+	"Zenith Diplomat",
 	"Mir Cars Goblin",
 	"Eisenach Monarch",
 	"Zenith Touring",
@@ -194,6 +196,7 @@ var class_lists:Dictionary={
 	"Kuro Vault",
 	"Mir Cars Goblin",
 	"Eisenach Monarch",
+	"Zenith Diplomat",
 	"Strandberg Predator",
 	"Bartoli Cruiser",
 	"Brutus Dragster",
@@ -239,7 +242,7 @@ var class_lists:Dictionary={
 	"Mir Cars Goblin",
 	"Brutus Miami",
 	"Kuro Vault",
-	"Schroder Prince",
+	"Zenith Diplomat",
 	"Zenith Touring",
 
 	"Kronstadt Atrocity",
@@ -353,6 +356,7 @@ var class_lists:Dictionary={
 "japan_vs_germany":[
 	"Zenith Horizon",
 	"Zenith Touring",
+	"Zenith Diplomat",
 	"Kuro Vault",
 	"Mir Cars Nightwolf",
 	"Zenith Stingray",
