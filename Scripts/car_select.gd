@@ -155,21 +155,21 @@ var car_colors = {
 # SUV
 "Strandberg Predator":[
 
-	Color8(255,255,255), # Ice White (default)
+	Color8(235,235,235), # Arctic White (default)
 
-	Color8(20,20,20),    # Black Sapphire
+	Color8(15,15,15),    # Jet Black
 
-	Color8(190,190,190), # Silver Metallic
+	Color8(185,185,185), # Steel Silver
 
-	Color8(80,80,80),    # Titanium Grey
+	Color8(90,90,95),    # Graphite Grey
 
-	Color8(0,45,105),    # Nautic Blue
+	Color8(0,35,85),     # Midnight Blue
 
-	Color8(125,80,165),  # Volvo Purple
+	Color8(10,65,140),   # Saab Laser Blue
 
-	Color8(110,20,20),   # Burgundy Red
+	Color8(120,20,20),   # Deep Red
 
-	Color8(160,180,200)  # Magic Blue Metallic
+	Color8(30,110,45)    # Scarab Green
 
 ],
 "Colossus Titan Max":[
@@ -582,16 +582,27 @@ var car_colors = {
 	Color8(120, 20, 20)    # Designo Red
 ],
 "Strandberg Regent": [
-	Color8(255, 255, 255), # Polar White
-	Color8(12, 12, 12),   # Obsidian Black
-	Color8(190, 190, 190),# Brilliant Silver
-	Color8(120, 120, 120),# Flint Grey
-	Color8(30, 35, 55),   # Midnight Blue
-	Color8(15, 45, 25),   # Emerald Green
-	Color8(115, 105, 85), # Travertine Beige
-	Color8(80, 20, 20),   # Bordeaux Red
-	Color8(55, 55, 70),   # Blue Black
-	Color8(140, 145, 150) # Titanium Grey
+
+	Color8(245, 245, 245), # Ice White (default)
+
+	Color8(20, 20, 20),    # Onyx Black
+
+	Color8(185, 185, 185), # Scandinavian Silver
+
+	Color8(105, 105, 105), # Granite Grey
+
+	Color8(20, 40, 80),    # Nautic Blue
+
+	Color8(135, 155, 170), # Ice Blue Metallic
+
+	Color8(35, 65, 45),    # Pine Green
+
+	Color8(115, 105, 90),  # Nordic Beige
+
+	Color8(110, 20, 20),   # Deep Bordeaux
+
+	Color8(70, 85, 105)    # Fjord Blue Grey
+
 ],
 
 

@@ -31,7 +31,7 @@ subdivide_width = 1
 albedo_color = Color(0.752941, 0, 0.2, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_0cpdq"]
-size = Vector3(0.1, 0.15, 0.1)
+size = Vector3(0.2, 0.15, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lrhpf"]
 
@@ -153,12 +153,12 @@ material_override = SubResource("StandardMaterial3D_8lu5v")
 mesh = SubResource("BoxMesh_bb72w")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.346068, 0.530466, -0.245507)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.298695, 0.530466, -0.245507)
 material_override = SubResource("StandardMaterial3D_7avg5")
 mesh = SubResource("BoxMesh_0cpdq")
 
 [node name="MeshInstance3D23" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.349524, 0.530466, -0.247046)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.291734, 0.530466, -0.247046)
 material_override = SubResource("StandardMaterial3D_7avg5")
 mesh = SubResource("BoxMesh_0cpdq")
 

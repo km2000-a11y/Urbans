@@ -179,12 +179,12 @@ material_override = SubResource("StandardMaterial3D_8lu5v")
 mesh = SubResource("BoxMesh_bb72w")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, -4.26326e-14, 0, 1, 0, -7.10543e-15, 0, 1, 0.281879, 0.529815, -0.297869)
+transform = Transform3D(1, 0, -2.84217e-14, 0, 1, 0, -1.42109e-14, 0, 1, 0.331202, 0.529815, -0.297869)
 material_override = SubResource("StandardMaterial3D_7avg5")
 mesh = SubResource("BoxMesh_0cpdq")
 
 [node name="MeshInstance3D23" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, -5.68434e-14, 0, 1, 0, 0, 0, 1, -0.287088, 0.548968, -0.293692)
+transform = Transform3D(1, 0, -2.84217e-14, 0, 1, 0, 0, 0, 1, -0.343495, 0.52909, -0.293692)
 material_override = SubResource("StandardMaterial3D_7avg5")
 mesh = SubResource("BoxMesh_0cpdq")
 
@@ -219,7 +219,7 @@ material_override = SubResource("StandardMaterial3D_4mwud")
 mesh = SubResource("BoxMesh_cva1n")
 
 [node name="MeshInstance3D15" type="MeshInstance3D" parent="ModelRoot/Body/MeshInstance3D3"]
-transform = Transform3D(1, 0, -3.55271e-15, 0, 0.8, 0, 0, 0, 0.25, 0.0220594, 0.0872124, -0.322164)
+transform = Transform3D(1, 0, -3.55271e-15, 0, 0.8, 0, 0, 0, 0.25, 0.0220594, 0.0872124, -0.380773)
 material_override = SubResource("StandardMaterial3D_4mwud")
 mesh = SubResource("BoxMesh_cva1n")
 
@@ -234,7 +234,7 @@ material_override = SubResource("StandardMaterial3D_4mwud")
 mesh = SubResource("BoxMesh_cva1n")
 
 [node name="MeshInstance3D18" type="MeshInstance3D" parent="ModelRoot/Body/MeshInstance3D3"]
-transform = Transform3D(1, 0, -7.10543e-15, 0, 0.8, 0, 2.13163e-14, 0, 0.4, -0.750237, 0.0872124, -0.342758)
+transform = Transform3D(0.8, 0, -7.10543e-15, 0, 0.8, 0, 1.42109e-14, 0, 0.4, -0.750237, 0.0872124, -0.359557)
 material_override = SubResource("StandardMaterial3D_4mwud")
 mesh = SubResource("BoxMesh_cva1n")
 
@@ -245,13 +245,13 @@ mesh = SubResource("BoxMesh_wromi")
 skeleton = NodePath("../..")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="ModelRoot/Body"]
-transform = Transform3D(1, 0, 0, 0, 1.5, 0, -3.55271e-14, 0, 0.2, 0.00522, 0.466771, -0.286592)
+transform = Transform3D(1, 0, 7.10543e-15, 0, 1.6, 0, -2.84217e-14, 0, 0.2, -5.50354e-05, 0.435377, -0.286592)
 material_override = SubResource("StandardMaterial3D_gu0u7")
 mesh = SubResource("BoxMesh_7iopj")
 skeleton = NodePath("../..")
 
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="ModelRoot/Body"]
-transform = Transform3D(0.9, 0, 0, 0, 0.2, 0, 0, 0, 1.9, 0.0565882, 0.511992, 0.282738)
+transform = Transform3D(0.9, 0, 0, 0, 0.2, 0, 1.42109e-14, 0, 1.9, 0.0565882, 0.373822, 0.282738)
 material_override = SubResource("StandardMaterial3D_gu0u7")
 mesh = SubResource("BoxMesh_7iopj")
 skeleton = NodePath("../..")
