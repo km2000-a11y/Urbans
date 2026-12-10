@@ -89,9 +89,6 @@ func spawn_chase(scene: Node) -> void:
 	var player_scene := load(player_car_path)
 	player_car = player_scene.instantiate() as CarController
 	player_car.is_ai = false
-	if player_car.car_name != "Brutus Sheriff":
-		_apply_player_color(player_car)
-
 	player_car.global_transform = root.get_node("SpawnPoint").global_transform
 	player_car.controls_enabled = false
 	player_car.driver_name = "Police"
