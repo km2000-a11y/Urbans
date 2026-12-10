@@ -43,6 +43,7 @@ var car_prices := {
 	"Mir Cars Goblin": 60000,
 	"Brutus Miami": 75000,
 	"Kuro Vault": 85000,
+	"Zenith Diplomat": 89600,
 	"Schroder Prince": 95000,
 	"Zenith Touring": 105000,
 
@@ -104,6 +105,7 @@ var car_sell_prices := {
 	"Mir Cars Goblin": 45000,
 	"Brutus Miami": 56250,
 	"Kuro Vault": 63750,
+	"Zenith Diplomat": 61050,
 	"Schroder Prince": 71250,
 	"Zenith Touring": 78750,
 
@@ -881,8 +883,8 @@ var torque_monsters = {
 	"Berkshire Mocha":[
 		"", "Country: UK", "HP: 400", "WEIGHT: 1810 KG",
 		"0-100 KM/H: 5.0s", "TOP SPEED: 259 KM/H",
-		"ENGINE: V6 3.0L", "ASPIRATION: Twin Turbo",
-		"TORQUE: 500 NM",
+		"ENGINE: V6 2.7L", "ASPIRATION: Twin Turbo",
+		"TORQUE: 435 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
