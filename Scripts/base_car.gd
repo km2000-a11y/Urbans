@@ -1584,10 +1584,10 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 			TorqueCharacter.DIESEL:
 
 				if speed_kmh < 60.0:
-					accel_kmh_per_sec *= 1.35
+					accel_kmh_per_sec *= 1.15
 
-				elif speed_kmh < 120.0:
-					accel_kmh_per_sec *= 1.20
+				elif speed_kmh < 110.0:
+					accel_kmh_per_sec *= 1.40
 
 				elif speed_kmh < 180.0:
 					accel_kmh_per_sec *= 0.95
@@ -1598,7 +1598,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 				else:
 					accel_kmh_per_sec *= 0.60
 
-				shift_delay = 0.40
+				shift_delay = 0.45
 				shift_up_rpm = int(max_rpm * 0.65)	
 		# Engine personality modifies WHERE power happens
 		accel_kmh_per_sec *= engine_multiplier

@@ -257,7 +257,7 @@ material_override = SubResource("StandardMaterial3D_b56p5")
 mesh = SubResource("BoxMesh_kg30p")
 
 [node name="MeshInstance3D8" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 0.657785, -0.34202, 0, 0.239414, 0.939693, -6.72906e-08, 0.641179, -0.130869)
+transform = Transform3D(0.8, 0, 0, 0, 0.657785, -0.34202, 0, 0.239414, 0.939693, -6.72906e-08, 0.641179, -0.130869)
 material_override = SubResource("StandardMaterial3D_b56p5")
 mesh = SubResource("BoxMesh_kg30p")
 
@@ -279,7 +279,7 @@ mesh = SubResource("BoxMesh_n1uud")
 [node name="Body" type="Node3D" parent="ModelRoot"]
 
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="ModelRoot/Body"]
-transform = Transform3D(0.9, 0, 0, 0, 0.2, 0, 0, 0, 1.7, 0.0565882, 0.511992, 0.282738)
+transform = Transform3D(0.9, 0, 0, 0, 0.2, 0, 7.10543e-15, 0, 1.7, 0.0565882, 0.424815, 0.282738)
 material_override = SubResource("StandardMaterial3D_bpyxd")
 mesh = SubResource("BoxMesh_4lnrn")
 skeleton = NodePath("../..")
@@ -297,7 +297,7 @@ mesh = SubResource("BoxMesh_o7g3j")
 skeleton = NodePath("../..")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="ModelRoot/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.373789, 0.393385, 0.223737)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.373789, 0.474865, 0.223737)
 material_override = SubResource("StandardMaterial3D_3pxy0")
 mesh = SubResource("BoxMesh_t54bm")
 skeleton = NodePath("../..")
@@ -326,12 +326,12 @@ material_override = SubResource("StandardMaterial3D_e2opo")
 mesh = SubResource("CylinderMesh_gqulx")
 
 [node name="MeshInstance3D20" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, -0.173648, 1.28025, 0, -0.984808, -0.225743, 0.348773, 0.410479, 0.989459)
+transform = Transform3D(1, 0, 0, 0, -0.173648, 1.28025, 0, -0.984808, -0.225743, 0.323587, 0.410479, 0.989459)
 material_override = SubResource("StandardMaterial3D_e2opo")
 mesh = SubResource("CylinderMesh_gqulx")
 
 [node name="MeshInstance3D15" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(0.7, 0, 0, 0, -0.173648, 0.984808, 0, -0.984808, -0.173648, 0.253976, 0.407251, 0.99475)
+transform = Transform3D(0.7, 0, 0, 0, -0.173648, 0.984808, 7.10543e-15, -0.984808, -0.173648, 0.236864, 0.407251, 0.99475)
 material_override = SubResource("StandardMaterial3D_e2opo")
 mesh = SubResource("CylinderMesh_gqulx")
 

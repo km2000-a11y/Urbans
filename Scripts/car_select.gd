@@ -43,6 +43,7 @@ var car_prices := {
 	"Mir Cars Goblin": 60000,
 	"Brutus Miami": 75000,
 	"Kuro Vault": 85000,
+	"Zenith Diplomat": 89600,
 	"Schroder Prince": 95000,
 	"Zenith Touring": 105000,
 
@@ -104,6 +105,7 @@ var car_sell_prices := {
 	"Mir Cars Goblin": 45000,
 	"Brutus Miami": 56250,
 	"Kuro Vault": 63750,
+	"Zenith Diplomat": 61050,
 	"Schroder Prince": 71250,
 	"Zenith Touring": 78750,
 
