@@ -44,6 +44,7 @@ Localization="*res://localization.gd"
 UiTheme="*res://ui_theme.gd"
 LanguageRefresher="*res://language_refresher.gd"
 SpeedSettings="*res://speed_settings.gd"
+HuntedManager="*res://hunted_manager.gd"
 
 [display]
 
