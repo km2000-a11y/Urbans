@@ -24,8 +24,7 @@ size = Vector3(0.7, 0.25, 0.08)
 albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_bb72w"]
-size = Vector3(0.35, 0.1, 0.1)
-subdivide_width = 1
+size = Vector3(0.175, 0.05, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7avg5"]
 albedo_color = Color(0.752941, 0, 0.2, 1)
@@ -160,7 +159,22 @@ material_override = SubResource("StandardMaterial3D_p16f5")
 mesh = SubResource("BoxMesh_b4kkp")
 
 [node name="MeshInstance3D18" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, -1.42109e-14, 0, 1, 0, 1.42109e-14, 0, 1, 0.0282209, 0.404251, 0.939653)
+transform = Transform3D(1, 0, 4.26326e-14, 0, 1, 0, 1.42109e-14, 0, 1, -0.0567769, 0.429218, 0.915865)
+material_override = SubResource("StandardMaterial3D_8lu5v")
+mesh = SubResource("BoxMesh_bb72w")
+
+[node name="MeshInstance3D20" type="MeshInstance3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 4.26326e-14, 0, 1, 0, 1.42109e-14, 0, 1, 0.164701, 0.424525, 0.915865)
+material_override = SubResource("StandardMaterial3D_8lu5v")
+mesh = SubResource("BoxMesh_bb72w")
+
+[node name="MeshInstance3D21" type="MeshInstance3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 5.68434e-14, 0, 1, 0, 1.42109e-14, 0, 1, 0.164701, 0.362094, 0.915865)
+material_override = SubResource("StandardMaterial3D_8lu5v")
+mesh = SubResource("BoxMesh_bb72w")
+
+[node name="MeshInstance3D22" type="MeshInstance3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 7.10543e-14, 0, 1, 0, 1.42109e-14, 0, 1, -0.055282, 0.362094, 0.915865)
 material_override = SubResource("StandardMaterial3D_8lu5v")
 mesh = SubResource("BoxMesh_bb72w")
 
@@ -177,7 +191,7 @@ mesh = SubResource("BoxMesh_0cpdq")
 [node name="Body" type="Node3D" parent="ModelRoot"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/Body"]
-transform = Transform3D(1, 0, -1.42109e-14, 0, 1, 0, 0, 0, 1, 0.00248136, 0.303145, 0.926951)
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0.00248136, 0.303145, 0.926951)
 material_override = SubResource("StandardMaterial3D_lrhpf")
 mesh = SubResource("BoxMesh_kqt6i")
 skeleton = NodePath("../..")

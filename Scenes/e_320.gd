@@ -14,16 +14,16 @@ func _ready():
 
 	mass = 1685.0
 
-	horsepower = 197
+	horsepower = 184
 
 	max_rpm = 5000.0
 	idle_rpm = 700.0
 
-	zero_to_hundred = 8.3
+	zero_to_hundred = 8.5
 
 	top_speed_kmh = 238
 
-	transmission = "Rear wheel drive"
+	transmission = "Four wheel drive"
 
 	is_diesel = true
 

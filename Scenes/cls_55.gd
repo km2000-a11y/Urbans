@@ -19,17 +19,17 @@ func _ready():
 
 	mass = 1710.0
 
-	horsepower = 300
+	horsepower = 265
 
 	max_rpm = 6500.0
 
 	idle_rpm = 650.0
 
-	zero_to_hundred = 5.5
+	zero_to_hundred = 5.7
 
 	top_speed_kmh = 264
 
-	transmission = "Four wheel drive"
+	transmission = "Front wheel drive"
 
 	# HANDLING — Fast Swedish luxury flagship
 	# Extremely stable at speed,

@@ -19,341 +19,332 @@ var upgrades: Dictionary = {}   # car_name -> { weight, engine, steering, brakes
 var upgrades_save_path := "user://car_upgrades.json"
 var money_save_path := "user://money.save"
 
-var class_lists:Dictionary={
+var class_lists: Dictionary = {
 	"suv": [
-	"Colossus Titan Max",
-	"Colossus Behemoth",
-	"Strandberg Colosso",
-	"Mir Cars Nightwolf"
-],
+		"Colossus Titan Max",
+		"Colossus Behemoth",
+		"Strandberg Colosso",
+		"Mir Cars Nightwolf"
+	],
 
-"compact": [
-	"Straeda Volant",
-	"Eisenach Bengal",
-	"Schroder Atrix Q32",
-	"Zenith Horizon"
-],
+	"compact": [
+		"Straeda Volant",
+		"Eisenach Bengal",
+		"Schroder Atrix Q32",
+		"Zenith Horizon"
+	],
 
-"muscle": [
-	"Brutus Viper",
-	"Mir Cars Hutch"
-],
+	"muscle": [
+		"Brutus Viper",
+		"Mir Cars Hutch"
+	],
 
-"torque_monsters":[
-	"Kronstadt Regent",
-	"Schroder Suppressor",
-	"Eisenach Monarch",
-	"Berkshire Mocha"
-],
+	"torque_monsters": [
+		"Strandberg Regent",
+		"Schroder Suppressor",
+		"Eisenach Monarch",
+		"Berkshire Mocha"
+	],
 
-"sedans": [
-	"Mir Cars Goblin",
-	"Brutus Miami",
-	"Kuro Vault",
-	"Zenith Diplomat",
-	"Zenith Touring"
-],
+	"sedans": [
+		"Mir Cars Goblin",
+		"Brutus Miami",
+		"Kuro Vault",
+		"Zenith Diplomat"
+	],
 
-"urban": [
-	"Kronstadt Atrocity",
-	"Kestrel Seabird",
-	"Kestrel Speedster",
-	"Brutus Mammoth",
-	"Berkshire Blunt"
-],
+	"urban": [
+		"Kronstadt Atrocity",
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Brutus Mammoth",
+		"Berkshire Blunt"
+	],
 
-"sport": [
-	"Bartoli Cruiser",
-	"Brutus Dragster",
-	"Berkshire V12-S",
-	"Zenith Stingray",
-	"Strandberg Predator"
-],
+	"sport": [
+		"Bartoli Cruiser",
+		"Brutus Dragster",
+		"Berkshire V12-S",
+		"Zenith Stingray",
+		"Strandberg Predator"
+	],
 
-"sport_racing": [
-	"Brutus Venom",
-	"Berkshire Tempest",
-	"Kestrel Battleaxe",
-	"Linetti Shepherd"
-],
+	"sport_racing": [
+		"Brutus Venom",
+		"Berkshire Tempest",
+		"Kestrel Battleaxe",
+		"Linetti Shepherd"
+	],
 
-"supercars": [
-	"Kestrel Guillotine",
-	"Linetti Firestorm",
-	"Mir Cars Raptor",
-	"Linetti Terror"
-],
+	"supercars": [
+		"Kestrel Guillotine",
+		"Linetti Firestorm",
+		"Mir Cars Raptor",
+		"Linetti Terror"
+	],
 
-"track_cars": [
-	"Bartoli Track Cruiser",
-	"Brutus Thunderbolt",
-	"Mir Cars Athletic C70"
-],
+	"track_cars": [
+		"Bartoli Track Cruiser",
+		"Brutus Thunderbolt",
+		"Mir Cars Athletic C70"
+	],
 
-"special": [
-	"Brutus Sheriff"
-],
+	"special": [
+		"Brutus Sheriff"
+	],
 
-"v6_engines":[
-	"Schroder Atrix Q32",
-	"Schroder Suppressor",
-	"Berkshire Mocha",
-	"Zenith Touring",
-	"Zenith Horizon"
-],
+	"v6_engines": [
+		"Schroder Atrix Q32",
+		"Schroder Suppressor",
+		"Berkshire Mocha",
+		"Zenith Horizon"
+	],
 
-"zenith_competition":[
-	"Zenith Horizon",
-	"Zenith Touring",
-	"Zenith Diplomat",
-	"Zenith Stingray"
-],
+	"zenith_competition": [
+		"Zenith Horizon",
+		"Zenith Diplomat",
+		"Zenith Stingray"
+	],
 
+	"businessman_racers": [
+		"Brutus Miami",
+		"Kuro Vault",
+		"Strandberg Regent",
+		"Strandberg Predator",
+		"Zenith Diplomat",
+		"Mir Cars Goblin",
+		"Eisenach Monarch",
+		"Zenith Stingray",
+		"Berkshire Mocha",
+		"Schroder Suppressor",
+		"Brutus Mammoth",
+		"Strandberg Colosso"
+	],
 
-"businessman_racers":[
-	"Brutus Miami",
-	"Kuro Vault",
-	"Kronstadt Regent",
-	"Strandberg Predator",
-	"Zenith Diplomat",
-	"Mir Cars Goblin",
-	"Eisenach Monarch",
-	"Zenith Touring",
-	"Zenith Stingray",
-	"Berkshire Mocha",
-	"Schroder Suppressor",
-	"Brutus Mammoth",
-	"Strandberg Colosso"
-],
+	"japanese_cup": [
+		"Zenith Horizon",
+		"Mir Cars Nightwolf",
+		"Kuro Vault",
+		"Zenith Stingray"
+	],
 
-"japanese_cup":[
-	"Zenith Horizon",
-	"Mir Cars Nightwolf",
-	"Zenith Touring",
-	"Kuro Vault",
-	"Zenith Stingray"
-],
+	"diesel_masters": [
+		"Eisenach Monarch",
+		"Berkshire Mocha",
+		"Strandberg Regent",
+		"Schroder Suppressor"
+	],
 
-"diesel_masters":[
-	"Eisenach Monarch",
-	"Berkshire Mocha",
-	"Kronstadt Regent",
-	"Schroder Suppressor"
-],
+	"all_wheel_grip": [
+		"Schroder Atrix Q32",
+		"Schroder Suppressor",
+		"Colossus Titan Max",
+		"Colossus Behemoth",
+		"Berkshire Mocha",
+		"Schroder Prince",
+		"Mir Cars Nightwolf",
+		"Strandberg Colosso"
+	],
 
-"all_wheel_grip":[
-	"Schroder Atrix Q32",
-	"Schroder Suppressor",
-	"Colossus Titan Max",
-	"Colossus Behemoth",
-	"Berkshire Mocha",
-	"Schroder Prince",
-	"Mir Cars Nightwolf",
-	"Strandberg Colosso"
-],
+	"urban_performance_cars": [
+		"Kronstadt Atrocity",
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Brutus Mammoth",
+		"Berkshire Blunt"
+	],
 
-"urban_performance_cars":[
-	"Kronstadt Atrocity",
-	"Kestrel Seabird",
-	"Kestrel Speedster",
-	"Brutus Mammoth",
-	"Berkshire Blunt"
-],
+	"eisenach_cup": [
+		"Eisenach Bengal",
+		"Eisenach Monarch"
+	],
 
-"eisenach_cup":[
-	"Eisenach Bengal",
-	"Eisenach Monarch"
-],
+	"v8_fury": [
+		"Brutus Viper",
+		"Mir Cars Hutch",
+		"Kuro Vault",
+		"Mir Cars Goblin",
+		"Eisenach Monarch",
+		"Zenith Diplomat",
+		"Strandberg Predator",
+		"Bartoli Cruiser",
+		"Brutus Dragster",
+		"Zenith Stingray",
+		"Brutus Mammoth",
+		"Brutus Venom",
+		"Strandberg Colosso",
+		"Brutus Miami",
+		"Kronstadt Atrocity"
+	],
 
-"v8_fury":[
-	"Brutus Viper",
-	"Mir Cars Hutch",
-	"Kuro Vault",
-	"Mir Cars Goblin",
-	"Eisenach Monarch",
-	"Zenith Diplomat",
-	"Strandberg Predator",
-	"Bartoli Cruiser",
-	"Brutus Dragster",
-	"Zenith Stingray",
-	"Brutus Mammoth",
-	"Brutus Venom",
-	"Strandberg Colosso",
-	"Brutus Miami",
-	"Kronstadt Atrocity"
-],
+	"berkshire_cup": [
+		"Berkshire Blunt",
+		"Berkshire Mocha",
+		"Berkshire V12-S",
+		"Berkshire Tempest"
+	],
 
-"berkshire_cup":[
-	"Berkshire Blunt",
-	"Berkshire Mocha",
-	"Berkshire V12-S",
-	"Berkshire Tempest"
-],
+	"drop_top_challenge": [
+		"Straeda Volant",
+		"Schroder Atrix Q32",
+		"Kestrel Speedster",
+		"Kronstadt Atrocity"
+	],
 
-"drop_top_challenge":[
-	"Straeda Volant",
-	"Schroder Atrix Q32",
-	"Kestrel Speedster",
-	"Kronstadt Atrocity",
-	"Zenith Touring"
-],
+	"under_400_hp": [
+		"Colossus Titan Max",
+		"Colossus Behemoth",
+		"Mir Cars Nightwolf",
+		"Strandberg Colosso",
 
-"under_400_hp":[
-	"Colossus Titan Max",
-	"Colossus Behemoth",
-	"Mir Cars Nightwolf",
-	"Strandberg Colosso",
+		"Straeda Volant",
+		"Schroder Atrix Q32",
+		"Eisenach Bengal",
+		"Zenith Horizon",
 
-	"Straeda Volant",
-	"Schroder Atrix Q32",
-	"Eisenach Bengal",
-	"Zenith Horizon",
+		"Strandberg Regent",
+		"Schroder Suppressor",
+		"Eisenach Monarch",
+		"Berkshire Mocha",
 
-	"Kronstadt Regent",
-	"Schroder Suppressor",
-	"Eisenach Monarch",
-	"Berkshire Mocha",
+		"Mir Cars Goblin",
+		"Brutus Miami",
+		"Kuro Vault",
+		"Zenith Diplomat",
 
-	"Mir Cars Goblin",
-	"Brutus Miami",
-	"Kuro Vault",
-	"Zenith Diplomat",
-	"Zenith Touring",
+		"Kronstadt Atrocity",
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Brutus Mammoth",
 
-	"Kronstadt Atrocity",
-	"Kestrel Seabird",
-	"Kestrel Speedster",
-	"Brutus Mammoth",
+		"Bartoli Cruiser",
+		"Brutus Dragster",
+		"Berkshire V12-S"
+	],
 
-	"Bartoli Cruiser",
-	"Brutus Dragster",
-	"Berkshire V12-S"
-],
+	"low_displacement_challenge": [
+		"Straeda Volant",
+		"Kestrel Seabird"
+	],
 
-"low_displacement_challenge":[
-	"Straeda Volant",
-	"Kestrel Seabird"
-],
+	"swedish_cup": [
+		"Strandberg Predator",
+		"Strandberg Colosso",
+		"Strandberg Regent"
+	],
 
-"swedish_cup":[
-	"Strandberg Predator",
-	"Strandberg Colosso"
-],
+	"gentleman_racers": [
+		"Kestrel Speedster",
+		"Berkshire Blunt",
+		"Berkshire V12-S",
+		"Zenith Stingray",
+		"Strandberg Predator",
+		"Bartoli Cruiser",
+		"Berkshire Mocha",
+		"Berkshire Tempest"
+	],
 
-"gentleman_racers":[
-	"Kestrel Speedster",
-	"Zenith Touring",
-	"Berkshire Blunt",
-	"Berkshire V12-S",
-	"Zenith Stingray",
-	"Strandberg Predator",
-	"Bartoli Cruiser",
-	"Berkshire Mocha",
-	"Berkshire Tempest"
-],
+	"american_thunder": [
+		"Brutus Viper",
+		"Mir Cars Hutch",
+		"Brutus Dragster",
+		"Colossus Titan Max",
+		"Colossus Behemoth",
+		"Mir Cars Goblin",
+		"Brutus Miami",
+		"Brutus Mammoth",
+		"Brutus Venom",
+		"Brutus Thunderbolt"
+	],
 
-"american_thunder":[
-	"Brutus Viper",
-	"Mir Cars Hutch",
-	"Brutus Dragster",
-	"Colossus Titan Max",
-	"Colossus Behemoth",
-	"Mir Cars Goblin",
-	"Brutus Miami",
-	"Brutus Mammoth",
-	"Brutus Venom",
-	"Brutus Thunderbolt"
-],
+	"british_invasion": [
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Berkshire Blunt",
+		"Berkshire Mocha",
+		"Berkshire V12-S",
+		"Berkshire Tempest",
+		"Kestrel Battleaxe",
+		"Kestrel Guillotine"
+	],
 
-"british_invasion":[
-	"Kestrel Seabird",
-	"Kestrel Speedster",
-	"Berkshire Blunt",
-	"Berkshire Mocha",
-	"Berkshire V12-S",
-	"Berkshire Tempest",
-	"Kestrel Battleaxe",
-	"Kestrel Guillotine"
-],
+	"grand_touring": [
+		"Bartoli Cruiser",
+		"Brutus Dragster",
+		"Berkshire Blunt",
+		"Berkshire V12-S",
+		"Berkshire Tempest",
+		"Zenith Stingray"
+	],
 
-"grand_touring":[
-	"Bartoli Cruiser",
-	"Brutus Dragster",
-	"Berkshire Blunt",
-	"Berkshire V12-S",
-	"Berkshire Tempest",
-	"Zenith Stingray"
-],
+	"german_cup": [
+		"Schroder Atrix Q32",
+		"Schroder Suppressor",
+		"Eisenach Monarch",
+		"Eisenach Bengal",
+		"Strandberg Regent",
+		"Kronstadt Atrocity",
+		"Schroder Prince"
+	],
 
-"german_cup":[
-	"Schroder Atrix Q32",
-	"Schroder Suppressor",
-	"Eisenach Monarch",
-	"Eisenach Bengal",
-	"Kronstadt Regent",
-	"Kronstadt Atrocity",
-	"Schroder Prince"
-],
+	"kestrel_max": [
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Kestrel Battleaxe",
+		"Kestrel Guillotine"
+	],
 
-"kestrel_max":[
-	"Kestrel Seabird",
-	"Kestrel Speedster",
-	"Kestrel Battleaxe",
-	"Kestrel Guillotine"
-],
+	"v12_engines": [
+		"Berkshire V12-S",
+		"Berkshire Tempest",
+		"Linetti Firestorm",
+		"Linetti Terror"
+	],
 
-"v12_engines":[
-	"Berkshire V12-S",
-	"Berkshire Tempest",
-	"Linetti Firestorm",
-	"Linetti Terror"
-],
+	"england_vs_italy": [
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Kestrel Battleaxe",
+		"Kestrel Guillotine",
 
-"england_vs_italy":[
-	"Kestrel Seabird",
-	"Kestrel Speedster",
-	"Kestrel Battleaxe",
-	"Kestrel Guillotine",
+		"Berkshire Blunt",
+		"Berkshire Mocha",
+		"Berkshire V12-S",
+		"Berkshire Tempest",
 
-	"Berkshire Blunt",
-	"Berkshire Mocha",
-	"Berkshire V12-S",
-	"Berkshire Tempest",
+		"Bartoli Cruiser",
+		"Bartoli Track Cruiser",
 
-	"Bartoli Cruiser",
-	"Bartoli Track Cruiser",
+		"Linetti Shepherd",
+		"Linetti Firestorm",
+		"Linetti Terror"
+	],
 
-	"Linetti Shepherd",
-	"Linetti Firestorm",
-	"Linetti Terror"
-],
+	"japan_vs_germany": [
+		"Zenith Horizon",
+		"Zenith Diplomat",
+		"Kuro Vault",
+		"Mir Cars Nightwolf",
+		"Zenith Stingray",
 
-"japan_vs_germany":[
-	"Zenith Horizon",
-	"Zenith Touring",
-	"Zenith Diplomat",
-	"Kuro Vault",
-	"Mir Cars Nightwolf",
-	"Zenith Stingray",
+		"Schroder Atrix Q32",
+		"Schroder Suppressor",
+		"Eisenach Monarch",
+		"Eisenach Bengal",
+		"Kronstadt Atrocity"
+	],
 
-	"Schroder Atrix Q32",
-	"Schroder Suppressor",
-	"Eisenach Monarch",
-	"Eisenach Bengal",
-	"Kronstadt Atrocity"
-],
+	"colin_tribute": [
+		"Kestrel Seabird"
+	],
 
-"colin_tribute":[
-	"Kestrel Seabird"
-],
+	"speedster_tournament": [
+		"Kestrel Speedster"
+	],
 
-"speedster_tournament":[
-	"Kestrel Speedster"
-],
-
-"stingray_competition":[
-	"Zenith Stingray"
-]
+	"stingray_competition": [
+		"Zenith Stingray"
+	]
 }
 var car_scene_paths = {
 	"Colossus Titan Max":"res://Scenes/hummer_h1.tscn",
@@ -370,7 +361,7 @@ var car_scene_paths = {
 	"Schroder D-20":"res://Scenes/audi_a3.tscn",
 	"Mir Cars Crawler":"res://Scenes/volvo_xc90.tscn",
 	"Eisenach Escorter":"res://Scenes/bmw_x5.tscn",
-	"Kronstadt Regent":"res://Scenes/e320.tscn",
+	"Strandberg Regent":"res://Scenes/e320.tscn",
 
 
 	"Kestrel Seabird":"res://Scenes/lotus_exige_s.tscn",
@@ -872,7 +863,7 @@ var car_colors = {
 	Color8(20, 65, 35),    # Designo Green
 	Color8(120, 20, 20)    # Designo Red
 ],
-"Kronstadt Regent": [
+"Strandberg Regent": [
 	Color8(255, 255, 255), # Polar White
 	Color8(12, 12, 12),   # Obsidian Black
 	Color8(190, 190, 190),# Brilliant Silver

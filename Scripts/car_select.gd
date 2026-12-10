@@ -34,7 +34,7 @@ var car_prices := {
 	"Zenith Horizon": 65000,
 
 	# Torque Monsters
-	"Kronstadt Regent": 55000,
+	"Strandberg Regent": 55000,
 	"Schroder Suppressor": 70000,
 	"Berkshire Mocha": 80000,
 	"Eisenach Monarch": 90000,
@@ -96,7 +96,7 @@ var car_sell_prices := {
 	"Zenith Horizon": 48750,
 
 	# Torque Monsters
-	"Kronstadt Regent": 41250,
+	"Strandberg Regent": 41250,
 	"Schroder Suppressor": 52500,
 	"Berkshire Mocha": 60000,
 	"Eisenach Monarch": 67500,
@@ -581,7 +581,7 @@ var car_colors = {
 	Color8(20, 65, 35),    # Designo Green
 	Color8(120, 20, 20)    # Designo Red
 ],
-"Kronstadt Regent": [
+"Strandberg Regent": [
 	Color8(255, 255, 255), # Polar White
 	Color8(12, 12, 12),   # Obsidian Black
 	Color8(190, 190, 190),# Brilliant Silver
@@ -735,14 +735,13 @@ var urban_list = [
 var sedans_list = [
 	"Mir Cars Goblin",
 	"Brutus Miami",
-	"Schroder Prince",
 	"Zenith Diplomat",
 	"Kuro Vault",
-	"Zenith Touring",
+	"Schroder Prince",
 	
 ]
 var torque_monsters_list = [
-	"Kronstadt Regent",
+	"Strandberg Regent",
 	"Berkshire Mocha",
 	"Eisenach Monarch",
 	"Schroder Suppressor",
@@ -859,12 +858,12 @@ var muscle = {
 }
 
 var torque_monsters = {
-	"Kronstadt Regent":[
+	"Strandberg Regent":[
 		"", "Country: Germany", "HP: 233", "WEIGHT: 1665 KG",
 		"0-100 KM/H: 6.9s", "TOP SPEED: 250 KM/H",
-		"ENGINE: L6 3.2L DIESEL", "ASPIRATION: Turbo",
-		"TORQUE: 470 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
+		"ENGINE: L5 2.4L DIESEL", "ASPIRATION: Turbo",
+		"TORQUE: 410 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
 	"Schroder Suppressor":[
 		"", "Country: Germany", "HP: 233", "WEIGHT: 1665 KG",
@@ -1016,7 +1015,7 @@ var sport = {
 	"Strandberg Predator":[
 		"", "Country: Sweden", "HP: 342", "WEIGHT: 1720 KG",
 		"0-100 KM/H: 5.5s", "TOP SPEED: 256 KM/H",
-		"ENGINE: L5 2.5L", "ASPIRATION: Turbo",
+		"ENGINE: L4 2.5L", "ASPIRATION: Turbo",
 		"TORQUE: 350 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	]
@@ -1244,7 +1243,7 @@ var car_scene_paths = {
 	"Schroder D-20":"res://Scenes/audi_a3.tscn",
 	"Mir Cars Crawler":"res://Scenes/volvo_xc90.tscn",
 	"Eisenach Escorter":"res://Scenes/bmw_x5.tscn",
-	"Kronstadt Regent":"res://Scenes/e320.tscn",
+	"Strandberg Regent":"res://Scenes/e320.tscn",
 
 
 	"Kestrel Seabird":"res://Scenes/lotus_exige_s.tscn",
@@ -2366,7 +2365,6 @@ func _on_stock_btn_pressed() -> void:
 	Cars.save_unlocked_cars()
 func car_has_bodykits() -> bool:
 	return car_name in [
-		"Zenith Touring",
 		"Zenith Horizon",
 		"Berkshire Blunt",
 		"Kronstadt Atrocity",
