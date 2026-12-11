@@ -3,6 +3,7 @@ extends CharacterBody3D
 var wall_recovery_timer := 0.0
 var engine_type: EngineType = EngineType.V8_LUXURY
 var wall_hit := false
+var launch_boost := 1.0
 enum TorqueCharacter {
 	HIGH_REV,
 	SPORTS,
@@ -755,12 +756,50 @@ func _physics_process(delta: float) -> void:
 	avg_speed = sum / speed_samples.size()
 
 	if not controls_enabled:
+		throttle_input = 0.0
+		brake_input = 0.0
+
+		var fake_throttle := 0.0
+
+		if not is_ai:
+			fake_throttle = Input.get_action_strength("accelerate")
+
+		if fake_throttle > 0.05:
+			rpm = lerp(
+				rpm,
+				idle_rpm + 5000.0 * fake_throttle,
+				delta * 8.0
+			)
+
+			if rpm > 5000.0:
+				launch_boost = 1.25
+			elif rpm > 3500.0:
+				launch_boost = 1.10
+			else:
+				launch_boost = 1.0
+		else:
+			rpm = lerp(
+				rpm,
+				idle_rpm,
+				delta * 6.0
+			)
+
+			launch_boost = 1.0
+
+		if not is_ai:
+			Global.speed = 0
+			Global.gear = 1
+			Global.speed_unit = SpeedSettings.get_unit_label()
+			Global.tachometer = rpm
+			Global.nitro_bottles = nitro_bottles
+			Global.nitro_active = false
+
 		if not is_on_floor():
 			velocity.y -= GRAVITY * delta
+
 		move_and_slide()
 		velocity.y = -0.01
 		return
-
 	# --- UPDATE WAYPOINT FIRST ---
 	# --- UPDATE WAYPOINT FIRST ---
 	update_waypoint()
@@ -906,7 +945,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 		var steering_factor := wheelbase_agility
 		if nitro_active:
-			steering_factor *= 0.65
+			steering_factor *= 0.45
 
 		steering_factor *= lerp(
 			1.0,
@@ -1602,8 +1641,10 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 				shift_up_rpm = int(max_rpm * 0.65)	
 		# Engine personality modifies WHERE power happens
 		accel_kmh_per_sec *= engine_multiplier
-		forward_speed = current_speed
-
+		if reversing:
+			forward_speed = -current_speed
+		else:
+			forward_speed = current_speed
 		# Near top speed power falls away
 		var speed_ratio :float= clamp(
 	speed_kmh / target_speed,
@@ -1637,9 +1678,11 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 		else:
 
-			velocity += forward * accel_ms * 1.30 * delta
+			velocity += forward * accel_ms  * launch_boost * delta
 
-		if nitro_active:
+			if speed_kmh > 30.0:
+				launch_boost = 1.0
+		if nitro_active and not reversing:
 			forward_speed += 4.0 * delta
 
 		var desired_speed := forward_speed / 3.6
@@ -1783,6 +1826,7 @@ func _update_ai_inputs(delta: float) -> void:
 
 	var wp := waypoints[current_wp] as Node3D
 	var target := wp.global_position
+
 	var to_wp := target - global_position
 	var dist := to_wp.length()
 
@@ -1790,38 +1834,43 @@ func _update_ai_inputs(delta: float) -> void:
 		current_wp = (current_wp + 1) % waypoints.size()
 
 	var dir := to_wp.normalized()
+
 	var forward := -transform.basis.z
 	forward = forward.normalized()
 
-	var dot := forward.dot(dir)
-	if dot < -0.4:
-		current_wp = (current_wp + 1) % waypoints.size()
-		return
+	var angle := forward.signed_angle_to(
+	dir,
+	Vector3.UP
+)
 
-	# Scan traffic with persistent dodge memory
+	angle = clamp(
+		angle,
+		-1.0,
+		1.0
+	)
+
 	traffic_dodge = _check_traffic(delta)
 
-	var angle := forward.signed_angle_to(dir, Vector3.UP)
-	
-	# --- AGGRESSIVE OVERTAKE & DODGE OVERRIDE ---
-	if abs(traffic_dodge) > 0.25:
+	ai_steer = clamp(
+		(angle * 2.5) + traffic_dodge,
+		-1.0,
+		1.0
+	)
 
-		ai_steer = clamp(
-			(angle * 1.8) + (traffic_dodge * 0.5),
-			-1.0,
-			1.0
-		)
+	ai_throttle = 1.0
+	ai_brake = 0.0
 
-		ai_throttle = 1.0
-		ai_brake = 0.0
+	if abs(angle) > 0.8:
+		ai_brake = 0.25
 
+	# Mild rubberbanding
+	if race_position >= 6:
+		ai_throttle = 1.08
+	elif race_position >= 4:
+		ai_throttle = 1.04
+	elif race_position == 1:
+		ai_throttle = 0.96
 
-	else:
-		ai_steer = clamp(angle * 2.0, -1.0, 1.0)
-		ai_throttle = 1.0
-		ai_brake = 0.0
-		if abs(angle) > 0.7:
-			ai_brake = 0.15
 	if avg_speed < 5.0:
 		stuck_time += delta
 	else:
@@ -1849,7 +1898,6 @@ func _update_ai_inputs(delta: float) -> void:
 			reversing = false
 
 		return
-			
 func update_waypoint():
 	if is_ai:
 		_update_ai_waypoint()

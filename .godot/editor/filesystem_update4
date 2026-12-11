@@ -1,10 +1,6 @@
-res://Scenes/s60r.tscn
-res://Scripts/car_select.gd
-res://Scenes/e_320.gd
-res://cars.gd
-res://Scenes/cls_55.gd
-res://club_cups.gd
 res://Scenes/main_menu.tscn
+res://Scripts/base_car.gd
+res://Scenes/s60r.tscn
 res://Scenes/jaguar_s_type.tscn
 res://Scenes/car_select.tscn
 res://Scenes/lexus_ls430.tscn
@@ -18,7 +14,6 @@ res://Scenes/infiniti_m56.tscn
 res://Scenes/championships.tscn
 res://Scenes/audi_q7.tscn
 res://Scenes/passat.tscn
-res://Scenes/xk8.tscn
 res://Scenes/jaguar_xkr.tscn
 res://Tracks/chernobyl.tscn
 res://Tracks/abu_dhabi.tscn
@@ -52,3 +47,15 @@ res://Scenes/win_screen_radar.tscn
 res://Scenes/win_screen_duel.tscn
 res://Scenes/elimination_win_screen.tscn
 res://Scenes/mode_select.tscn
+res://Scripts/car_select.gd
+res://glow.gd
+res://Scenes/zonda.tscn
+res://Scenes/gallardo.tscn
+res://Scenes/sagaris.tscn
+res://Scenes/vanquish.tscn
+res://Scenes/diablo_road.tscn
+res://Scenes/murcielago.tscn
+res://Scenes/tvr_tuscan.tscn
+res://Scenes/saleen_s7.tscn
+res://Scenes/ford_cobra.tscn
+res://Scenes/mc12.tscn
