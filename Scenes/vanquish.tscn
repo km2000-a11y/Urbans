@@ -1,7 +1,8 @@
-[gd_scene load_steps=37 format=3 uid="uid://b41y5h0qmn5kf"]
+[gd_scene load_steps=38 format=3 uid="uid://b41y5h0qmn5kf"]
 
 [ext_resource type="Script" uid="uid://d055xoa0xwn0k" path="res://Scripts/vanquish_2002.gd" id="1_c4wk5"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_c4wk5"]
+[ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_6qnqg"]
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_c4wk5"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="3_yegrn"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="4_4jsms"]
@@ -222,11 +223,13 @@ mesh = SubResource("CylinderMesh_nfu50")
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, -0.303993, 0.257441, 1.32957)
 material_override = SubResource("StandardMaterial3D_q8w4g")
 mesh = SubResource("CylinderMesh_jl4au")
+script = ExtResource("3_6qnqg")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 0.289296, 0.257441, 1.32957)
 material_override = SubResource("StandardMaterial3D_q8w4g")
 mesh = SubResource("CylinderMesh_jl4au")
+script = ExtResource("3_6qnqg")
 
 [node name="MeshInstance3D9" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, -1.27928e-07, 0.492615, 0.84723)

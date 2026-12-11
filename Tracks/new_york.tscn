@@ -105,6 +105,7 @@ font_size = 127
 [sub_resource type="Environment" id="Environment_4gapy"]
 background_mode = 1
 background_color = Color(0.85098, 0.54902, 0.290196, 1)
+glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o7kax"]
 albedo_color = Color(0.784314, 0.721569, 0.658824, 1)

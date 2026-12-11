@@ -1,10 +1,11 @@
-[gd_scene load_steps=37 format=3 uid="uid://ccvu447wiruqt"]
+[gd_scene load_steps=38 format=3 uid="uid://ccvu447wiruqt"]
 
 [ext_resource type="Script" uid="uid://brunfgcdla4sv" path="res://Scenes/sl_65.gd" id="1_svpfw"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_sk45h"]
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_b56p5"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="4_kg30p"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="5_o7g3j"]
+[ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="6_sk45h"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]
 size = Vector3(1, 1, 1.7)
@@ -324,21 +325,25 @@ skeleton = NodePath("../..")
 transform = Transform3D(1, 0, 0, 0, -0.173648, 1.28025, 0, -0.984808, -0.225743, -0.291054, 0.410479, 0.986984)
 material_override = SubResource("StandardMaterial3D_e2opo")
 mesh = SubResource("CylinderMesh_gqulx")
+script = ExtResource("6_sk45h")
 
 [node name="MeshInstance3D20" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(1, 0, 0, 0, -0.173648, 1.28025, 0, -0.984808, -0.225743, 0.323587, 0.410479, 0.989459)
 material_override = SubResource("StandardMaterial3D_e2opo")
 mesh = SubResource("CylinderMesh_gqulx")
+script = ExtResource("6_sk45h")
 
 [node name="MeshInstance3D15" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(0.7, 0, 0, 0, -0.173648, 0.984808, 7.10543e-15, -0.984808, -0.173648, 0.236864, 0.407251, 0.99475)
 material_override = SubResource("StandardMaterial3D_e2opo")
 mesh = SubResource("CylinderMesh_gqulx")
+script = ExtResource("6_sk45h")
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(0.7, 0, 0, 0, -0.173648, 0.984808, 0, -0.984808, -0.173648, -0.190808, 0.407251, 0.99475)
 material_override = SubResource("StandardMaterial3D_e2opo")
 mesh = SubResource("CylinderMesh_gqulx")
+script = ExtResource("6_sk45h")
 
 [node name="MeshInstance3D13" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(1, 0, -1.42109e-14, 0, 0.8, 0, 0, 0, 0.6, 0.396784, 0.628822, 0.305928)

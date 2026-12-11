@@ -1,8 +1,9 @@
-[gd_scene load_steps=36 format=3 uid="uid://b8jy6nrl8sxsp"]
+[gd_scene load_steps=37 format=3 uid="uid://b8jy6nrl8sxsp"]
 
 [ext_resource type="Script" uid="uid://gqxomodn3x0a" path="res://Scenes/jaguar_xj8.gd" id="1_vrity"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_e4t44"]
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_8b1ay"]
+[ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_e4t44"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="4_ki686"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="5_bgsmp"]
 
@@ -276,11 +277,13 @@ mesh = SubResource("BoxMesh_ki686")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269612, 0.00322095, 0.0259736)
 material_override = SubResource("StandardMaterial3D_bgsmp")
 mesh = SubResource("BoxMesh_b58rl")
+script = ExtResource("3_e4t44")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.236704, 0.00322095, 0.0259736)
 material_override = SubResource("StandardMaterial3D_bgsmp")
 mesh = SubResource("BoxMesh_b58rl")
+script = ExtResource("3_e4t44")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(-1.74846e-08, 0, 0.4, 0, 0.885, 0, -0.4, 0, -1.74846e-08, 0.367767, 0.368242, 0.182931)

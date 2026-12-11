@@ -246,6 +246,7 @@ size = Vector3(10, 10, 5)
 [sub_resource type="Environment" id="Environment_ppuhi"]
 background_mode = 1
 background_color = Color(0.529412, 0.705882, 0.862745, 1)
+glow_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_sl8vj"]
 size = Vector3(0.1, 2, 0.1)

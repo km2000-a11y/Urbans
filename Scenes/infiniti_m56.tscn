@@ -1,10 +1,11 @@
-[gd_scene load_steps=47 format=3 uid="uid://cbpmgn3ce63dq"]
+[gd_scene load_steps=48 format=3 uid="uid://cbpmgn3ce63dq"]
 
 [ext_resource type="Script" uid="uid://b2jd3l85l4b84" path="res://Scripts/chevrolet_corvette_c5_1998.gd" id="1_4pef0"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_qstan"]
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_fjpuh"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="4_hqrig"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="5_28yr0"]
+[ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="6_qstan"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]
 size = Vector3(1, 1, 1.7)
@@ -300,11 +301,13 @@ mesh = SubResource("BoxMesh_lhruq")
 transform = Transform3D(1, 7.10543e-15, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, -0.309163, 0.110533, 1.13786)
 material_override = SubResource("StandardMaterial3D_gd0s4")
 mesh = SubResource("PrismMesh_s1xu1")
+script = ExtResource("6_qstan")
 
 [node name="MeshInstance3D11" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(-1, 2.99003e-08, 8.21505e-08, 0, 0.939693, -0.34202, -8.74228e-08, -0.34202, -0.939693, 0.171613, 0.132552, 1.12896)
 material_override = SubResource("StandardMaterial3D_gd0s4")
 mesh = SubResource("PrismMesh_s1xu1")
+script = ExtResource("6_qstan")
 
 [node name="MeshInstance3D12" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(1, 0, -1.42109e-14, 0, 1, 0, 0, 0, 1, -0.0610516, 0.136824, 1.21393)

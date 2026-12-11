@@ -1,7 +1,8 @@
-[gd_scene load_steps=66 format=3 uid="uid://72uh2jduq10m"]
+[gd_scene load_steps=67 format=3 uid="uid://72uh2jduq10m"]
 
 [ext_resource type="Script" uid="uid://b0isf7hyx4jdo" path="res://Scripts/audi_tt_roadster_32_2004.gd" id="1_j8p6p"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_epe3n"]
+[ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_6d3fy"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="3_epe3n"]
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_s0kkr"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="4_6d3fy"]
@@ -431,12 +432,14 @@ transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 
 material_override = SubResource("StandardMaterial3D_dtqb8")
 mesh = SubResource("CylinderMesh_4a4rh")
 skeleton = NodePath("../Body/MeshInstance3D")
+script = ExtResource("3_6d3fy")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 0.324434, 0.247493, 1.13158)
 material_override = SubResource("StandardMaterial3D_dtqb8")
 mesh = SubResource("CylinderMesh_4a4rh")
 skeleton = NodePath("../Body/MeshInstance3D")
+script = ExtResource("3_6d3fy")
 
 [node name="BodyKit1" type="Node3D" parent="ModelRoot"]
 visible = false

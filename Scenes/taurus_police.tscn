@@ -1,8 +1,9 @@
-[gd_scene load_steps=41 format=3 uid="uid://5uek186lh4p3"]
+[gd_scene load_steps=42 format=3 uid="uid://5uek186lh4p3"]
 
 [ext_resource type="Script" uid="uid://nkovs0uaqqli" path="res://Scripts/granturismo_s_2009_police.gd" id="1_2w277"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_o4gd5"]
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_2ccht"]
+[ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_o4gd5"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="4_23ilg"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="5_q8q4m"]
 
@@ -326,24 +327,28 @@ transform = Transform3D(1, 0, -5.32907e-15, 1.23856e-15, -0.0871558, 0.996195, 0
 material_override = SubResource("StandardMaterial3D_2w277")
 mesh = SubResource("CylinderMesh_o4gd5")
 skeleton = NodePath("../Body/MeshInstance3D")
+script = ExtResource("3_o4gd5")
 
 [node name="MeshInstance3D20" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(1, 0, -5.32907e-15, 1.23856e-15, -0.0871558, 0.996195, 0, -0.896576, -0.0784402, 0.235419, 0.241267, 1.33281)
 material_override = SubResource("StandardMaterial3D_2w277")
 mesh = SubResource("CylinderMesh_o4gd5")
 skeleton = NodePath("../Body/MeshInstance3D")
+script = ExtResource("3_o4gd5")
 
 [node name="MeshInstance3D21" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(1, 0, -5.32907e-15, 1.23856e-15, -0.0871558, 0.996195, 0, -0.896576, -0.0784402, -0.168631, 0.241267, 1.33281)
 material_override = SubResource("StandardMaterial3D_2w277")
 mesh = SubResource("CylinderMesh_o4gd5")
 skeleton = NodePath("../Body/MeshInstance3D")
+script = ExtResource("3_o4gd5")
 
 [node name="MeshInstance3D22" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(1, 0, -5.32907e-15, 1.23856e-15, -0.0871558, 0.996195, 0, -0.896576, -0.0784402, -0.292389, 0.241267, 1.33281)
 material_override = SubResource("StandardMaterial3D_2w277")
 mesh = SubResource("CylinderMesh_o4gd5")
 skeleton = NodePath("../Body/MeshInstance3D")
+script = ExtResource("3_o4gd5")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(1, 0, -1.42109e-14, 0, 1, 0, -1.42109e-14, 0, 1, -0.0798847, 0.630507, 0.452312)

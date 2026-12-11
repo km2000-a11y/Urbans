@@ -1,7 +1,8 @@
-[gd_scene load_steps=46 format=3 uid="uid://c5bt7wcqxjwiq"]
+[gd_scene load_steps=47 format=3 uid="uid://c5bt7wcqxjwiq"]
 
 [ext_resource type="Script" uid="uid://ddqp50volmiok" path="res://Scenes/ford_cobra.gd" id="1_retiu"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_8okoc"]
+[ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_8okoc"]
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_retiu"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="4_lmgpc"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="5_dg5kn"]
@@ -276,11 +277,13 @@ mesh = SubResource("BoxMesh_n5wa8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27775, 0.203079, 1.09133)
 material_override = SubResource("StandardMaterial3D_ovqu4")
 mesh = SubResource("BoxMesh_xkgxj")
+script = ExtResource("3_8okoc")
 
 [node name="MeshInstance3D10" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.288078, 0.190119, 1.09133)
 material_override = SubResource("StandardMaterial3D_ovqu4")
 mesh = SubResource("BoxMesh_xkgxj")
+script = ExtResource("3_8okoc")
 
 [node name="MeshInstance3D11" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.61572e-07, 0.0421305, 1.07004)

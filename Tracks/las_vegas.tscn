@@ -140,6 +140,7 @@ size = Vector3(12, 10, 5)
 [sub_resource type="Environment" id="Environment_a6a85"]
 background_mode = 1
 background_color = Color(0.658824, 0.396078, 0.0823529, 1)
+glow_enabled = true
 
 [node name="LasVegas" type="Node3D"]
 

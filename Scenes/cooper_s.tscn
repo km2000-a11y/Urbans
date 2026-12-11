@@ -1,7 +1,8 @@
-[gd_scene load_steps=52 format=3 uid="uid://biqgwfdnkllcs"]
+[gd_scene load_steps=53 format=3 uid="uid://biqgwfdnkllcs"]
 
 [ext_resource type="Script" uid="uid://cb582snb2vx44" path="res://Scripts/new_beetle_rsi_2001.gd" id="1_tvxdm"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_j5fgl"]
+[ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_j5fgl"]
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_wl4c8"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="4_0410h"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="5_2xi30"]
@@ -297,11 +298,13 @@ mesh = SubResource("BoxMesh_ilgse")
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.216349, 0.15598, 0.972311)
 material_override = SubResource("StandardMaterial3D_keixs")
 mesh = SubResource("CylinderMesh_jfguo")
+script = ExtResource("3_j5fgl")
 
 [node name="MeshInstance3D11" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -0.393987, 0.15598, 0.97231)
 material_override = SubResource("StandardMaterial3D_keixs")
 mesh = SubResource("CylinderMesh_jfguo")
+script = ExtResource("3_j5fgl")
 
 [node name="MeshInstance3D18" type="MeshInstance3D" parent="ModelRoot"]
 transform = Transform3D(0.56, 0, 0, 0, -3.49691e-08, 0.8, 0, -0.8, -3.49691e-08, 0.147033, 0.358259, -0.414355)
