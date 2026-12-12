@@ -57,21 +57,3 @@ func update_time_left(seconds: float):
 	var mins = int(seconds) / 60
 	var secs = int(seconds) % 60
 	time_left_label.text = str(mins) + ":" + str(secs).pad_zeros(2)
-func set_hunted_mode():
-
-	crosshair.visible = false
-
-	timer_label.visible = false
-
-	lock_label.visible = false
-
-	captured_label.visible = false
-
-	time_left_label.visible = true
-func set_cop_chase_mode():
-
-	crosshair.visible = true
-
-	captured_label.visible = true
-
-	time_left_label.visible = true

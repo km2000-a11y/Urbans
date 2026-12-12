@@ -55,7 +55,5 @@ func _on_cop_chase_btn_pressed() -> void:
 
 
 	# Fixed: your actual car name
-	Cars.selected_car="Brutus Sheriff"
-	Cars.selected_car="res://Scenes/taurus_police.tscn"
 	# Go straight into the race
-	get_tree().change_scene_to_file("res://Scenes/track_select.tscn")
+	get_tree().change_scene_to_file("res://Scenes/car_select.tscn")

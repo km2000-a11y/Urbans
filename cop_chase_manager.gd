@@ -1,284 +1,279 @@
 extends Node
 
 var player_car_path: String = ""
-var ai_car_paths: Array = []        # racer scene paths
 
 var player_car: CarController = null
-var ai_cars: Array[CarController] = []
+var cop_cars: Array[CarController] = []
 
-var player_spawn: Vector3 = Vector3.ZERO
-var ai_spawns: Array = []
+var chase_active := false
 
-var chase_active: bool = false
-
-var total_time: float = 300.0       # 3 minutes
-var time_left: float = 300.0
-
-var captured_count: int = 0
-var captured_total: int = 7
+var total_time := 150.0
+var time_left := 150.0
 
 var hud: Node = null
 var main_scene: Node = null
 
+const COP_COUNT := 30
+const COP_SCENE := preload("res://Scenes/police_caprice.tscn")
 
 signal chase_failed()
 signal chase_completed()
-signal racer_captured(car)
 signal time_left_updated(time_left)
 
-
-# ============================================================
-# BUILD AI LIST FROM 4 CLASSES (sport, sport_racing, urban, sedans)
-# ============================================================
-func build_chase_ai_paths() -> Array:
-	var chase_classes = ["sport", "sport_racing", "urban", "sedans","compact","suv","muscle"]
-	var paths: Array = []
-
-	for cls in chase_classes:
-		var list = Cars.class_lists.get(cls, [])
-		for name in list:
-			var path = Cars.car_scene_paths.get(name, "")
-			if path != "":
-				paths.append(path)
-
-	paths.shuffle()
-	return paths.slice(0, captured_total)
-
-
-# ============================================================
-# SPAWN CHASE
-# ============================================================
 func spawn_chase(scene: Node) -> void:
-	hud.visible=true
+
 	chase_active = false
 
-	# Remove old cars
 	if player_car and player_car.is_inside_tree():
 		player_car.queue_free()
 
-	for ai in ai_cars:
-		if ai and ai.is_inside_tree():
-			ai.queue_free()
+	for cop in cop_cars:
+		if cop and cop.is_inside_tree():
+			cop.queue_free()
 
-	ai_cars.clear()
+	cop_cars.clear()
 
 	await get_tree().process_frame
 
-
-	var root := scene.get_node(TrackName.track_name)
-
-	player_spawn = root.get_node("SpawnPoint").global_transform.origin
-
-	ai_spawns.clear()
-	for i in range(captured_total):
-
-		var spawn_name := (
-			"AISpawnPoint"
-			+ str((i % 3) + 1)
-		)
-
-		ai_spawns.append(
-			root.get_node(
-				spawn_name
-			).global_transform.origin
-		)
 	main_scene = scene
 
+	var root := scene.get_node(
+		TrackName.track_name
+	)
+
+	var wp_root := scene.find_child(
+		"Waypoints",
+		true,
+		false
+	)
+
+	var wp_list := []
+
+	if wp_root:
+		wp_list = wp_root.get_children()
 
 	# PLAYER
-	var player_scene := load(player_car_path)
+
+	var player_scene := load(
+		player_car_path
+	)
+
 	player_car = player_scene.instantiate() as CarController
+
 	player_car.is_ai = false
-	player_car.global_transform = root.get_node("SpawnPoint").global_transform
 	player_car.controls_enabled = false
-	player_car.driver_name = "Police"
+	player_car.driver_name = "Fugitive"
 	player_car.car_name = Cars.selected_car_name
+
+	player_car.global_transform = root.get_node(
+		"SpawnPoint"
+	).global_transform
+
 	scene.add_child(player_car)
-	player_car.top_speed_kmh *= 1.05
-	player_car.zero_to_hundred *= 0.90
+
 	player_car.apply_stats()
-	_apply_player_color(player_car)
+
+	_apply_player_color(
+		player_car
+	)
+
+	# COPS
+
+	for i in range(COP_COUNT):
+		var cop := COP_SCENE.instantiate() as CarController
+		cop.target_car = player_car
+		if wp_list.is_empty():
+			break
+
+		
+		if i < 8:
+			cop.police_role = 0 # Chasers
+
+		elif i < 14:
+			cop.police_role = 1 # Interceptors
+
+		else:
+			cop.police_role = 2 # Roadblocks
+		scene.add_child(cop)
+
+		cop.add_to_group("cars")
+
+		cop.is_ai = true
+		cop.controls_enabled = false
+
+		cop.driver_name = "Police"
+		cop.car_name = "Brutus Sheriff"
+
+		var wp := wp_list[
+			i % wp_list.size()
+		] as Node3D
+
+		var offset := Vector3(
+			randf_range(-8.0, 8.0),
+			0.0,
+			randf_range(-8.0, 8.0)
+		)
+
+		cop.global_position = (
+			wp.global_position
+			+ offset
+		)
+
+		cop.look_at(
+			player_car.global_position,
+			Vector3.UP
+		)
+
+		cop.top_speed_kmh *= 1.25
+		cop.zero_to_hundred *= 0.60
+
+		cop.apply_stats()
+
+		cop_cars.append(cop)
 
 	await get_tree().process_frame
 	await get_tree().process_frame
+
+	# PLAYER CAMERA ONLY
+
+	for cam in scene.find_children(
+		"*",
+		"Camera3D",
+		true,
+		false
+	):
+		cam.current = false
 
 	if player_car.has_node("Camera3D"):
-		player_car.get_node("Camera3D").current = true
+		player_car.get_node(
+			"Camera3D"
+		).current = true
 
-	# ============================================================
-	# AI RACERS — FROM sport, sport_racing, urban, sedans
-	# ============================================================
-	ai_car_paths = build_chase_ai_paths()
-	ai_cars.clear()
+	if wp_root:
 
-	for i in range(ai_spawns.size()):
-		var ai_scene := load(ai_car_paths[i])
-		var ai := ai_scene.instantiate() as CarController
-		scene.add_child(ai)
+		player_car.set_waypoints(
+			wp_root
+		)
 
-		if ai.has_node("Camera3D"):
-			ai.get_node("Camera3D").current = false
+		for cop in cop_cars:
+			cop.set_waypoints(
+				wp_root
+			)
 
-		var spawn_node := root.get_node("AISpawnPoint" + str(i+1))
-		ai.global_transform = spawn_node.global_transform
-		ai.is_ai = true
-		ai.controls_enabled = false
-
-		ai.driver_name = ai.ai_names[randi() % ai.ai_names.size()]
-		ai.car_name = Cars.car_scene_paths.keys()[Cars.car_scene_paths.values().find(ai_car_paths[i])]
-		ai.top_speed_kmh *= 0.92
-		ai.zero_to_hundred *= 1.15
-		ai.apply_stats()
-		_apply_random_ai_color(ai)
-
-		ai_cars.append(ai)
-
-	await get_tree().process_frame
-	await get_tree().process_frame
-
-	# WAYPOINTS
-	var wp_root := scene.find_child("Waypoints", true, false)
-	player_car.set_waypoints(wp_root)
-
-	for ai in ai_cars:
-		ai.set_waypoints(wp_root)
-
-	# RESET CHASE STATE
-	captured_count = 0
 	time_left = total_time
 
-	hud = scene.get_node("CopChaseHud")
-	hud.update_captured(captured_count, captured_total)
-	hud.update_time_left(time_left)
+	hud = scene.get_node_or_null(
+		"CopChaseHud"
+	)
 
-
+	if hud:
+		hud.update_time_left(
+			time_left
+		)
 
 	RaceResults.clear()
-	var all_cars = get_all_race_cars()
-	scene.get_node("Start").start_countdown(all_cars)
 
+	scene.get_node(
+		"Start"
+	).start_countdown(
+		get_all_race_cars()
+	)
 func on_countdown_finished():
-	chase_active = true   # ⭐ THIS FIXES EVERYTHING
 
-	player_car.controls_enabled = true
-	for ai in ai_cars:
-		ai.controls_enabled = true
+	chase_active = true
+
+	if player_car:
+		player_car.controls_enabled = true
+
+	for cop in cop_cars:
+
+		if is_instance_valid(cop):
+			cop.controls_enabled = true
+
 	MusicManager.play_race_music()
-
-
-# UPDATE CHASE
-# ============================================================
 func update_chase(delta: float) -> void:
-	if not chase_active or not is_instance_valid(player_car):  
-		return
-
-	time_left -= delta
-	hud.update_time_left(time_left)
-	emit_signal("time_left_updated", time_left)
-
-	if time_left <= 0.0:
-		chase_active = false
-
-		player_car.controls_enabled = false
-		player_car.race_finished = true
-
-		emit_signal("chase_failed")
-		return
-
-
-# ============================================================
-# CAPTURE RACER
-# ============================================================
-func capture_racer(car: CarController) -> void:
 
 	if not chase_active:
 		return
 
-	if ai_cars.has(car):
+	if not is_instance_valid(player_car):
+		return
 
-		ai_cars.erase(car)
+	time_left -= delta
 
-		captured_count += 1
-
-		# Reward player
-		time_left += 20.0
-		time_left = min(time_left, total_time)
-
-		if player_car:
-			player_car.nitro_bottles = min(
-				player_car.nitro_bottles + 1,
-				player_car.max_nitro_bottles
-			)
-
-		hud.update_captured(
-			captured_count,
-			captured_total
+	if hud:
+		hud.update_time_left(
+			time_left
 		)
 
-		hud.update_time_left(time_left)
+	emit_signal(
+		"time_left_updated",
+		time_left
+	)
 
-		emit_signal(
-			"racer_captured",
-			car
-		)
+	# LOSE IF TIME RUNS OUT
 
-		if car.is_inside_tree():
-			car.queue_free()
+	if time_left <= 0.0:
+		chase_active = false
+		player_car.controls_enabled = false
+		player_car.race_finished = true
+		emit_signal("chase_completed")
 
-		if captured_count >= captured_total:
+func player_completed_lap():
 
-			chase_active = false
+	if not chase_active:
+		return
 
-			if player_car:
-				player_car.controls_enabled = false
+	chase_active = false
 
-			emit_signal("chase_completed")
+	if player_car:
+		player_car.controls_enabled = false
+		player_car.race_finished = true
 
+	emit_signal(
+		"chase_completed"
+	)
 
 func get_all_race_cars() -> Array:
-	var arr = []
+
+	var arr := []
+
 	if player_car:
-		arr.append(player_car)
-	for ai in ai_cars:
-		arr.append(ai)
+		arr.append(
+			player_car
+		)
+
+	for cop in cop_cars:
+		arr.append(
+			cop
+		)
+
 	return arr
-# ============================================================
-# COLOR APPLY
-func _apply_player_color(car: CarController) -> void:
-	# Do NOT recolor the police interceptor
+
+func _apply_player_color(
+	car: CarController
+) -> void:
+
 	if car.car_name == "Brutus Sheriff":
 		return
 
-	var color: Color = Cars.selected_color
-	if car.has_node("ModelRoot/Body"):
-		var body := car.get_node("ModelRoot/Body")
+	var color := Cars.selected_color
+
+	if car.has_node(
+		"ModelRoot/Body"
+	):
+
+		var body := car.get_node(
+			"ModelRoot/Body"
+		)
+
 		for child in body.get_children():
+
 			if child is MeshInstance3D:
-				var mat: Material = child.get_active_material(0)
+
+				var mat :BaseMaterial3D= child.get_active_material(
+					0
+				)
+
 				if mat is BaseMaterial3D:
 					mat.albedo_color = color
-
-func _apply_random_ai_color(car: CarController) -> void:
-	var car_name: String = car.car_name
-
-	if not Cars.car_colors.has(car_name):
-		return
-
-	var palette: Array = Cars.car_colors[car_name]
-	if palette.is_empty():
-		return
-
-	var chosen_color: Color = palette[int(randf() * palette.size())]
-
-	if car.has_node("ModelRoot/Body"):
-		var body: Node = car.get_node("ModelRoot/Body")
-
-		for child: Node in body.get_children():
-			if child is MeshInstance3D:
-				var mesh_instance: MeshInstance3D = child
-
-				var mat: StandardMaterial3D = StandardMaterial3D.new()
-				mat.albedo_color = chosen_color
-
-				# ⭐ THIS IS THE FIX ⭐
-				mesh_instance.material_override = mat

@@ -19,3 +19,6 @@ func _on_body_entered(body: Node) -> void:
 	# Register lap ONLY for Duel
 	elif Modes.mode == "Duel":
 		DuelManager.register_lap(car)
+	elif Modes.mode == "Cop Chase":
+
+		get_tree().current_scene.cop_chase_finish_lap(car)

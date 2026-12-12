@@ -388,8 +388,12 @@ func _on_player_eliminated():
 
 func _on_elimination_win(car):
 	show_finish(true)
+var _cop_chase_ready_for_win := false
 
-func _setup_cop_chase():
+
+func _setup_cop_chase() -> void:
+	_cop_chase_ready_for_win = false
+
 	if player_car:
 		player_car.queue_free()
 	player_car = null
@@ -398,32 +402,74 @@ func _setup_cop_chase():
 	elimination_hud.visible = false
 	cop_chase_hud.visible = false
 
-	var root := get_node(TrackName.track_name)
-
 	CopChaseManager.player_car_path = Cars.selected_car
-	CopChaseManager.ai_car_paths = Cars.get_ai_paths_for_class(Cars.selected_class)
-
 	CopChaseManager.main_scene = self
 	CopChaseManager.hud = cop_chase_hud
 
-	CopChaseManager.connect("chase_failed", _on_chase_failed)
-	CopChaseManager.connect("chase_completed", _on_chase_completed)
-	CopChaseManager.connect("time_left_updated", _on_chase_timer_updated)
+	if not CopChaseManager.chase_failed.is_connected(_on_chase_failed):
+		CopChaseManager.chase_failed.connect(_on_chase_failed)
 
-	CopChaseManager.spawn_chase(self)
+	if not CopChaseManager.chase_completed.is_connected(_on_chase_completed):
+		CopChaseManager.chase_completed.connect(_on_chase_completed)
+
+	if not CopChaseManager.time_left_updated.is_connected(_on_chase_timer_updated):
+		CopChaseManager.time_left_updated.connect(_on_chase_timer_updated)
+
+	if not start_countdown.countdown_finished.is_connected(CopChaseManager.on_countdown_finished):
+		start_countdown.countdown_finished.connect(CopChaseManager.on_countdown_finished)
+
+	if not start_countdown.countdown_finished.is_connected(_on_cop_chase_countdown_finished):
+		start_countdown.countdown_finished.connect(_on_cop_chase_countdown_finished)
+
+	_connect_cop_chase_lapline()
+
+	await CopChaseManager.spawn_chase(self)
 
 	player_car = CopChaseManager.player_car
+
 	if player_car and (
 		player_car.find_child("BodyKit1", true, false)
 		or player_car.find_child("BodyKit2", true, false)
 	):
 		_apply_bodykit_to_car(player_car)
+
 	_force_player_camera()
 
-	var cars = CopChaseManager.get_all_race_cars()
-	start_countdown.start_countdown(cars)
-	start_countdown.connect("countdown_finished", Callable(CopChaseManager, "on_countdown_finished"))
 
+func _connect_cop_chase_lapline() -> void:
+	var root := get_node_or_null(TrackName.track_name)
+	if root == null:
+		push_warning("Track root not found for LapLine: " + str(TrackName.track_name))
+		return
+
+	var lapline := root.find_child("LapLine", true, false)
+	if lapline is Area3D:
+		if not lapline.body_entered.is_connected(_on_cop_chase_lapline_entered):
+			lapline.body_entered.connect(_on_cop_chase_lapline_entered)
+	else:
+		push_warning("LapLine (Area3D) not found on track: " + str(TrackName.track_name))
+
+
+func _on_cop_chase_lapline_entered(body: Node) -> void:
+	if mode != "Cop Chase" or not _cop_chase_ready_for_win:
+		return
+
+	var car := body
+	while car != null and not (car is CarController):
+		car = car.get_parent()
+
+	if car is CarController and car == player_car:
+		_cop_chase_ready_for_win = false
+		cop_chase_finish_lap(car)
+
+
+func _on_cop_chase_countdown_finished() -> void:
+	if cop_chase_hud:
+		cop_chase_hud.visible = true
+	_cop_chase_ready_for_win = false
+	await get_tree().create_timer(1.5).timeout
+	if mode == "Cop Chase" and CopChaseManager.chase_active:
+		_cop_chase_ready_for_win = true
 func _on_chase_failed():
 	show_finish(false)
 
@@ -436,9 +482,7 @@ func _on_chase_timer_updated(time_left):
 	else:
 		cop_chase_ui.modulate = Color(1, 1, 1)
 
-func _on_cop_chase_countdown_finished():
-	if cop_chase_hud:
-		cop_chase_hud.visible = true
+
 
 # =========================================================
 # COMMON
@@ -640,6 +684,7 @@ func _update_career_progress():
 			career_progress[cup_id]["radar"] = true
 
 func _on_countdown_finished():
+	race_started = true
 	MusicManager.play_race_music()
 
 # =========================================================
@@ -942,3 +987,15 @@ func show_results(player_won: bool):
 	if leaderboard:
 		leaderboard.visible = true
 		leaderboard.show_results(player_won)
+func cop_chase_finish_lap(car: CarController) -> void:
+
+	if mode != "Cop Chase":
+		return
+
+	if not CopChaseManager.chase_active:
+		return
+
+	if car != player_car:
+		return
+
+	CopChaseManager.player_completed_lap()
