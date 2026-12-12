@@ -19,15 +19,15 @@ func _ready():
 
 	mass = 1710.0
 
-	horsepower = 265
+	horsepower = 260
 
 	max_rpm = 6500.0
 
 	idle_rpm = 650.0
 
-	zero_to_hundred = 5.7
+	zero_to_hundred = 5.9
 
-	top_speed_kmh = 264
+	top_speed_kmh = 253
 
 	transmission = "Front wheel drive"
 

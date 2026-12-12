@@ -10,10 +10,10 @@ var zero_to_hundred_display := 4.10
 func _ready():
 	# GAMEPLAY STATS
 	mass = 1440.0
-	horsepower = 505
+	horsepower =400
 	max_rpm = 5600.0
-	zero_to_hundred = 3.9
-	top_speed_kmh = 297
+	zero_to_hundred = 4.2
+	top_speed_kmh = 300
 	turn_speed = 2.85
 	brake_strength = 11.5
 	lateral_friction = 1.02

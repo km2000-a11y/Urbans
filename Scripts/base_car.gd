@@ -494,7 +494,7 @@ var shift_up_rpm := 6200
 var shift_down_rpm := 2000
 var total_race_time: int = 0
 var traffic_dodge := 0.0
-var traffic_detect_distance := 20.0
+var traffic_detect_distance := 50.0
 
 
 var acceleration_calc := 0.0
@@ -1816,8 +1816,8 @@ func _ai_sort_wp(a: Node, b: Node) -> bool:
 	var nb := int(nb_str) if nb_str.is_valid_int() else 99999
 
 	return na < nb
-
 func _update_ai_inputs(delta: float) -> void:
+
 	if waypoints.is_empty():
 		ai_throttle = 0.0
 		ai_brake = 1.0
@@ -1825,79 +1825,110 @@ func _update_ai_inputs(delta: float) -> void:
 		return
 
 	var wp := waypoints[current_wp] as Node3D
-	var target := wp.global_position
-
-	var to_wp := target - global_position
-	var dist := to_wp.length()
-
-	if dist < 6.0:
-		current_wp = (current_wp + 1) % waypoints.size()
-
-	var dir := to_wp.normalized()
 
 	var forward := -transform.basis.z
+	forward.y = 0.0
 	forward = forward.normalized()
 
-	var angle := forward.signed_angle_to(
-	dir,
-	Vector3.UP
+	var to_wp := wp.global_position - global_position
+	to_wp.y = 0.0
+
+	var speed_kmh := velocity.length() * 3.6
+
+	var reach_distance :float= clamp(
+	15.0 + speed_kmh * 0.15,
+	15.0,
+	40.0
 )
 
-	angle = clamp(
-		angle,
-		-1.0,
-		1.0
+	var target_dir := to_wp.normalized()
+
+	# WAYPOINT PASSED OR BEHIND US
+	if to_wp.length() < reach_distance or forward.dot(target_dir) < -0.25:
+		current_wp = (current_wp + 1) % waypoints.size()
+		return
+
+	var angle := forward.signed_angle_to(
+		target_dir,
+		Vector3.UP
 	)
 
-	traffic_dodge = _check_traffic(delta)
+	# NEVER ALLOW CRAZY TURNAROUNDS
+	angle = clamp(
+		angle,
+		deg_to_rad(-75.0),
+		deg_to_rad(75.0)
+	)
 
-	ai_steer = clamp(
-		(angle * 2.5) + traffic_dodge,
-		-1.0,
-		1.0
+	var desired_steer := angle / deg_to_rad(75.0)
+
+	desired_steer += _check_traffic(delta)
+
+	desired_steer = clamp(
+		desired_steer,
+		-0.6,
+		0.6
+	)
+
+	ai_steer = lerp(
+		ai_steer,
+		desired_steer,
+		delta * 7.0
 	)
 
 	ai_throttle = 1.0
 	ai_brake = 0.0
 
-	if abs(angle) > 0.8:
-		ai_brake = 0.25
+	var abs_angle :float= abs(angle)
 
-	# Mild rubberbanding
+	if abs_angle > deg_to_rad(30.0):
+		ai_throttle = 0.95
+
+	if abs_angle > deg_to_rad(50.0):
+		ai_throttle = 0.85
+
+	if abs_angle > deg_to_rad(70.0):
+		ai_throttle = 0.70
+
+	if abs_angle > deg_to_rad(85.0):
+		ai_brake = 0.10
+
+	# RUBBERBAND
 	if race_position >= 6:
-		ai_throttle = 1.08
+		ai_throttle *= 1.06
 	elif race_position >= 4:
-		ai_throttle = 1.04
+		ai_throttle *= 1.03
 	elif race_position == 1:
-		ai_throttle = 0.96
+		ai_throttle *= 0.98
 
+	# STUCK DETECTION
 	if avg_speed < 5.0:
 		stuck_time += delta
 	else:
 		stuck_time = 0.0
 
-	if stuck_time > 2.0 and not unstucking:
+	if stuck_time > 1.5 and not unstucking:
 		unstucking = true
-		unstuck_time = 1.5
+		unstuck_time = 0.8
 		reversing = true
 		stuck_time = 0.0
 
 	if unstucking:
+
 		unstuck_time -= delta
 
 		ai_throttle = 1.0
 		ai_brake = 0.0
 
-		if traffic_dodge != 0.0:
-			ai_steer = -traffic_dodge
+		if angle > 0.0:
+			ai_steer = -0.4
 		else:
-			ai_steer = randf_range(-1.0, 1.0)
+			ai_steer = 0.4
 
 		if unstuck_time <= 0.0:
 			unstucking = false
 			reversing = false
 
-		return
 func update_waypoint():
 	if is_ai:
 		_update_ai_waypoint()
@@ -2058,7 +2089,7 @@ func _check_traffic(delta: float) -> float:
 
 		var distance: float = offset.length()
 
-		if distance > 20.0:
+		if distance > 50.0:
 			continue
 
 		var direction: Vector3 = offset.normalized()
@@ -2081,9 +2112,9 @@ func _check_traffic(delta: float) -> float:
 			best_avoid += strength
 
 	return clamp(
-	best_avoid,
-	-0.35,
-	0.35
+	best_avoid * 0.4,
+	-0.15,
+	0.15
 )
 
 func update_position_label() -> void:

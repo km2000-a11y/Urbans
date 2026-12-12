@@ -33,6 +33,7 @@ theme_override_font_sizes/font_size = 30
 text = "Compact Cars"
 
 [node name="TorqueMonsters" type="Button" parent="Control/ClassList"]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Torque Monsters

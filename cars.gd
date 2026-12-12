@@ -30,8 +30,7 @@ var class_lists: Dictionary = {
 	"compact": [
 		"Straeda Volant",
 		"Eisenach Bengal",
-		"Schroder Atrix Q32",
-		"Zenith Horizon"
+		"Schroder Atrix Q32"
 	],
 
 	"muscle": [
@@ -39,63 +38,60 @@ var class_lists: Dictionary = {
 		"Mir Cars Hutch"
 	],
 
-	"torque_monsters": [
-		"Strandberg Regent",
-		"Schroder Suppressor",
-		"Eisenach Monarch",
-		"Berkshire Mocha"
-	],
 
 	"sedans": [
 		"Mir Cars Goblin",
 		"Brutus Miami",
 		"Kuro Vault",
-		"Zenith Diplomat"
+		"Zenith Diplomat",
+		"Strandberg Regent",
+		"Berkshire Mocha"
 	],
 
 	"urban": [
-		"Kronstadt Atrocity",
-		"Kestrel Seabird",
-		"Kestrel Speedster",
 		"Brutus Mammoth",
-		"Berkshire Blunt"
+		"Strandberg Predator",
+		"Zenith Stingray",
+		"Kronstadt Atrocity",
+		"Schroder Prince"
 	],
 
 	"sport": [
-		"Bartoli Cruiser",
+		"Zenith Horizon",
 		"Brutus Dragster",
-		"Berkshire V12-S",
-		"Zenith Stingray",
-		"Strandberg Predator"
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Berkshire Blunt"
 	],
 
 	"sport_racing": [
 		"Brutus Venom",
-		"Berkshire Tempest",
 		"Kestrel Battleaxe",
-		"Linetti Shepherd"
+		"Berkshire Tempest",
+		"Berkshire V12-S",
+		"Bartoli Cruiser"
 	],
 
 	"supercars": [
-		"Kestrel Guillotine",
+		"Linetti Shepherd",
 		"Linetti Firestorm",
 		"Mir Cars Raptor",
 		"Linetti Terror"
 	],
 
 	"track_cars": [
+		"Kestrel Guillotine",
 		"Bartoli Track Cruiser",
 		"Brutus Thunderbolt",
 		"Mir Cars Athletic C70"
 	],
 
 	"special": [
-		"Brutus Sheriff"
+		"Berkshire Sheriff"
 	],
 
 	"v6_engines": [
 		"Schroder Atrix Q32",
-		"Schroder Suppressor",
 		"Berkshire Mocha",
 		"Zenith Horizon"
 	],
@@ -113,50 +109,46 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Zenith Diplomat",
 		"Mir Cars Goblin",
-		"Eisenach Monarch",
 		"Zenith Stingray",
 		"Berkshire Mocha",
-		"Schroder Suppressor",
 		"Brutus Mammoth",
-		"Strandberg Colosso"
+		"Strandberg Colosso",
+		"Schroder Prince"
 	],
 
 	"japanese_cup": [
 		"Zenith Horizon",
 		"Mir Cars Nightwolf",
 		"Kuro Vault",
-		"Zenith Stingray"
+		"Zenith Stingray",
+		"Zenith Diplomat"
 	],
 
 	"diesel_masters": [
-		"Eisenach Monarch",
 		"Berkshire Mocha",
-		"Strandberg Regent",
-		"Schroder Suppressor"
+		"Strandberg Regent"
 	],
 
 	"all_wheel_grip": [
 		"Schroder Atrix Q32",
-		"Schroder Suppressor",
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Berkshire Mocha",
 		"Schroder Prince",
 		"Mir Cars Nightwolf",
-		"Strandberg Colosso"
+		"Strandberg Colosso",
+		"Strandberg Regent"
 	],
 
 	"urban_performance_cars": [
-		"Kronstadt Atrocity",
-		"Kestrel Seabird",
-		"Kestrel Speedster",
 		"Brutus Mammoth",
-		"Berkshire Blunt"
+		"Strandberg Predator",
+		"Zenith Stingray",
+		"Kronstadt Atrocity",
+		"Schroder Prince"
 	],
 
 	"eisenach_cup": [
-		"Eisenach Bengal",
-		"Eisenach Monarch"
+		"Eisenach Bengal"
 	],
 
 	"v8_fury": [
@@ -164,31 +156,30 @@ var class_lists: Dictionary = {
 		"Mir Cars Hutch",
 		"Kuro Vault",
 		"Mir Cars Goblin",
-		"Eisenach Monarch",
 		"Zenith Diplomat",
-		"Strandberg Predator",
 		"Bartoli Cruiser",
-		"Brutus Dragster",
 		"Zenith Stingray",
 		"Brutus Mammoth",
-		"Brutus Venom",
 		"Strandberg Colosso",
 		"Brutus Miami",
-		"Kronstadt Atrocity"
+		"Kronstadt Atrocity",
+		"Berkshire Blunt",
+		"Kestrel Speedster"
 	],
 
 	"berkshire_cup": [
 		"Berkshire Blunt",
 		"Berkshire Mocha",
 		"Berkshire V12-S",
-		"Berkshire Tempest"
+		"Berkshire Tempest",
+		"Berkshire Sheriff"
 	],
 
 	"drop_top_challenge": [
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Kestrel Speedster",
-		"Kronstadt Atrocity"
+		"Berkshire Blunt"
 	],
 
 	"under_400_hp": [
@@ -196,30 +187,22 @@ var class_lists: Dictionary = {
 		"Colossus Behemoth",
 		"Mir Cars Nightwolf",
 		"Strandberg Colosso",
-
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Eisenach Bengal",
 		"Zenith Horizon",
-
 		"Strandberg Regent",
-		"Schroder Suppressor",
-		"Eisenach Monarch",
 		"Berkshire Mocha",
-
 		"Mir Cars Goblin",
 		"Brutus Miami",
 		"Kuro Vault",
 		"Zenith Diplomat",
-
-		"Kronstadt Atrocity",
+		"Schroder Prince",
+		"Brutus Mammoth",
+		"Strandberg Predator",
 		"Kestrel Seabird",
 		"Kestrel Speedster",
-		"Brutus Mammoth",
-
-		"Bartoli Cruiser",
-		"Brutus Dragster",
-		"Berkshire V12-S"
+		"Berkshire Blunt"
 	],
 
 	"low_displacement_challenge": [
@@ -265,7 +248,8 @@ var class_lists: Dictionary = {
 		"Berkshire V12-S",
 		"Berkshire Tempest",
 		"Kestrel Battleaxe",
-		"Kestrel Guillotine"
+		"Kestrel Guillotine",
+		"Berkshire Sheriff"
 	],
 
 	"grand_touring": [
@@ -279,8 +263,6 @@ var class_lists: Dictionary = {
 
 	"german_cup": [
 		"Schroder Atrix Q32",
-		"Schroder Suppressor",
-		"Eisenach Monarch",
 		"Eisenach Bengal",
 		"Strandberg Regent",
 		"Kronstadt Atrocity",
@@ -298,7 +280,9 @@ var class_lists: Dictionary = {
 		"Berkshire V12-S",
 		"Berkshire Tempest",
 		"Linetti Firestorm",
-		"Linetti Terror"
+		"Linetti Terror",
+		"Bartoli Track Cruiser",
+		"Mir Cars Athletic C70"
 	],
 
 	"england_vs_italy": [
@@ -306,15 +290,13 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Kestrel Battleaxe",
 		"Kestrel Guillotine",
-
 		"Berkshire Blunt",
 		"Berkshire Mocha",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
-
+		"Berkshire Sheriff",
 		"Bartoli Cruiser",
 		"Bartoli Track Cruiser",
-
 		"Linetti Shepherd",
 		"Linetti Firestorm",
 		"Linetti Terror"
@@ -326,12 +308,11 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Mir Cars Nightwolf",
 		"Zenith Stingray",
-
 		"Schroder Atrix Q32",
-		"Schroder Suppressor",
-		"Eisenach Monarch",
 		"Eisenach Bengal",
-		"Kronstadt Atrocity"
+		"Kronstadt Atrocity",
+		"Schroder Prince",
+		"Strandberg Regent"
 	],
 
 	"colin_tribute": [
