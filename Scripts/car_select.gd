@@ -2374,7 +2374,6 @@ func car_has_bodykits() -> bool:
 	return car_name in [
 		"Zenith Horizon",
 		"Berkshire Blunt",
-		"Kronstadt Atrocity",
 		"Eisenach Bengal",
 		"Schroder Prince",
 		"Brutus Viper",
