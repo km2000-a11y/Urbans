@@ -312,7 +312,7 @@ mesh = SubResource("BoxMesh_kpt7h")
 shape = SubResource("BoxShape3D_6ak63")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.05, -6.36606, 1.61518, -178.193)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.05, -5.52312, 1.61518, -178.193)
 mesh = SubResource("BoxMesh_kpt7h")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D3"]
@@ -4785,6 +4785,7 @@ shape = SubResource("BoxShape3D_tnsgo")
 [node name="Waypoints" type="Node3D" parent="."]
 
 [node name="WP1" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19836, 0, 6.57587)
 
 [node name="WP2" type="Node3D" parent="Waypoints"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 165.968)
@@ -4856,7 +4857,7 @@ transform = Transform3D(0.173648, 0, -0.984807, 0, 1, 0, 0.984807, 0, 0.173648, 
 transform = Transform3D(0.766044, 0, -0.642787, 0, 1, 0, 0.642787, 0, 0.766044, 11.6454, 0, -502.062)
 
 [node name="WP25" type="Node3D" parent="Waypoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39791, 0, -499.66)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0386561, 0, -499.66)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_kpt7h")

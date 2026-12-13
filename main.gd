@@ -664,11 +664,12 @@ func _update_career_progress():
 
 	if not career_progress.has(cup_id):
 		career_progress[cup_id] = {
-			"normal": false,
-			"duel": false,
-			"elimination": false,
-			"radar": false
-		}
+	"normal": false,
+	"duel": false,
+	"elimination": false,
+	"radar": false,
+	"cop_chase": false
+}
 
 	match mode:
 		"Normal Race":
@@ -682,6 +683,8 @@ func _update_career_progress():
 
 		"Radar Race":
 			career_progress[cup_id]["radar"] = true
+		"Cop Chase":
+			career_progress[cup_id]["cop_chase"] = true
 
 func _on_countdown_finished():
 	race_started = true

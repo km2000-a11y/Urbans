@@ -1,6 +1,6 @@
-PoliceController
 MeshInstance3D
 CarController
+PoliceController
 Node3D
 CollisionShape3D
 StaticBody3D
@@ -12,4 +12,3 @@ Control
 CanvasLayer
 TextureProgressBar
 ProgressBar
-HBoxContainer

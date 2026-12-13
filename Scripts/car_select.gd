@@ -31,6 +31,7 @@ var car_prices := {
 	"Straeda Volant": 35000,
 	"Eisenach Bengal": 45000,
 	"Schroder Atrix Q32": 55000,
+	"Berkshire Siamese":43000,
 	"Zenith Horizon": 65000,
 
 	# Torque Monsters
@@ -103,6 +104,7 @@ var car_sell_prices := {
 
 	# Executive
 	"Mir Cars Goblin": 45000,
+	"Berkshire Siamese":32000,
 	"Brutus Miami": 56250,
 	"Kuro Vault": 63750,
 	"Zenith Diplomat": 61050,
@@ -710,7 +712,20 @@ var car_colors = {
 	Color8(70,70,120),     # Medium Blue
 	Color8(160,160,170),   # Titanium Silver
 	Color8(220,210,180)    # Grandpa Gold
-]
+],
+"Berkshire Siamese":[
+	Color8(0,0,0),        # Black (default)
+	Color8(255,255,255),  # White
+	Color8(192,192,192),  # Silver
+	Color8(90,90,90),     # Graphite Grey
+	Color8(25,35,80),     # Midnight Blue
+	Color8(0,66,37),      # British Racing Green
+	Color8(110,20,20),    # Burgundy Red
+	Color8(145,145,125),  # Champagne Gold
+	Color8(90,70,50),     # Mocha Brown
+	Color8(135,155,170)   # Ice Blue Metallic
+],
+
 }
 
 # -------------------------
@@ -734,6 +749,7 @@ var compact_list = [
 	"Straeda Volant",
 	"Eisenach Bengal",
 	"Schroder Atrix Q32",
+	"Berkshire Siamese"
 ]
 
 var urban_list = [
@@ -845,6 +861,12 @@ var compact = {
 		"ENGINE: V6 3.2L", "ASPIRATION: NA", "TORQUE: 320 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
+	"Berkshire Siamese":[
+		"", "Country: Germany", "HP: 247", "WEIGHT: 1470 KG",
+		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
+		"ENGINE: L4 2.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 360 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
 	
 }
 
@@ -877,8 +899,8 @@ var sedans = {
 	"Berkshire Mocha":[
 		"", "Country: UK", "HP: 400", "WEIGHT: 1810 KG",
 		"0-100 KM/H: 5.0s", "TOP SPEED: 259 KM/H",
-		"ENGINE: V6 2.7L", "ASPIRATION: Twin Turbo",
-		"TORQUE: 435 NM",
+		"ENGINE: V8 4.2L", "ASPIRATION: NA",
+		"TORQUE: 420 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 	"Strandberg Regent":[
@@ -1010,7 +1032,7 @@ var sport_racing = {
 	"Brutus Venom":[
 		"", "Country: USA", "HP: 415", "WEIGHT: 1560 KG",
 		"0-100 KM/H: 4.1s", "TOP SPEED: 300 KM/H",
-		"ENGINE: V8 7.0L", "ASPIRATION: NA", "TORQUE: 630 NM",
+		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 565 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
@@ -1267,6 +1289,7 @@ var car_scene_paths = {
 	"Schroder Prince":"res://Scenes/passat.tscn",
 	"Mir Cars Athletic C70":"res://Scenes/zonda.tscn",
 	"Bartoli Track Cruiser":"res://Scenes/mc12.tscn",
+	"Berkshire Siamese":"res://Scenes/jaguar_x_type.tscn",
 	"Brutus Thunderbolt":"res://Scenes/ford_cobra.tscn",
 	"Eisenach Monarch":"res://Scenes/bmw_745.tscn",
 	"Straeda Volant":"res://Scenes/cooper_s.tscn",
@@ -1923,17 +1946,35 @@ func _on_select_pressed() -> void:
 	Cars.selected_body_kit = body_kit
 	get_tree().change_scene_to_file("res://Scenes/track_select.tscn")
 func _on_back_btn_pressed() -> void:
-	if GameMode.game_mode == "Road Challenge":
-		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
-	elif GameMode.game_mode=="Club Cups":
+
+	if Cars.dealership_mode:
+		Cars.dealership_mode = false
+		Cars.garage_mode = false
 		get_tree().change_scene_to_file("res://Scenes/career.tscn")
-	elif upgrade_mode==true:
+		return
+
+	if upgrade_mode:
+		upgrade_mode = false
 		$Control.show()
 		$UpgradeMenu.hide()
+		$Select.show()
+
+		if Cars.garage_mode:
+			$Control/UpgradesButton.show()
+
+		return
+
+	if GameMode.game_mode == "Road Challenge":
+		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+
+	elif GameMode.game_mode == "Club Cups":
+		get_tree().change_scene_to_file("res://Scenes/career.tscn")
+
 	else:
 		get_tree().change_scene_to_file("res://Scenes/mode_select.tscn")
-	Cars.garage_mode=false
 
+	Cars.garage_mode = false
+	Cars.dealership_mode = false
 func _on_track_cars_pressed():
 	car_class = "track_cars"
 

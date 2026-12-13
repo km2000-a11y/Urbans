@@ -55,17 +55,13 @@ var class_lists: Dictionary = {
 	"compact": [
 		"Straeda Volant",
 		"Eisenach Bengal",
-		"Schroder Atrix Q32"
+		"Schroder Atrix Q32",
+		"Berkshire Siamese"
 	],
 
 	"muscle": [
 		"Brutus Viper",
 		"Mir Cars Hutch"
-	],
-
-	"torque_monsters": [
-		"Strandberg Regent",
-		"Berkshire Mocha"
 	],
 
 	"sedans": [
@@ -121,7 +117,6 @@ var class_lists: Dictionary = {
 
 	"v6_engines": [
 		"Schroder Atrix Q32",
-		"Berkshire Mocha",
 		"Zenith Horizon"
 	],
 
@@ -140,6 +135,7 @@ var class_lists: Dictionary = {
 		"Mir Cars Goblin",
 		"Zenith Stingray",
 		"Berkshire Mocha",
+		"Berkshire Siamese",
 		"Brutus Mammoth",
 		"Strandberg Colosso",
 		"Schroder Prince"
@@ -154,7 +150,7 @@ var class_lists: Dictionary = {
 	],
 
 	"diesel_masters": [
-		"Berkshire Mocha",
+		"Berkshire Siamese",
 		"Strandberg Regent"
 	],
 
@@ -165,7 +161,8 @@ var class_lists: Dictionary = {
 		"Schroder Prince",
 		"Mir Cars Nightwolf",
 		"Strandberg Colosso",
-		"Strandberg Regent"
+		"Strandberg Regent",
+		"Berkshire Siamese"
 	],
 
 	"urban_performance_cars": [
@@ -192,11 +189,13 @@ var class_lists: Dictionary = {
 		"Strandberg Colosso",
 		"Brutus Miami",
 		"Kronstadt Atrocity",
+		"Berkshire Mocha",
 		"Berkshire Blunt",
 		"Kestrel Speedster"
 	],
 
 	"berkshire_cup": [
+		"Berkshire Siamese",
 		"Berkshire Blunt",
 		"Berkshire Mocha",
 		"Berkshire V12-S",
@@ -219,6 +218,7 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Eisenach Bengal",
+		"Berkshire Siamese",
 		"Zenith Horizon",
 		"Strandberg Regent",
 		"Berkshire Mocha",
@@ -236,7 +236,8 @@ var class_lists: Dictionary = {
 
 	"low_displacement_challenge": [
 		"Straeda Volant",
-		"Kestrel Seabird"
+		"Kestrel Seabird",
+		"Berkshire Siamese"
 	],
 
 	"swedish_cup": [
@@ -272,6 +273,7 @@ var class_lists: Dictionary = {
 	"british_invasion": [
 		"Kestrel Seabird",
 		"Kestrel Speedster",
+		"Berkshire Siamese",
 		"Berkshire Blunt",
 		"Berkshire Mocha",
 		"Berkshire V12-S",
@@ -293,7 +295,6 @@ var class_lists: Dictionary = {
 	"german_cup": [
 		"Schroder Atrix Q32",
 		"Eisenach Bengal",
-		"Strandberg Regent",
 		"Kronstadt Atrocity",
 		"Schroder Prince"
 	],
@@ -319,6 +320,7 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Kestrel Battleaxe",
 		"Kestrel Guillotine",
+		"Berkshire Siamese",
 		"Berkshire Blunt",
 		"Berkshire Mocha",
 		"Berkshire V12-S",
@@ -340,8 +342,7 @@ var class_lists: Dictionary = {
 		"Schroder Atrix Q32",
 		"Eisenach Bengal",
 		"Kronstadt Atrocity",
-		"Schroder Prince",
-		"Strandberg Regent"
+		"Schroder Prince"
 	],
 
 	"colin_tribute": [

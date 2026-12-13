@@ -6,14 +6,21 @@ var player_car: CarController = null
 var cop_cars: Array[CarController] = []
 
 var chase_active := false
+var waypoint_list := []
 
+var cops_spawned := 0
+
+const INITIAL_COPS := 6
+const SQUAD_SIZE := 3
+
+var next_spawn_waypoint := 5
 var total_time := 150.0
 var time_left := 150.0
 
 var hud: Node = null
 var main_scene: Node = null
 
-const COP_COUNT := 30
+const COP_COUNT := 20
 const COP_SCENE := preload("res://Scenes/police_caprice.tscn")
 
 signal chase_failed()
@@ -21,7 +28,6 @@ signal chase_completed()
 signal time_left_updated(time_left)
 
 func spawn_chase(scene: Node) -> void:
-
 	chase_active = false
 
 	if player_car and player_car.is_inside_tree():
@@ -32,6 +38,9 @@ func spawn_chase(scene: Node) -> void:
 			cop.queue_free()
 
 	cop_cars.clear()
+
+	cops_spawned = 0
+	next_spawn_waypoint = 5
 
 	await get_tree().process_frame
 
@@ -47,10 +56,10 @@ func spawn_chase(scene: Node) -> void:
 		false
 	)
 
-	var wp_list := []
+	waypoint_list.clear()
 
 	if wp_root:
-		wp_list = wp_root.get_children()
+		waypoint_list = wp_root.get_children()
 
 	# PLAYER
 
@@ -77,26 +86,20 @@ func spawn_chase(scene: Node) -> void:
 		player_car
 	)
 
-	# COPS
+	# INITIAL POLICE WAVE
 
-	for i in range(COP_COUNT):
-		var cop := COP_SCENE.instantiate() as CarController
-		cop.target_car = player_car
-		if wp_list.is_empty():
+	for i in range(INITIAL_COPS):
+
+		if waypoint_list.size() < 2:
 			break
 
-		
-		if i < 8:
-			cop.police_role = 0 # Chasers
+		var cop := COP_SCENE.instantiate() as CarController
 
-		elif i < 14:
-			cop.police_role = 1 # Interceptors
-
-		else:
-			cop.police_role = 2 # Roadblocks
 		scene.add_child(cop)
 
 		cop.add_to_group("cars")
+
+		cop.target_car = player_car
 
 		cop.is_ai = true
 		cop.controls_enabled = false
@@ -104,23 +107,46 @@ func spawn_chase(scene: Node) -> void:
 		cop.driver_name = "Police"
 		cop.car_name = "Brutus Sheriff"
 
-		var wp := wp_list[
-			i % wp_list.size()
+		if i < 3:
+			cop.police_role = 0
+		elif i < 5:
+			cop.police_role = 1
+		else:
+			cop.police_role = 2
+
+		var wp_a := waypoint_list[
+			i % waypoint_list.size()
 		] as Node3D
 
-		var offset := Vector3(
-			randf_range(-8.0, 8.0),
-			0.0,
-			randf_range(-8.0, 8.0)
+		var wp_b := waypoint_list[
+			(i + 1) % waypoint_list.size()
+		] as Node3D
+
+		var t := randf()
+
+		var spawn_pos := wp_a.global_position.lerp(
+			wp_b.global_position,
+			t
 		)
 
-		cop.global_position = (
-			wp.global_position
-			+ offset
+		var dir := (
+			wp_b.global_position -
+			wp_a.global_position
+		).normalized()
+
+		var right := dir.cross(
+			Vector3.UP
+		).normalized()
+
+		spawn_pos += right * randf_range(
+			-2.0,
+			2.0
 		)
+
+		cop.global_position = spawn_pos
 
 		cop.look_at(
-			player_car.global_position,
+			spawn_pos + dir,
 			Vector3.UP
 		)
 
@@ -131,10 +157,10 @@ func spawn_chase(scene: Node) -> void:
 
 		cop_cars.append(cop)
 
-	await get_tree().process_frame
-	await get_tree().process_frame
+		cops_spawned += 1
 
-	# PLAYER CAMERA ONLY
+	await get_tree().process_frame
+	await get_tree().process_frame
 
 	for cam in scene.find_children(
 		"*",
@@ -211,14 +237,123 @@ func update_chase(delta: float) -> void:
 		time_left
 	)
 
+	# Spawn reinforcement squads as the player progresses
+
+	if waypoint_list.size() > 1:
+
+		var player_wp :int= player_car.current_wp
+
+		if (
+			player_wp >= next_spawn_waypoint
+			and cops_spawned < COP_COUNT
+		):
+
+			for i in range(SQUAD_SIZE):
+
+				if cops_spawned >= COP_COUNT:
+					break
+
+				var cop := COP_SCENE.instantiate() as CarController
+
+				main_scene.add_child(cop)
+				if cop.has_node("Camera3D"):
+						cop.get_node("Camera3D").current = false
+
+						if player_car and player_car.has_node("Camera3D"):
+							player_car.get_node("Camera3D").current = true
+				cop.add_to_group("cars")
+
+				cop.target_car = player_car
+
+				cop.is_ai = true
+				cop.controls_enabled = true
+
+				cop.driver_name = "Police"
+				cop.car_name = "Brutus Sheriff"
+
+				var role_roll := randi() % 10
+
+				if role_roll < 6:
+					cop.police_role = 0
+				elif role_roll < 8:
+					cop.police_role = 1
+				else:
+					cop.police_role = 2
+
+				var spawn_wp := (
+					player_wp + 4
+				) % waypoint_list.size()
+
+				var wp_a := waypoint_list[
+					spawn_wp
+				] as Node3D
+
+				var wp_b := waypoint_list[
+					(spawn_wp + 1)
+					% waypoint_list.size()
+				] as Node3D
+
+				var t := float(i + 1) / float(
+					SQUAD_SIZE + 1
+				)
+
+				var spawn_pos := wp_a.global_position.lerp(
+					wp_b.global_position,
+					t
+				)
+
+				var dir := (
+					wp_b.global_position -
+					wp_a.global_position
+				).normalized()
+
+				var right := dir.cross(
+					Vector3.UP
+				).normalized()
+
+				spawn_pos += right * randf_range(
+					-2.0,
+					2.0
+				)
+
+				cop.global_position = spawn_pos
+
+				cop.look_at(
+					spawn_pos + dir,
+					Vector3.UP
+				)
+
+				cop.top_speed_kmh *= 1.25
+				cop.zero_to_hundred *= 0.60
+
+				cop.apply_stats()
+
+				cop.set_waypoints(
+	main_scene.find_child(
+		"Waypoints",
+		true,
+		false
+	)
+)
+
+				cop_cars.append(cop)
+
+				cops_spawned += 1
+
+			next_spawn_waypoint += 5
+
 	# LOSE IF TIME RUNS OUT
 
 	if time_left <= 0.0:
+
 		chase_active = false
+
 		player_car.controls_enabled = false
 		player_car.race_finished = true
-		emit_signal("chase_completed")
 
+		emit_signal(
+			"chase_completed"
+		)
 func player_completed_lap():
 
 	if not chase_active:

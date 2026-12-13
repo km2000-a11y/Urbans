@@ -30,14 +30,14 @@ var class_lists: Dictionary = {
 	"compact": [
 		"Straeda Volant",
 		"Eisenach Bengal",
-		"Schroder Atrix Q32"
+		"Schroder Atrix Q32",
+		"Berkshire Siamese"
 	],
 
 	"muscle": [
 		"Brutus Viper",
 		"Mir Cars Hutch"
 	],
-
 
 	"sedans": [
 		"Mir Cars Goblin",
@@ -92,7 +92,6 @@ var class_lists: Dictionary = {
 
 	"v6_engines": [
 		"Schroder Atrix Q32",
-		"Berkshire Mocha",
 		"Zenith Horizon"
 	],
 
@@ -111,6 +110,7 @@ var class_lists: Dictionary = {
 		"Mir Cars Goblin",
 		"Zenith Stingray",
 		"Berkshire Mocha",
+		"Berkshire Siamese",
 		"Brutus Mammoth",
 		"Strandberg Colosso",
 		"Schroder Prince"
@@ -125,7 +125,7 @@ var class_lists: Dictionary = {
 	],
 
 	"diesel_masters": [
-		"Berkshire Mocha",
+		"Berkshire Siamese",
 		"Strandberg Regent"
 	],
 
@@ -136,7 +136,8 @@ var class_lists: Dictionary = {
 		"Schroder Prince",
 		"Mir Cars Nightwolf",
 		"Strandberg Colosso",
-		"Strandberg Regent"
+		"Strandberg Regent",
+		"Berkshire Siamese"
 	],
 
 	"urban_performance_cars": [
@@ -163,11 +164,13 @@ var class_lists: Dictionary = {
 		"Strandberg Colosso",
 		"Brutus Miami",
 		"Kronstadt Atrocity",
+		"Berkshire Mocha",
 		"Berkshire Blunt",
 		"Kestrel Speedster"
 	],
 
 	"berkshire_cup": [
+		"Berkshire Siamese",
 		"Berkshire Blunt",
 		"Berkshire Mocha",
 		"Berkshire V12-S",
@@ -190,6 +193,7 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Eisenach Bengal",
+		"Berkshire Siamese",
 		"Zenith Horizon",
 		"Strandberg Regent",
 		"Berkshire Mocha",
@@ -207,7 +211,8 @@ var class_lists: Dictionary = {
 
 	"low_displacement_challenge": [
 		"Straeda Volant",
-		"Kestrel Seabird"
+		"Kestrel Seabird",
+		"Berkshire Siamese"
 	],
 
 	"swedish_cup": [
@@ -243,6 +248,7 @@ var class_lists: Dictionary = {
 	"british_invasion": [
 		"Kestrel Seabird",
 		"Kestrel Speedster",
+		"Berkshire Siamese",
 		"Berkshire Blunt",
 		"Berkshire Mocha",
 		"Berkshire V12-S",
@@ -264,7 +270,6 @@ var class_lists: Dictionary = {
 	"german_cup": [
 		"Schroder Atrix Q32",
 		"Eisenach Bengal",
-		"Strandberg Regent",
 		"Kronstadt Atrocity",
 		"Schroder Prince"
 	],
@@ -290,6 +295,7 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Kestrel Battleaxe",
 		"Kestrel Guillotine",
+		"Berkshire Siamese",
 		"Berkshire Blunt",
 		"Berkshire Mocha",
 		"Berkshire V12-S",
@@ -311,8 +317,7 @@ var class_lists: Dictionary = {
 		"Schroder Atrix Q32",
 		"Eisenach Bengal",
 		"Kronstadt Atrocity",
-		"Schroder Prince",
-		"Strandberg Regent"
+		"Schroder Prince"
 	],
 
 	"colin_tribute": [
@@ -331,6 +336,7 @@ var car_scene_paths = {
 	"Colossus Titan Max":"res://Scenes/hummer_h1.tscn",
 	"Colossus Behemoth":"res://Scenes/hummer_h2.tscn",
 	"Berkshire Mocha":"res://Scenes/jaguar_s_type.tscn",
+	"Berkshire Siamese":"res://Scenes/jaguar_x_type.tscn",
 	"Mir Cars Nightwolf":"res://Scenes/lexus_lx470.tscn",
 	"Straeda Pitbull":"res://Scenes/vw_touareg_v10.tscn",
 	"Brutus Mammoth":"res://Scenes/crown_vic.tscn",
@@ -474,7 +480,18 @@ var car_colors = {
 	Color8(255,140,0),
 	Color8(255,255,255)
 ],
-
+"Berkshire Siamese":[
+	Color8(0,0,0),        # Ebony Black (default)
+	Color8(255,255,255),  # Frost White
+	Color8(192,192,192),  # Platinum Silver
+	Color8(90,90,90),     # Graphite Grey
+	Color8(25,35,80),     # Midnight Blue
+	Color8(0,66,37),      # British Racing Green
+	Color8(110,20,20),    # Burgundy Red
+	Color8(145,145,125),  # Champagne Gold
+	Color8(90,70,50),     # Mocha Brown
+	Color8(135,155,170)   # Ice Blue Metallic
+],
 "Straeda Volant":[
 	Color8(132, 132, 132), # Classic Grey (Default)
 	Color8(20, 20, 20),    # Midnight Black

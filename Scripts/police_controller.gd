@@ -62,7 +62,26 @@ func _update_ai_inputs(delta: float) -> void:
 	var to_player := target_car.global_position - global_position
 	to_player.y = 0.0
 	var distance := to_player.length()
+	var rubberband := 1.0
 
+	if distance > 400.0:
+		rubberband = 1.6
+	elif distance > 250.0:
+		rubberband = 1.4
+	elif distance > 150.0:
+		rubberband = 1.25
+	elif distance > 75.0:
+		rubberband = 1.1
+	elif distance < 15.0:
+		rubberband = 0.9
+
+	# Interceptors cheat a little more
+	if police_role == 1:
+		rubberband += 0.15
+
+	# Roadblocks don't need much boost
+	if police_role == 2:
+		rubberband = minf(rubberband, 1.15)
 	if distance < 0.1:
 		ai_throttle = 0.0
 		ai_brake = 1.0

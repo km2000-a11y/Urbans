@@ -494,7 +494,7 @@ var shift_up_rpm := 6200
 var shift_down_rpm := 2000
 var total_race_time: int = 0
 var traffic_dodge := 0.0
-var traffic_detect_distance := 50.0
+var traffic_detect_distance := 30.0
 
 
 var acceleration_calc := 0.0
@@ -1625,23 +1625,26 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 			TorqueCharacter.DIESEL:
 
-				if speed_kmh < 60.0:
-					accel_kmh_per_sec *= 1.15
+				if speed_kmh < 30.0:
+					accel_kmh_per_sec *= 1.10
 
-				elif speed_kmh < 110.0:
-					accel_kmh_per_sec *= 1.40
+				elif speed_kmh < 70.0:
+					accel_kmh_per_sec *= 1.25
+
+				elif speed_kmh < 130.0:
+					accel_kmh_per_sec *= 1.85
 
 				elif speed_kmh < 180.0:
-					accel_kmh_per_sec *= 0.95
+					accel_kmh_per_sec *= 1.55
 
 				elif speed_kmh < 220.0:
-					accel_kmh_per_sec *= 0.75
+					accel_kmh_per_sec *= 0.95
 
 				else:
-					accel_kmh_per_sec *= 0.60
+					accel_kmh_per_sec *= 0.70
 
-				shift_delay = 0.45
-				shift_up_rpm = int(max_rpm * 0.65)	
+				shift_delay = 0.35
+				shift_up_rpm = int(max_rpm * 0.65)
 		# Engine personality modifies WHERE power happens
 		accel_kmh_per_sec *= engine_multiplier
 		if reversing:
@@ -1849,6 +1852,7 @@ func _update_ai_inputs(delta: float) -> void:
 			to_wp.y = 0.0
 			var dist := to_wp.length()
 
+			# Advance past waypoints behind the car so it never turns around
 			if dist > 0.01:
 				var dir := to_wp / dist
 				if forward.dot(dir) < -0.25 and waypoints.size() > 1:
@@ -1859,6 +1863,7 @@ func _update_ai_inputs(delta: float) -> void:
 						to_wp.y = 0.0
 						dist = to_wp.length()
 
+			# Look slightly ahead along the path segment for smoother cornering
 			if waypoints.size() > 1:
 				var next_idx := (current_wp + 1) % waypoints.size()
 				var next_node := waypoints[next_idx] as Node3D
@@ -1893,7 +1898,7 @@ func _update_ai_inputs(delta: float) -> void:
 		rel.y = 0.0
 		var gap := rel.length()
 
-		# Smoothly reduce throttle as gap shrinks so cars queue cleanly instead of piling up
+		# Scale throttle down smoothly as gap shrinks so cars queue without piling up
 		var speed_scale := clampf((gap - 10.0) / maxf(traffic_detect_distance - 10.0, 1.0), 0.0, 1.0)
 		desired_throttle = lerpf(0.05, 0.85, speed_scale)
 
@@ -1903,7 +1908,7 @@ func _update_ai_inputs(delta: float) -> void:
 		elif gap < 18.0:
 			desired_brake = 0.15
 
-		# Only start an overtake if NO other car is already closer behind this blocker
+		# Only start an overtake if no other car is already closer behind this blocker
 		var can_pass := gap < 28.0 and not _another_car_closer_to_blocker(traffic_blocker, gap)
 		if _ai_overtake_hold_timer <= 0.0 and can_pass:
 			var lateral := right.dot(rel)
@@ -1975,6 +1980,7 @@ func _another_car_closer_to_blocker(blocker: CarController, my_gap: float) -> bo
 			if other_fwd.length_squared() > 0.0001 and other_fwd.dot(to_blocker.normalized()) > 0.65:
 				return true
 	return false
+
 func update_waypoint():
 	if is_ai:
 		_update_ai_waypoint()
