@@ -115,7 +115,7 @@ func _ready():
 
 		# Трафик только в одиночной игре: в LAN он не синхронизируется
 		if not is_lan and Modes.mode != "Radar Race":
-			for i: int in range(30):
+			for i: int in range(20):
 				spawn_traffic()
 	else:
 		push_error("Track file missing: " + track_file)

@@ -1879,7 +1879,7 @@ func _update_ai_inputs(delta: float) -> void:
 			else:
 				target_pos = wp_node.global_position
 
-			if dist < 12.0 and waypoints.size() > 1:
+			if dist < 20.0 and waypoints.size() > 1:
 				current_wp = (current_wp + 1) % waypoints.size()
 
 	# 2. Distance-scaled traffic following & single-car overtake
@@ -1936,7 +1936,7 @@ func _update_ai_inputs(delta: float) -> void:
 		_ai_smooth_steer = lerpf(_ai_smooth_steer, 0.0, delta * 5.0)
 
 	var turn_factor := 1.0 - clampf(absf(_ai_smooth_steer) * 0.45, 0.0, 0.45)
-	ai_throttle = clampf(desired_throttle * turn_factor, 0.0, 1.0)
+	ai_throttle = desired_throttle
 	ai_brake = clampf(desired_brake, 0.0, 1.0)
 	ai_steer = clampf(_ai_smooth_steer, -1.0, 1.0)
 

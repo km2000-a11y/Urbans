@@ -27,77 +27,160 @@ func _physics_process(delta: float) -> void:
 	if waypoints.is_empty():
 		return
 
-	var wp := waypoints[current_wp] as Node3D
-
-	var to_wp := wp.global_position - global_position
-	to_wp.y = 0.0
-
-	if to_wp.length() < waypoint_reach_distance:
-		current_wp = (current_wp + 1) % waypoints.size()
-		wp = waypoints[current_wp]
-
-	var desired_dir := (
-		wp.global_position - global_position
-	).normalized()
-
-	var forward := -transform.basis.z
+	var forward: Vector3 = -transform.basis.z
 	forward.y = 0.0
 	forward = forward.normalized()
 
-	var angle := forward.signed_angle_to(
-		desired_dir,
-		Vector3.UP
+	current_wp = clampi(
+		current_wp,
+		0,
+		waypoints.size() - 1
 	)
 
-	target_steer = clamp(
-		angle,
-		-0.25,
-		0.25
+	var wp: Node3D = waypoints[current_wp] as Node3D
+
+	var to_wp: Vector3 = (
+		wp.global_position
+		- global_position
 	)
+
+	to_wp.y = 0.0
+
+	var distance: float = to_wp.length()
+
+	# Advance waypoint
+	if distance < waypoint_reach_distance:
+
+		current_wp = (
+			current_wp + 1
+		) % waypoints.size()
+
+		wp = waypoints[current_wp] as Node3D
+
+		to_wp = (
+			wp.global_position
+			- global_position
+		)
+
+		to_wp.y = 0.0
+
+	# Skip waypoints behind us
+	if to_wp.length() > 0.1:
+
+		var desired_dir: Vector3 = (
+			to_wp.normalized()
+		)
+
+		if forward.dot(desired_dir) < -0.25:
+
+			current_wp = (
+				current_wp + 1
+			) % waypoints.size()
+
+			wp = waypoints[current_wp] as Node3D
+
+			to_wp = (
+				wp.global_position
+				- global_position
+			)
+
+			to_wp.y = 0.0
+
+	var target_steer_local: float = 0.0
+
+	if to_wp.length() > 0.1:
+
+		var desired_dir: Vector3 = (
+			to_wp.normalized()
+		)
+
+		var angle: float = (
+			forward.signed_angle_to(
+				desired_dir,
+				Vector3.UP
+			)
+		)
+
+		target_steer_local = clamp(
+			angle * 1.5,
+			-0.5,
+			0.5
+		)
+
+	var desired_speed: float = base_speed
+
+	# Traffic ahead
+	for body: Node in get_tree().get_nodes_in_group("traffic"):
+
+		if body == self:
+			continue
+
+		if not body is CharacterBody3D:
+			continue
+
+		var other: CharacterBody3D = body
+
+		var offset: Vector3 = (
+			other.global_position
+			- global_position
+		)
+
+		offset.y = 0.0
+
+		var dist: float = offset.length()
+
+		if dist > 10.0:
+			continue
+
+		var dir: Vector3 = offset.normalized()
+
+		if forward.dot(dir) < 0.75:
+			continue
+
+		desired_speed = min(
+			desired_speed,
+			base_speed * 0.5
+		)
+
+	# Racer ahead
+	for body: Node in get_tree().get_nodes_in_group("cars"):
+
+		if not body is CarController:
+			continue
+
+		var car: CarController = body
+
+		var offset: Vector3 = (
+			car.global_position
+			- global_position
+		)
+
+		offset.y = 0.0
+
+		var dist: float = offset.length()
+
+		if dist > 10.0:
+			continue
+
+		var dir: Vector3 = offset.normalized()
+
+		if forward.dot(dir) < 0.75:
+			continue
+
+		desired_speed = min(
+			desired_speed,
+			base_speed * 0.5
+		)
 
 	current_speed = move_toward(
 		current_speed,
-		base_speed,
-		delta * 2.0
+		desired_speed,
+		delta * 3.0
 	)
-
-	for body in get_tree().get_nodes_in_group("cars"):
-
-		if not (body is CarController):
-			continue
-
-		var car := body as CarController
-
-		var offset := car.global_position - global_position
-		offset.y = 0.0
-
-		var dist := offset.length()
-
-		if dist > 20.0:
-			continue
-
-		var side := transform.basis.x.dot(
-			offset.normalized()
-		)
-
-		var avoid_strength := (
-			20.0 - dist
-		) / 20.0
-
-		if side > 0.0:
-			target_steer -= avoid_strength * 0.45
-		else:
-			target_steer += avoid_strength * 0.45
-
-		current_speed = move_toward(
-			current_speed,
-			base_speed * 1.15,
-			delta * 3.0
-		)
 
 	current_steer = move_toward(
 		current_steer,
-		target_steer,
+		target_steer_local,
 		turn_speed * delta
 	)
 
@@ -107,18 +190,18 @@ func _physics_process(delta: float) -> void:
 		* delta
 	)
 
-	var target_velocity := (
+	var target_velocity: Vector3 = (
 		-transform.basis.z
 		* current_speed
 	)
 
-	velocity.x = lerp(
+	velocity.x = lerpf(
 		velocity.x,
 		target_velocity.x,
 		delta * 4.0
 	)
 
-	velocity.z = lerp(
+	velocity.z = lerpf(
 		velocity.z,
 		target_velocity.z,
 		delta * 4.0

@@ -351,7 +351,7 @@ mesh = SubResource("BoxMesh_ub2w8")
 shape = SubResource("BoxShape3D_24xue")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.05, -8.02023, 1.03962, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.05, -5.54137, 1.03962, 0)
 mesh = SubResource("BoxMesh_ub2w8")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D/MeshInstance3D2"]

@@ -428,17 +428,16 @@ var car_colors = {
 
 	Color8(15,15,15),    # Jet Black
 
-	Color8(185,185,185), # Steel Silver
+	Color8(185,185,185), # Silver Metallic
+	Color8(235,210,95), # 850R Cream Yellow
 
-	Color8(90,90,95),    # Graphite Grey
+	Color8(0,35,85),     # Nautic Blue
 
-	Color8(0,35,85),     # Midnight Blue
+	Color8(15,45,120),   # Dark Sapphire Blue
 
-	Color8(10,65,140),   # Saab Laser Blue
+	Color8(135,15,15),   # Garnet Red
 
-	Color8(120,20,20),   # Deep Red
-
-	Color8(30,110,45)    # Scarab Green
+	Color8(25,90,45)     # Dark Olive Green
 
 ],
 "Colossus Titan Max":[
