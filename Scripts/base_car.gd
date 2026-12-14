@@ -3,6 +3,7 @@ extends CharacterBody3D
 var wall_recovery_timer := 0.0
 var engine_type: EngineType = EngineType.V8_LUXURY
 var wall_hit := false
+var linear_velocity: Vector3 = Vector3.ZERO
 var launch_boost := 1.0
 enum TorqueCharacter {
 	HIGH_REV,
@@ -1822,13 +1823,14 @@ func _ai_sort_wp(a: Node, b: Node) -> bool:
 	var nb := int(nb_str) if nb_str.is_valid_int() else 99999
 
 	return na < nb
-var _ai_smooth_steer := 0.0
-var _ai_overtake_hold_timer := 0.0
-
-
+var _ai_smooth_steer: float = 0.0
+var _ai_overtake_hold_timer: float = 0.0
+var _ai_stuck_timer: float = 0.0
+var _ai_reverse_timer: float = 0.0
 func _update_ai_inputs(delta: float) -> void:
 	var forward := -transform.basis.z
 	forward.y = 0.0
+
 	if forward.length_squared() < 0.0001:
 		forward = Vector3.FORWARD
 	else:
@@ -1836,151 +1838,256 @@ func _update_ai_inputs(delta: float) -> void:
 
 	var right := transform.basis.x
 	right.y = 0.0
+
 	if right.length_squared() < 0.0001:
 		right = Vector3.RIGHT
 	else:
 		right = right.normalized()
 
-	var target_pos := global_position + forward * 25.0
+	if linear_velocity.length() < 3.0:
+		_ai_stuck_timer += delta
+	else:
+		_ai_stuck_timer = 0.0
 
-	# 1. Waypoint navigation with anti-U-turn check
+	if _ai_stuck_timer > 2.5:
+		_ai_reverse_timer = 1.2
+		_ai_stuck_timer = 0.0
+
+	if _ai_reverse_timer > 0.0:
+		_ai_reverse_timer -= delta
+
+		ai_throttle = -1.0
+		ai_brake = 0.0
+		ai_steer = randf_range(-1.0, 1.0)
+
+		return
+
+	var target_pos := global_position + forward * 40.0
+
 	if not waypoints.is_empty():
-		current_wp = clampi(current_wp, 0, waypoints.size() - 1)
-		var wp_node := waypoints[current_wp] as Node3D
-		if wp_node != null:
-			var to_wp := wp_node.global_position - global_position
+
+		var best_index := current_wp
+		var best_score := -999999.0
+
+		for offset in range(min(6, waypoints.size())):
+
+			var idx := (current_wp + offset) % waypoints.size()
+			var wp := waypoints[idx] as Node3D
+
+			if wp == null:
+				continue
+
+			var to_wp := wp.global_position - global_position
 			to_wp.y = 0.0
+
 			var dist := to_wp.length()
 
-			# Advance past waypoints behind the car so it never turns around
-			if dist > 0.01:
-				var dir := to_wp / dist
-				if forward.dot(dir) < -0.25 and waypoints.size() > 1:
-					current_wp = (current_wp + 1) % waypoints.size()
-					wp_node = waypoints[current_wp] as Node3D
-					if wp_node != null:
-						to_wp = wp_node.global_position - global_position
-						to_wp.y = 0.0
-						dist = to_wp.length()
+			if dist < 0.1:
+				continue
 
-			# Look slightly ahead along the path segment for smoother cornering
-			if waypoints.size() > 1:
-				var next_idx := (current_wp + 1) % waypoints.size()
-				var next_node := waypoints[next_idx] as Node3D
-				if next_node != null:
-					var seg := next_node.global_position - wp_node.global_position
-					seg.y = 0.0
-					if seg.length() > 0.01:
-						target_pos = wp_node.global_position + seg.normalized() * minf(8.0, seg.length() * 0.5)
-					else:
-						target_pos = wp_node.global_position
-				else:
-					target_pos = wp_node.global_position
-			else:
-				target_pos = wp_node.global_position
+			var dir := to_wp.normalized()
 
-			if dist < 20.0 and waypoints.size() > 1:
+			var score := forward.dot(dir) * 100.0
+			score -= dist * 0.08
+
+			if score > best_score:
+				best_score = score
+				best_index = idx
+
+		current_wp = best_index
+
+		var wp := waypoints[current_wp] as Node3D
+
+		if wp != null:
+
+			target_pos = wp.global_position
+
+			var next_idx := (current_wp + 1) % waypoints.size()
+			var next_wp := waypoints[next_idx] as Node3D
+
+			if next_wp != null:
+
+				var segment := next_wp.global_position - wp.global_position
+				segment.y = 0.0
+
+				if segment.length() > 0.1:
+					target_pos = wp.global_position + segment.normalized() * 12.0
+
+			var wp_dist := global_position.distance_to(wp.global_position)
+
+			if wp_dist < 25.0:
 				current_wp = (current_wp + 1) % waypoints.size()
 
-	# 2. Distance-scaled traffic following & single-car overtake
-	var desired_throttle := 0.85
+	var desired_throttle := 0.9
 	var desired_brake := 0.0
-	var desired_overtake_offset := 0.0
 
 	if _ai_overtake_hold_timer > 0.0:
 		_ai_overtake_hold_timer -= delta
 	else:
 		ai_overtake_side = 0.0
 
-	var traffic_blocker := _find_car_ahead(forward, right, traffic_detect_distance)
-	if traffic_blocker != null:
-		var rel := traffic_blocker.global_position - global_position
-		rel.y = 0.0
-		var gap := rel.length()
+	var blocker := _find_car_ahead(forward, right, traffic_detect_distance)
 
-		# Scale throttle down smoothly as gap shrinks so cars queue without piling up
-		var speed_scale := clampf((gap - 10.0) / maxf(traffic_detect_distance - 10.0, 1.0), 0.0, 1.0)
-		desired_throttle = lerpf(0.05, 0.85, speed_scale)
+	if blocker != null:
+
+		var rel := blocker.global_position - global_position
+		rel.y = 0.0
+
+		var gap := rel.length()
 
 		if gap < 10.0:
 			desired_throttle = 0.0
-			desired_brake = clampf((10.0 - gap) / 8.0, 0.25, 0.85)
+			desired_brake = 0.9
+
 		elif gap < 18.0:
-			desired_brake = 0.15
+			desired_throttle = 0.25
+			desired_brake = 0.2
 
-		# Only start an overtake if no other car is already closer behind this blocker
-		var can_pass := gap < 28.0 and not _another_car_closer_to_blocker(traffic_blocker, gap)
-		if _ai_overtake_hold_timer <= 0.0 and can_pass:
-			var lateral := right.dot(rel)
-			ai_overtake_side = -1.0 if lateral >= 0.0 else 1.0
-			_ai_overtake_hold_timer = 3.2
+		elif gap < 30.0:
+			desired_throttle = 0.5
 
-	if _ai_overtake_hold_timer > 0.0:
-		desired_overtake_offset = ai_overtake_side * 3.0
+		if _ai_overtake_hold_timer <= 0.0:
 
-	ai_overtake_offset = lerpf(ai_overtake_offset, desired_overtake_offset, delta * 2.5)
-	target_pos += right * ai_overtake_offset
+			if _lane_clear(-1.0):
+				ai_overtake_side = -1.0
+				_ai_overtake_hold_timer = 2.8
 
-	# 3. Smoothed steering and throttle
+			elif _lane_clear(1.0):
+				ai_overtake_side = 1.0
+				_ai_overtake_hold_timer = 2.8
+
+	target_pos += right * ai_overtake_side * 4.0
+
+	var avoidance := Vector3.ZERO
+
+	for node in get_tree().get_nodes_in_group("cars"):
+
+		if node == self:
+			continue
+
+		if not (node is CarController):
+			continue
+
+		var other := node as CarController
+
+		if not is_instance_valid(other):
+			continue
+
+		var rel := other.global_position - global_position
+		rel.y = 0.0
+
+		var dist := rel.length()
+
+		if dist < 8.0 and dist > 0.1:
+			avoidance -= rel.normalized() * ((8.0 - dist) / 8.0)
+
+	target_pos += avoidance * 6.0
+
 	var to_target := target_pos - global_position
 	to_target.y = 0.0
-	if to_target.length() > 0.2:
+
+	if to_target.length() > 0.1:
+
 		var desired_dir := to_target.normalized()
-		if forward.dot(desired_dir) < 0.0:
-			desired_dir = (forward + right * signf(right.dot(desired_dir))).normalized()
 
-		var signed_yaw := forward.signed_angle_to(desired_dir, Vector3.UP)
-		var raw_steer := clampf(signed_yaw * 1.15, -0.65, 0.65)
-		_ai_smooth_steer = lerpf(_ai_smooth_steer, raw_steer, delta * 4.5)
+		var angle := forward.signed_angle_to(desired_dir, Vector3.UP)
+
+		var steer_target := clampf(angle * 1.5, -1.0, 1.0)
+
+		_ai_smooth_steer = lerpf(
+			_ai_smooth_steer,
+			steer_target,
+			delta * 5.0
+		)
+
 	else:
-		_ai_smooth_steer = lerpf(_ai_smooth_steer, 0.0, delta * 5.0)
 
-	var turn_factor := 1.0 - clampf(absf(_ai_smooth_steer) * 0.45, 0.0, 0.45)
-	ai_throttle = desired_throttle
-	ai_brake = clampf(desired_brake, 0.0, 1.0)
+		_ai_smooth_steer = lerpf(
+			_ai_smooth_steer,
+			0.0,
+			delta * 6.0
+		)
+
 	ai_steer = clampf(_ai_smooth_steer, -1.0, 1.0)
+	ai_throttle = desired_throttle
+	ai_brake = desired_brake
+func _lane_clear(side: float) -> bool:
 
+	var right := transform.basis.x
+	right.y = 0.0
 
-func _find_car_ahead(forward: Vector3, right: Vector3, max_dist: float) -> CarController:
+	if right.length_squared() < 0.0001:
+		return false
+
+	right = right.normalized()
+
+	var lane_center := global_position + right * side * 4.0
+
+	for node in get_tree().get_nodes_in_group("cars"):
+
+		if node == self:
+			continue
+
+		if not (node is CarController):
+			continue
+
+		var other := node as CarController
+
+		if not is_instance_valid(other):
+			continue
+
+		var rel := other.global_position - lane_center
+		rel.y = 0.0
+
+		if rel.length() < 7.0:
+			return false
+
+	return true
+func _find_car_ahead(
+	forward: Vector3,
+	right: Vector3,
+	max_dist: float
+) -> CarController:
+
 	var best_car: CarController = null
 	var best_dist := max_dist
 
 	for node in get_tree().get_nodes_in_group("cars"):
-		if node == self or not (node is CarController):
+
+		if node == self:
 			continue
+
+		if not (node is CarController):
+			continue
+
 		var other := node as CarController
+
 		if not is_instance_valid(other):
 			continue
+
 		var delta_pos := other.global_position - global_position
 		delta_pos.y = 0.0
+
 		var dist := delta_pos.length()
-		if dist < 0.5 or dist > best_dist:
+
+		if dist < 0.5:
 			continue
-		var dir := delta_pos / dist
-		if forward.dot(dir) > 0.75 and absf(right.dot(delta_pos)) < 4.5:
-			best_dist = dist
-			best_car = other
+
+		if dist > best_dist:
+			continue
+
+		var dir := delta_pos.normalized()
+
+		if forward.dot(dir) < 0.55:
+			continue
+
+		if absf(right.dot(delta_pos)) > 7.0:
+			continue
+
+		best_dist = dist
+		best_car = other
 
 	return best_car
-
-
-func _another_car_closer_to_blocker(blocker: CarController, my_gap: float) -> bool:
-	for node in get_tree().get_nodes_in_group("cars"):
-		if node == self or node == blocker or not (node is CarController):
-			continue
-		var other := node as CarController
-		if not is_instance_valid(other):
-			continue
-		var to_blocker := blocker.global_position - other.global_position
-		to_blocker.y = 0.0
-		var other_gap := to_blocker.length()
-		if other_gap < my_gap and other_gap < 30.0:
-			var other_fwd := -other.transform.basis.z
-			other_fwd.y = 0.0
-			if other_fwd.length_squared() > 0.0001 and other_fwd.dot(to_blocker.normalized()) > 0.65:
-				return true
-	return false
-
 func update_waypoint():
 	if is_ai:
 		_update_ai_waypoint()
