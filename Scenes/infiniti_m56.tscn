@@ -135,7 +135,7 @@ size = Vector3(0.02, 0.15, 0.25)
 albedo_color = Color(0.752941, 0, 0.2, 1)
 
 [sub_resource type="PrismMesh" id="PrismMesh_e7hmh"]
-left_to_right = 0.9
+left_to_right = 0.8
 size = Vector3(0.2, 0.1, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vy2k6"]
@@ -254,7 +254,7 @@ transform = Transform3D(-1.15, 0, -2.41593e-07, 0, 1.2, 0, 1.73645e-07, 0, -1.6,
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.203167, -0.15023, 0.711363)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder"]
-transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, -0.0534281, 0.175819, -0.26135)
+transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, -0.0534281, 0.175819, -0.18343)
 material_override = SubResource("StandardMaterial3D_4uc46")
 mesh = SubResource("CylinderMesh_15un8")
 
@@ -262,7 +262,7 @@ mesh = SubResource("CylinderMesh_15un8")
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.319449, -0.31166, 0.718523)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder2"]
-transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 0.069337, 0.35162, -0.18459)
+transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 0.069337, 0.35162, -0.148736)
 material_override = SubResource("StandardMaterial3D_4uc46")
 mesh = SubResource("CylinderMesh_15un8")
 
@@ -270,7 +270,7 @@ mesh = SubResource("CylinderMesh_15un8")
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.489292, -0.192986, 0.295571)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder3"]
-transform = Transform3D(0.0153757, 0.999882, 4.37062e-08, 0, -4.37114e-08, 1, 0.999882, -0.0153757, -6.72093e-10, 0.29108, 0.211692, 0.253839)
+transform = Transform3D(0.0153757, 0.999882, 4.37062e-08, 0, -4.37114e-08, 1, 0.999882, -0.0153757, -6.72093e-10, 0.29108, 0.211692, 0.221207)
 material_override = SubResource("StandardMaterial3D_4uc46")
 mesh = SubResource("CylinderMesh_15un8")
 
@@ -297,14 +297,14 @@ transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 
 material_override = SubResource("StandardMaterial3D_d2egj")
 mesh = SubResource("BoxMesh_lhruq")
 
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 7.10543e-15, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, -0.309163, 0.110533, 1.13786)
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="ModelRoot"]
+transform = Transform3D(-0.8, 0, -6.99382e-08, 0, 0.8, 0, 6.99382e-08, 0, -0.8, 0.171613, 0.132552, 1.12896)
 material_override = SubResource("StandardMaterial3D_gd0s4")
 mesh = SubResource("PrismMesh_s1xu1")
 script = ExtResource("6_qstan")
 
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(-1, 2.99003e-08, 8.21505e-08, 0, 0.939693, -0.34202, -8.74228e-08, -0.34202, -0.939693, 0.171613, 0.132552, 1.12896)
+[node name="MeshInstance3D19" type="MeshInstance3D" parent="ModelRoot"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.306589, 0.132552, 1.12896)
 material_override = SubResource("StandardMaterial3D_gd0s4")
 mesh = SubResource("PrismMesh_s1xu1")
 script = ExtResource("6_qstan")
@@ -335,12 +335,12 @@ material_override = SubResource("StandardMaterial3D_30b6i")
 mesh = SubResource("BoxMesh_mlhol")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 2.84217e-14, 0, 1, 0, 0, 0, 1, 0.141093, 0.272255, -0.0858064)
+transform = Transform3D(1, 0, 1.42109e-14, 0, 1, 0, 1.42109e-14, 0, 1, 0.141093, 0.272255, -0.0427298)
 material_override = SubResource("StandardMaterial3D_e23vi")
 mesh = SubResource("PrismMesh_e7hmh")
 
 [node name="MeshInstance3D18" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.315684, 0.281396, -0.0858065)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.301412, 0.272255, -0.0616016)
 material_override = SubResource("StandardMaterial3D_e23vi")
 mesh = SubResource("PrismMesh_e7hmh")
 
